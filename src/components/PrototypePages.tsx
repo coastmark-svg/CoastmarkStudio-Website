@@ -103,7 +103,7 @@ export function PrototypePage({ page }: PrototypePageProps) {
 
               <figure className="order-first lg:order-last lg:col-span-5 w-full max-w-[440px] mx-auto lg:max-w-none rounded-2xl overflow-hidden border border-[#D4DCE4] bg-[#F7FAFC] shadow-sm">
                 <img
-                  src="/assets/aistudio/PencilOffice_Sitting_a54956ee.png"
+                  src="./assets/aistudio/PencilOffice_Sitting_a54956ee.png"
                   alt="Paul standing beside Elizabeth seated at the desk in the Coastmark Business Studio office"
                   referrerPolicy="no-referrer"
                   className="w-full h-auto block"
@@ -161,7 +161,7 @@ export function PrototypePage({ page }: PrototypePageProps) {
             <div className="lg:col-span-5 flex justify-center lg:justify-end">
               <div className="relative w-full max-w-md lg:max-w-none rounded-2xl overflow-hidden">
                 <img
-                  src="/assets/aistudio/file_00000000c90081f5a4f7495b6781d3cc_b86ceeac.png"
+                  src="./assets/aistudio/file_00000000c90081f5a4f7495b6781d3cc_b86ceeac.png"
                   alt="Coastmark Business Studio Contact Us desk illustration"
                   referrerPolicy="no-referrer"
                   className="w-full h-auto block rounded-2xl"

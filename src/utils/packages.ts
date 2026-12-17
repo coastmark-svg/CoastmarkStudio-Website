@@ -47,7 +47,7 @@ export const SUPPORT_PACKAGES: readonly SupportPackage[] = [
       'Forms and checklist creation',
     ],
     detailsPdfUrl:
-      '/assets/aistudio/Coastmark_2027___Administrative_Support_Package_Handout_126cf68b.pdf',
+      './assets/aistudio/Coastmark_2027___Administrative_Support_Package_Handout_126cf68b.pdf',
   },
   {
     id: 'social-media-support',
@@ -68,7 +68,7 @@ export const SUPPORT_PACKAGES: readonly SupportPackage[] = [
       'Email Newsletters and Promotional Campaigns',
     ],
     detailsPdfUrl:
-      '/assets/aistudio/Coastmark_2027___Social_Media_Support_Package_Handout_410310dc.pdf',
+      './assets/aistudio/Coastmark_2027___Social_Media_Support_Package_Handout_410310dc.pdf',
   },
   {
     id: 'growth-support',
@@ -88,7 +88,7 @@ export const SUPPORT_PACKAGES: readonly SupportPackage[] = [
       'Monthly Planning and Coordination',
     ],
     detailsPdfUrl:
-      '/assets/aistudio/Coastmark_2027___Growth_Support_Package_Handout_4beaeb43.pdf',
+      './assets/aistudio/Coastmark_2027___Growth_Support_Package_Handout_4beaeb43.pdf',
   },
 ];
 

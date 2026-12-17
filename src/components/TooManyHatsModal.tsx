@@ -57,7 +57,7 @@ interface TooManyHatsModalProps {
   onClose: () => void;
 }
 
-const COASTMARK_LOCKUP_LOGO = '/assets/aistudio/Coastmark-logo_horizontal_transparent_25460f42.png';
+const COASTMARK_LOCKUP_LOGO = './assets/aistudio/Coastmark-logo_horizontal_transparent_25460f42.png';
 
 function HatIcon({ id, className = 'w-5 h-5' }: { id: HatId; className?: string }) {
   switch (id) {

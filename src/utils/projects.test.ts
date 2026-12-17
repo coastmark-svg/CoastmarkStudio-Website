@@ -66,7 +66,7 @@ test('SUPPORT_PACKAGES defines all three packages with exact pricing, hours, ser
         hoursLabel: '6 Hours Per Month',
         serviceCount: 12,
         detailsPdfUrl:
-          '/assets/aistudio/Coastmark_2027___Administrative_Support_Package_Handout_126cf68b.pdf',
+          './assets/aistudio/Coastmark_2027___Administrative_Support_Package_Handout_126cf68b.pdf',
       },
       {
         title: 'Social Media Support Package',
@@ -74,7 +74,7 @@ test('SUPPORT_PACKAGES defines all three packages with exact pricing, hours, ser
         hoursLabel: '9 Hours Per Month',
         serviceCount: 6,
         detailsPdfUrl:
-          '/assets/aistudio/Coastmark_2027___Social_Media_Support_Package_Handout_410310dc.pdf',
+          './assets/aistudio/Coastmark_2027___Social_Media_Support_Package_Handout_410310dc.pdf',
       },
       {
         title: 'Growth Support Package',
@@ -82,7 +82,7 @@ test('SUPPORT_PACKAGES defines all three packages with exact pricing, hours, ser
         hoursLabel: '12 Hours Per Month',
         serviceCount: 7,
         detailsPdfUrl:
-          '/assets/aistudio/Coastmark_2027___Growth_Support_Package_Handout_4beaeb43.pdf',
+          './assets/aistudio/Coastmark_2027___Growth_Support_Package_Handout_4beaeb43.pdf',
       },
     ]
   );
@@ -121,7 +121,7 @@ test('getPublicYouTubeLinks converts YouTube share and studio URLs into public w
 test('flipbook organizes cover, 8 case study pages, 6 desktop spreads, and 10 mobile slides', () => {
   assert.equal(
     FLIPBOOK_COVER.imageSrc,
-    '/assets/aistudio/file_00000000d26881f5bec5a6b922a687d7_c693cae6.png'
+    './assets/aistudio/file_00000000d26881f5bec5a6b922a687d7_c693cae6.png'
   );
   assert.equal(FLIPBOOK_PAGES.length, 8);
 

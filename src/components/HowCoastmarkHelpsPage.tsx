@@ -9,7 +9,7 @@ import { CaseStudiesFlipBookModal } from './CaseStudiesFlipBookModal';
 import { NotepadMessageModal } from './NotepadMessageModal';
 import { TooManyHatsModal } from './TooManyHatsModal';
 
-const HOW_COASTMARK_VIDEO_SRC = '/assets/aistudio/Website_a0b81949.mp4';
+const HOW_COASTMARK_VIDEO_SRC = './assets/aistudio/Website_a0b81949.mp4';
 
 export function HowCoastmarkHelpsPage() {
   const [isVideoOpen, setIsVideoOpen] = useState(false);
@@ -39,7 +39,7 @@ export function HowCoastmarkHelpsPage() {
       >
         <div className="lg:col-span-7 relative overflow-hidden rounded-xl border border-[#D4DCE4] bg-[#F8FAFC]">
           <img
-            src="/assets/aistudio/1797266867844_fcc746e7.jpg"
+            src="./assets/aistudio/1797266867844_fcc746e7.jpg"
             alt="Coastmark Business Studio workspace with a computer monitor displaying The Business Behind Your Business video and a Case Studies book on the desk"
             referrerPolicy="no-referrer"
             className="w-full h-auto block select-none"

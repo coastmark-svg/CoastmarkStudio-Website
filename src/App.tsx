@@ -11,9 +11,9 @@ import { getPageFromHash, type PageId } from './utils/navigation';
 type HeroTimeOfDay = 'day' | 'evening' | 'night';
 
 const HERO_IMAGES: Record<HeroTimeOfDay, string> = {
-  day: '/assets/aistudio/Hero_Day_520e11a9.png',
-  evening: '/assets/aistudio/Hero_Evening_6c8f52a4.png',
-  night: '/assets/aistudio/Hero_Night_7f5c79d5.png',
+  day: './assets/aistudio/Hero_Day_520e11a9.png',
+  evening: './assets/aistudio/Hero_Evening_6c8f52a4.png',
+  night: './assets/aistudio/Hero_Night_7f5c79d5.png',
 };
 
 function getHeroTimeOfDay(date: Date = new Date()): HeroTimeOfDay {
@@ -237,7 +237,7 @@ export default function App() {
                 className="flex items-center shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#052954] rounded-sm"
               >
                 <img
-                  src="/assets/aistudio/Coastmark-logo_horizontal_transparent_25460f42.png"
+                  src="./assets/aistudio/Coastmark-logo_horizontal_transparent_25460f42.png"
                   alt="Coastmark Business Studio — Your business. Better supported."
                   referrerPolicy="no-referrer"
                   className="h-14 sm:h-[68px] md:h-[64px] lg:h-[84px] w-auto object-contain"

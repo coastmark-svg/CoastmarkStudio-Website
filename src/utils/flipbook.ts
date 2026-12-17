@@ -15,7 +15,7 @@ export interface FlipBookPage {
 
 export const FLIPBOOK_COVER = {
   title: 'Coastmark Business Studio — Case Studies',
-  imageSrc: '/assets/aistudio/file_00000000d26881f5bec5a6b922a687d7_c693cae6.png',
+  imageSrc: './assets/aistudio/file_00000000d26881f5bec5a6b922a687d7_c693cae6.png',
   imageAlt: 'Coastmark Business Studio leather-bound Case Studies book cover',
 } as const;
 
@@ -25,7 +25,7 @@ export const FLIPBOOK_PAGES: readonly FlipBookPage[] = [
     pageNumber: 1,
     title: 'The Daily Crumb Bakery',
     subtitle: 'Damariscotta, Maine · Artisan Bakery',
-    imageSrc: '/assets/aistudio/Screenshot_20261214-112004_2_3acb1906.jpg',
+    imageSrc: './assets/aistudio/Screenshot_20261214-112004_2_3acb1906.jpg',
     imageAlt: 'Case study page 1: The Daily Crumb Bakery',
   },
   {
@@ -33,7 +33,7 @@ export const FLIPBOOK_PAGES: readonly FlipBookPage[] = [
     pageNumber: 2,
     title: 'Turner Home Improvements',
     subtitle: 'Brunswick, Maine · Residential Contracting',
-    imageSrc: '/assets/aistudio/Screenshot_20261214-112100_2_e5846e00.jpg',
+    imageSrc: './assets/aistudio/Screenshot_20261214-112100_2_e5846e00.jpg',
     imageAlt: 'Case study page 2: Turner Home Improvements',
   },
   {
@@ -41,7 +41,7 @@ export const FLIPBOOK_PAGES: readonly FlipBookPage[] = [
     pageNumber: 3,
     title: 'Foster Business Solutions',
     subtitle: 'Augusta, Maine · Business Support & Operations',
-    imageSrc: '/assets/aistudio/Screenshot_20261214-112020_2_0e4b969b.jpg',
+    imageSrc: './assets/aistudio/Screenshot_20261214-112020_2_0e4b969b.jpg',
     imageAlt: 'Case study page 3: Foster Business Solutions',
   },
   {
@@ -49,7 +49,7 @@ export const FLIPBOOK_PAGES: readonly FlipBookPage[] = [
     pageNumber: 4,
     title: 'Northstar Bookkeeping',
     subtitle: 'Augusta, Maine · Bookkeeping & Administrative Support',
-    imageSrc: '/assets/aistudio/Screenshot_20261214-112112_2_816458b0.jpg',
+    imageSrc: './assets/aistudio/Screenshot_20261214-112112_2_816458b0.jpg',
     imageAlt: 'Case study page 4: Northstar Bookkeeping',
   },
   {
@@ -57,7 +57,7 @@ export const FLIPBOOK_PAGES: readonly FlipBookPage[] = [
     pageNumber: 5,
     title: 'Harbor Street Café',
     subtitle: 'Rockland, Maine · Café & Bakery',
-    imageSrc: '/assets/aistudio/Screenshot_20261214-112033_2_47ca827e.jpg',
+    imageSrc: './assets/aistudio/Screenshot_20261214-112033_2_47ca827e.jpg',
     imageAlt: 'Case study page 5: Harbor Street Café',
   },
   {
@@ -65,7 +65,7 @@ export const FLIPBOOK_PAGES: readonly FlipBookPage[] = [
     pageNumber: 6,
     title: 'Willow & Bloom Florist',
     subtitle: 'Bath, Maine · Floral Design & Events',
-    imageSrc: '/assets/aistudio/Screenshot_20261214-112128_2_0491e41e.jpg',
+    imageSrc: './assets/aistudio/Screenshot_20261214-112128_2_0491e41e.jpg',
     imageAlt: 'Case study page 6: Willow & Bloom Florist',
     trimNavbarHeader: true,
   },
@@ -74,7 +74,7 @@ export const FLIPBOOK_PAGES: readonly FlipBookPage[] = [
     pageNumber: 7,
     title: 'Pine & Harbor Guesthouse',
     subtitle: 'Camden, Maine · Coastal Hospitality',
-    imageSrc: '/assets/aistudio/Screenshot_20261214-112047_2_9d2f5cef.jpg',
+    imageSrc: './assets/aistudio/Screenshot_20261214-112047_2_9d2f5cef.jpg',
     imageAlt: 'Case study page 7: Pine & Harbor Guesthouse',
   },
   {
@@ -82,7 +82,7 @@ export const FLIPBOOK_PAGES: readonly FlipBookPage[] = [
     pageNumber: 8,
     title: 'Saltwater Clay Studio',
     subtitle: 'Belfast, Maine · Artisan Retail',
-    imageSrc: '/assets/aistudio/Screenshot_20261214-112148_2_6e8acf0c.jpg',
+    imageSrc: './assets/aistudio/Screenshot_20261214-112148_2_6e8acf0c.jpg',
     imageAlt: 'Case study page 8: Saltwater Clay Studio',
     trimNavbarHeader: true,
   },

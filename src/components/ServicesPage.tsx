@@ -53,7 +53,7 @@ export function ServicesPage() {
         <div className="mb-5 sm:mb-3 sm:ml-7 md:ml-9 sm:float-right w-48 sm:w-48 md:w-[215px] mx-auto sm:mx-0">
           <div className="relative rounded-2xl overflow-hidden">
             <img
-              src="/assets/aistudio/file_00000000604c81f59f6f255075a20d5f_2_3c9a9307.jpg"
+              src="./assets/aistudio/file_00000000604c81f59f6f255075a20d5f_2_3c9a9307.jpg"
               alt="Coastmark Business Studio Service Menu"
               referrerPolicy="no-referrer"
               className="w-full h-auto block rounded-2xl"
