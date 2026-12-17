@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-handwritten: "Architects Daughter", cursive;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    background-color: #e8eef3;
+    color: #052954;
+  }
+
+  body {
+    margin: 0;
+    background-color: #e8eef3;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@keyframes flipbook-turn-next {
+  0% {
+    transform: rotateY(0deg);
+  }
+  100% {
+    transform: rotateY(-180deg);
+  }
+}
+
+@keyframes flipbook-turn-prev {
+  0% {
+    transform: rotateY(-180deg);
+  }
+  100% {
+    transform: rotateY(0deg);
+  }
+}
+
+@keyframes flipbook-shadow-sweep {
+  0% {
+    opacity: 0;
+  }
+  45% {
+    opacity: 0.28;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes flipbook-single-next {
+  0% {
+    transform: rotateY(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: rotateY(-105deg);
+    opacity: 0;
+  }
+}
+
+@keyframes flipbook-single-prev {
+  0% {
+    transform: rotateY(-95deg);
+    opacity: 0;
+  }
+  100% {
+    transform: rotateY(0deg);
+    opacity: 1;
+  }
+}
+
+@layer utilities {
+  .flipbook-stage {
+    perspective: 2400px;
+  }
+
+  .flipbook-leaf {
+    transform-style: preserve-3d;
+    transform-origin: left center;
+  }
+
+  .flipbook-face {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .flipbook-face-back {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform: rotateY(180deg);
+  }
+
+  .animate-flipbook-next {
+    animation: flipbook-turn-next 580ms cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+  }
+
+  .animate-flipbook-prev {
+    animation: flipbook-turn-prev 580ms cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+  }
+
+  .animate-flipbook-shadow {
+    animation: flipbook-shadow-sweep 580ms ease-in-out forwards;
+  }
+
+  .animate-flipbook-single-next {
+    transform-origin: left center;
+    animation: flipbook-single-next 420ms cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+  }
+
+  .animate-flipbook-single-prev {
+    transform-origin: left center;
+    animation: flipbook-single-prev 420ms cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+  }
+
+  .flipbook-paper-edges {
+    background-image: repeating-linear-gradient(
+      to right,
+      #f8f6f0 0px,
+      #f8f6f0 1px,
+      #d8d1c2 1px,
+      #d8d1c2 2px
+    );
+  }
+
+  .flipbook-gutter-shadow {
+    background-image: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(5, 41, 84, 0.04) 26%,
+      rgba(5, 41, 84, 0.16) 46%,
+      rgba(5, 41, 84, 0.3) 50%,
+      rgba(5, 41, 84, 0.15) 54%,
+      rgba(5, 41, 84, 0.04) 74%,
+      transparent 100%
+    );
+  }
+}
+

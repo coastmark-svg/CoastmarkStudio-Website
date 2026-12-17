@@ -1,0 +1,6 @@
+{
+  "name": "Coastmark Business Studio",
+  "description": "Coastmark Business Studio — Your business. Better supported.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
