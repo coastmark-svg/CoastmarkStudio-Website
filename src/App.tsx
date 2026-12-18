@@ -4,8 +4,10 @@
  */
 
 import { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Lock, Menu, X } from 'lucide-react';
+import { OpeningSoonModal } from './components/OpeningSoonModal';
 import { PrototypePage } from './components/PrototypePages';
+import { LAUNCH_GATE_ENABLED, LAUNCH_PREVIEW_STORAGE_KEY } from './utils/launchGate';
 import { getPageFromHash, type PageId } from './utils/navigation';
 
 type HeroTimeOfDay = 'day' | 'evening' | 'night';
@@ -134,6 +136,32 @@ export default function App() {
   const [loginModalOpen, setLoginModalOpen] = useState<boolean>(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [heroTimeOfDay, setHeroTimeOfDay] = useState<HeroTimeOfDay>(() => getHeroTimeOfDay());
+  const [isPreviewUnlocked, setIsPreviewUnlocked] = useState<boolean>(() => {
+    if (!LAUNCH_GATE_ENABLED || typeof window === 'undefined') return true;
+    try {
+      return window.localStorage.getItem(LAUNCH_PREVIEW_STORAGE_KEY) === 'true';
+    } catch {
+      return false;
+    }
+  });
+
+  const handleUnlockPreview = () => {
+    setIsPreviewUnlocked(true);
+    try {
+      window.localStorage.setItem(LAUNCH_PREVIEW_STORAGE_KEY, 'true');
+    } catch {
+      // Ignore storage failures in restricted contexts
+    }
+  };
+
+  const handleLockPreview = () => {
+    setIsPreviewUnlocked(false);
+    try {
+      window.localStorage.removeItem(LAUNCH_PREVIEW_STORAGE_KEY);
+    } catch {
+      // Ignore storage failures in restricted contexts
+    }
+  };
 
   useEffect(() => {
     const syncHeroTime = () => {
@@ -452,6 +480,24 @@ export default function App() {
             </div>
           </div>
         </div>
+      )}
+
+      {/* Pre-Launch Opening Soon Modal (Option 1: Secret Double-Click Passcode Bypass) */}
+      {LAUNCH_GATE_ENABLED && !isPreviewUnlocked && (
+        <OpeningSoonModal onUnlock={handleUnlockPreview} />
+      )}
+
+      {/* Discreet Corner Control to Re-Lock Preview Mode After Bypass */}
+      {LAUNCH_GATE_ENABLED && isPreviewUnlocked && (
+        <button
+          type="button"
+          onClick={handleLockPreview}
+          title="Return to Opening Soon screen"
+          className="fixed bottom-4 left-4 z-40 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#052954]/90 text-white text-xs font-medium border border-white/25 shadow-lg hover:bg-[#052954] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052954]"
+        >
+          <Lock className="w-3.5 h-3.5 text-[#F6D37A]" aria-hidden="true" />
+          <span>Lock Preview</span>
+        </button>
       )}
     </div>
   );
