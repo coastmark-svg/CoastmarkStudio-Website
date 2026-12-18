@@ -3,7 +3,11 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { CalendarCheck, Palette, Share2, type LucideIcon } from 'lucide-react';
+import { useState } from 'react';
+import { CalendarCheck, Info, Palette, Share2, type LucideIcon } from 'lucide-react';
+import { AdministrativeSupportModal } from './AdministrativeSupportModal';
+import { CreativeServicesModal } from './CreativeServicesModal';
+import { SocialMediaSupportModal } from './SocialMediaSupportModal';
 
 interface ServicePanel {
   id: string;
@@ -47,22 +51,18 @@ const SERVICE_PANELS: readonly ServicePanel[] = [
 ];
 
 export function ServicesPage() {
+  const [activeServiceModal, setActiveServiceModal] = useState<string | null>(null);
+
   return (
     <>
       <div className="flow-root">
-        <div className="mb-5 sm:mb-3 sm:ml-7 md:ml-9 sm:float-right w-48 sm:w-48 md:w-[215px] mx-auto sm:mx-0">
-          <div className="relative rounded-2xl overflow-hidden">
-            <img
-              src="./assets/aistudio/file_00000000604c81f59f6f255075a20d5f_2_3c9a9307.jpg"
-              alt="Coastmark Business Studio Service Menu"
-              referrerPolicy="no-referrer"
-              className="w-full h-auto block rounded-2xl"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 rounded-2xl shadow-[inset_0_0_20px_10px_#ffffff] bg-[radial-gradient(ellipse_at_center,transparent_64%,rgba(255,255,255,0.45)_86%,#ffffff_100%)]"
-            />
-          </div>
+        <div className="portrait:hidden mb-5 sm:mb-3 sm:ml-7 md:ml-9 sm:float-right w-56 sm:w-56 md:w-[250px] lg:w-[275px] mx-auto sm:mx-0">
+          <img
+            src="./assets/aistudio/file_00000000efd481f5b1edce71772d9350_dc3569cb.png"
+            alt="Embossed cream spiral notepad listing checked items for Organization, Appointments, Social Media, and Creative Services alongside a silver pen, coffee mug, plant, and laptop"
+            referrerPolicy="no-referrer"
+            className="w-full h-auto block"
+          />
         </div>
 
         <h1
@@ -112,15 +112,42 @@ export function ServicesPage() {
                 </p>
               </div>
 
-              <div className="p-6 flex-1 space-y-3 text-sm leading-relaxed text-[#2A496B]">
-                {service.paragraphs.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
+              <div className="p-6 flex-1 flex flex-col justify-between gap-5 text-sm leading-relaxed text-[#2A496B]">
+                <div className="space-y-3">
+                  {service.paragraphs.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
+
+                <div className="pt-4 border-t border-[#E2E8F0] flex justify-end">
+                  <button
+                    type="button"
+                    onClick={() => setActiveServiceModal(service.id)}
+                    aria-haspopup="dialog"
+                    aria-expanded={activeServiceModal === service.id}
+                    className="inline-flex items-center gap-2 min-h-[40px] px-3 py-1.5 -mr-3 rounded-lg text-sm font-semibold text-[#052954] hover:text-[#0B3D78] hover:bg-[#E8EEF3]/70 transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052954]"
+                  >
+                    <Info className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>More information</span>
+                  </button>
+                </div>
               </div>
             </article>
           );
         })}
       </div>
+
+      {activeServiceModal === 'administrative-support' && (
+        <AdministrativeSupportModal onClose={() => setActiveServiceModal(null)} />
+      )}
+
+      {activeServiceModal === 'social-media-management' && (
+        <SocialMediaSupportModal onClose={() => setActiveServiceModal(null)} />
+      )}
+
+      {activeServiceModal === 'creative-services' && (
+        <CreativeServicesModal onClose={() => setActiveServiceModal(null)} />
+      )}
     </>
   );
 }

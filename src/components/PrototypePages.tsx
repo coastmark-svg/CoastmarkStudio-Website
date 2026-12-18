@@ -25,10 +25,59 @@ const PAGE_TITLES: Record<Exclude<PageId, 'home'>, string> = {
   'how-coastmark-can-help': 'How Coastmark Can Help.',
 };
 
+const CONTACT_BACKGROUND_IMAGE =
+  './assets/aistudio/file_00000000ab3c81f5840742328a34bdd0_463f5f9f.png';
+
 // SEO & AEO: Renders semantic section landmarks (<section>, <h1>-<h3>, <article>) and clear entity/FAQ copy
 // aligned with the Schema.org ProfessionalService, OfferCatalog, and FAQPage JSON-LD in index.html.
 export function PrototypePage({ page }: PrototypePageProps) {
   const title = PAGE_TITLES[page];
+
+  if (page === 'contact') {
+    return (
+      <section
+        id={page}
+        aria-labelledby="contact-title"
+        className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 pt-3 sm:pt-4 pb-8 sm:pb-12"
+      >
+        <div className="relative overflow-hidden bg-[#F5EDE4] rounded-2xl border border-[#D4DCE4] min-h-[380px] sm:min-h-[430px] lg:min-h-[465px] p-5 sm:p-8 lg:px-9 lg:py-7 flex items-center">
+          {/* Dedicated Embossed Coastal Studio Contact Backdrop */}
+          <img
+            src={CONTACT_BACKGROUND_IMAGE}
+            alt=""
+            aria-hidden="true"
+            referrerPolicy="no-referrer"
+            className="absolute inset-0 w-full h-full object-cover object-[22%_center] lg:object-[center_68%]"
+          />
+
+          {/* Subtle Left Contrast Scrim Preserving Right Monitor View */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-b from-[#FFFFFF]/72 via-[#FFFFFF]/42 to-[#FFFFFF]/12 lg:bg-gradient-to-r lg:from-[#FFFFFF]/68 lg:via-[#FFFFFF]/32 lg:via-58% lg:to-transparent"
+          />
+
+          {/* Left-Aligned Foreground Header & Frosted Contact Form */}
+          <div className="relative z-10 w-full lg:max-w-[560px]">
+            <div>
+              <h1
+                id="contact-title"
+                className="font-display text-[clamp(1.85rem,3.4vw,2.65rem)] font-bold tracking-tight leading-[1.05] text-[#052954] text-balance"
+              >
+                {title}
+              </h1>
+              <p className="mt-1.5 text-sm sm:text-[15px] font-medium leading-snug text-[#2A496B]">
+                If you&apos;d like to know more about our services and how we can help get in touch
+              </p>
+            </div>
+
+            <div className="mt-4">
+              <ContactForm />
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section
@@ -37,7 +86,7 @@ export function PrototypePage({ page }: PrototypePageProps) {
       className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 pt-3 sm:pt-4 pb-8 sm:pb-12"
     >
       <div className="bg-white rounded-2xl border border-[#D4DCE4] min-h-[380px] sm:min-h-[430px] lg:min-h-[480px] px-6 sm:px-10 md:px-12 lg:px-16 pt-6 sm:pt-8 md:pt-9 lg:pt-10 pb-8 sm:pb-10 md:pb-12">
-        {/* Page Header (Welcome, Packages, Projects, Contact & Case Studies pages) */}
+        {/* Page Header (Welcome, Packages, Projects & Case Studies pages) */}
         {page !== 'services' && (
           <div className="max-w-3xl">
             <h1
@@ -58,10 +107,6 @@ export function PrototypePage({ page }: PrototypePageProps) {
             ) : page === 'projects' ? (
               <p className="mt-3 text-lg sm:text-xl font-medium leading-relaxed text-[#3B5572]">
                 Focused, fixed-scope support for specific business milestones — no monthly retainer required.
-              </p>
-            ) : page === 'contact' ? (
-              <p className="mt-3 text-lg sm:text-xl font-medium leading-relaxed text-[#3B5572]">
-                If you&apos;d like to know more about our services and how we can help get in touch
               </p>
             ) : (
               <p className="mt-3 text-lg sm:text-xl font-medium leading-relaxed text-[#3B5572]">
@@ -154,26 +199,6 @@ export function PrototypePage({ page }: PrototypePageProps) {
           </div>
         )}
 
-        {page === 'contact' && (
-          <div className="mt-8 sm:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            <ContactForm />
-
-            <div className="lg:col-span-5 flex justify-center lg:justify-end">
-              <div className="relative w-full max-w-md lg:max-w-none rounded-2xl overflow-hidden">
-                <img
-                  src="./assets/aistudio/file_00000000c90081f5a4f7495b6781d3cc_b86ceeac.png"
-                  alt="Coastmark Business Studio Contact Us desk illustration"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-auto block rounded-2xl"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 rounded-2xl shadow-[inset_0_0_24px_14px_#ffffff] bg-[radial-gradient(ellipse_at_center,transparent_62%,rgba(255,255,255,0.45)_85%,#ffffff_100%)]"
-                />
-              </div>
-            </div>
-          </div>
-        )}
         {page === 'how-coastmark-can-help' && <HowCoastmarkHelpsPage />}
 
         {page === 'projects' && <ProjectsPage />}

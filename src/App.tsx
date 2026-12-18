@@ -8,22 +8,12 @@ import { Lock, Menu, X } from 'lucide-react';
 import { OpeningSoonModal } from './components/OpeningSoonModal';
 import { PrototypePage } from './components/PrototypePages';
 import { LAUNCH_GATE_ENABLED, LAUNCH_PREVIEW_STORAGE_KEY } from './utils/launchGate';
+import {
+  HERO_IMAGES,
+  getHeroTimeOfDay,
+  type HeroTimeOfDay,
+} from './utils/heroTheme';
 import { getPageFromHash, type PageId } from './utils/navigation';
-
-type HeroTimeOfDay = 'day' | 'evening' | 'night';
-
-const HERO_IMAGES: Record<HeroTimeOfDay, string> = {
-  day: './assets/aistudio/Hero_Day_520e11a9.png',
-  evening: './assets/aistudio/Hero_Evening_6c8f52a4.png',
-  night: './assets/aistudio/Hero_Night_7f5c79d5.png',
-};
-
-function getHeroTimeOfDay(date: Date = new Date()): HeroTimeOfDay {
-  const hour = date.getHours();
-  if (hour >= 6 && hour < 17) return 'day';
-  if (hour >= 17 && hour < 20) return 'evening';
-  return 'night';
-}
 
 const CLIENT_PORTAL_URL = 'https://ais-pre-blcacmvuqm477jjr3glktj-915422076387.us-east1.run.app';
 

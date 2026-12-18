@@ -141,19 +141,19 @@ export function ContactForm() {
     return (
       <div
         role="status"
-        className="lg:col-span-7 rounded-xl bg-[#F8FAFC] border border-[#D4DCE4] p-6 sm:p-8 flex flex-col justify-center min-h-[360px]"
+        className="w-full rounded-xl bg-[#E5EAF0]/78 backdrop-blur-md border border-white/60 shadow-[0_12px_36px_rgba(4,30,61,0.22)] p-5 sm:p-7 flex flex-col justify-center min-h-[340px]"
       >
-        <div className="w-11 h-11 rounded-lg bg-[#E8EEF3] text-[#052954] flex items-center justify-center mb-4">
+        <div className="w-11 h-11 rounded-lg bg-white/80 text-[#052954] flex items-center justify-center mb-4">
           <CheckCircle2 className="w-5 h-5" aria-hidden="true" />
         </div>
         <h2 className="text-xl font-semibold tracking-tight text-[#052954]">
           Thank you for reaching out
         </h2>
-        <p className="mt-2 text-sm sm:text-[15px] leading-relaxed text-[#2A496B] max-w-md">
+        <p className="mt-2 text-sm sm:text-[15px] leading-relaxed text-[#1B3A5C] max-w-md">
           Your message to{' '}
-          <span className="font-medium text-[#052954]">{RECIPIENT_EMAIL}</span> has been
+          <span className="font-semibold text-[#052954]">{RECIPIENT_EMAIL}</span> has been
           prepared in your email app. We will review your inquiry and follow up at{' '}
-          <span className="font-medium text-[#052954]">{values.email}</span>.
+          <span className="font-semibold text-[#052954]">{values.email}</span>.
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <a
@@ -165,7 +165,7 @@ export function ContactForm() {
           <button
             type="button"
             onClick={handleReset}
-            className="px-5 py-2.5 min-h-[44px] text-sm font-medium rounded-lg bg-white text-[#052954] border border-[#CFD8E1] hover:bg-[#E8EEF3] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052954]"
+            className="px-5 py-2.5 min-h-[44px] text-sm font-medium rounded-lg bg-white/95 text-[#052954] border border-[#CFD8E1] hover:bg-white transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052954]"
           >
             Send Another Message
           </button>
@@ -178,11 +178,11 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="lg:col-span-7 rounded-xl bg-[#F8FAFC] border border-[#D4DCE4] p-6 sm:p-8 space-y-5"
+      className="w-full rounded-xl bg-[#E5EAF0]/76 backdrop-blur-md border border-white/60 shadow-[0_12px_36px_rgba(4,30,61,0.22)] p-4 sm:p-5 space-y-3"
     >
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
-          <label htmlFor="contact-name" className="block text-sm font-medium text-[#052954] mb-1.5">
+          <label htmlFor="contact-name" className="block text-xs sm:text-[13px] font-semibold text-[#052954] mb-1">
             Name
           </label>
           <input
@@ -194,7 +194,7 @@ export function ContactForm() {
             onChange={handleChange}
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? 'contact-name-error' : undefined}
-            className={`w-full h-11 px-3.5 rounded-lg bg-white border text-sm text-[#052954] placeholder:text-[#8A9BAE] transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#052954]/20 ${
+            className={`w-full h-9 sm:h-10 px-3 rounded-lg bg-white/92 border text-sm text-[#052954] placeholder:text-[#8A9BAE] transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#052954]/20 ${
               errors.name
                 ? 'border-red-600 focus:border-red-600'
                 : 'border-[#CFD8E1] focus:border-[#052954]'
@@ -208,7 +208,7 @@ export function ContactForm() {
         </div>
 
         <div>
-          <label htmlFor="contact-company" className="block text-sm font-medium text-[#052954] mb-1.5">
+          <label htmlFor="contact-company" className="block text-xs sm:text-[13px] font-semibold text-[#052954] mb-1">
             Company Name
           </label>
           <input
@@ -218,14 +218,14 @@ export function ContactForm() {
             autoComplete="organization"
             value={values.company}
             onChange={handleChange}
-            className="w-full h-11 px-3.5 rounded-lg bg-white border border-[#CFD8E1] text-sm text-[#052954] placeholder:text-[#8A9BAE] transition-colors duration-150 focus:outline-none focus:border-[#052954] focus:ring-2 focus:ring-[#052954]/20"
+            className="w-full h-9 sm:h-10 px-3 rounded-lg bg-white/92 border border-[#CFD8E1] text-sm text-[#052954] placeholder:text-[#8A9BAE] transition-colors duration-150 focus:outline-none focus:border-[#052954] focus:ring-2 focus:ring-[#052954]/20"
           />
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
-          <label htmlFor="contact-email" className="block text-sm font-medium text-[#052954] mb-1.5">
+          <label htmlFor="contact-email" className="block text-xs sm:text-[13px] font-semibold text-[#052954] mb-1">
             Email Address
           </label>
           <input
@@ -237,7 +237,7 @@ export function ContactForm() {
             onChange={handleChange}
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? 'contact-email-error' : undefined}
-            className={`w-full h-11 px-3.5 rounded-lg bg-white border text-sm text-[#052954] placeholder:text-[#8A9BAE] transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#052954]/20 ${
+            className={`w-full h-9 sm:h-10 px-3 rounded-lg bg-white/92 border text-sm text-[#052954] placeholder:text-[#8A9BAE] transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#052954]/20 ${
               errors.email
                 ? 'border-red-600 focus:border-red-600'
                 : 'border-[#CFD8E1] focus:border-[#052954]'
@@ -251,7 +251,7 @@ export function ContactForm() {
         </div>
 
         <div>
-          <label htmlFor="contact-phone" className="block text-sm font-medium text-[#052954] mb-1.5">
+          <label htmlFor="contact-phone" className="block text-xs sm:text-[13px] font-semibold text-[#052954] mb-1">
             Phone Number
           </label>
           <input
@@ -263,7 +263,7 @@ export function ContactForm() {
             onChange={handleChange}
             aria-invalid={Boolean(errors.phone)}
             aria-describedby={errors.phone ? 'contact-phone-error' : undefined}
-            className={`w-full h-11 px-3.5 rounded-lg bg-white border text-sm text-[#052954] placeholder:text-[#8A9BAE] transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#052954]/20 ${
+            className={`w-full h-9 sm:h-10 px-3 rounded-lg bg-white/92 border text-sm text-[#052954] placeholder:text-[#8A9BAE] transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#052954]/20 ${
               errors.phone
                 ? 'border-red-600 focus:border-red-600'
                 : 'border-[#CFD8E1] focus:border-[#052954]'
@@ -278,7 +278,7 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="contact-website" className="block text-sm font-medium text-[#052954] mb-1.5">
+        <label htmlFor="contact-website" className="block text-xs sm:text-[13px] font-semibold text-[#052954] mb-1">
           Website URL
         </label>
         <input
@@ -290,7 +290,7 @@ export function ContactForm() {
           onChange={handleChange}
           aria-invalid={Boolean(errors.website)}
           aria-describedby={errors.website ? 'contact-website-error' : undefined}
-          className={`w-full h-11 px-3.5 rounded-lg bg-white border text-sm text-[#052954] placeholder:text-[#8A9BAE] transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#052954]/20 ${
+          className={`w-full h-9 sm:h-10 px-3 rounded-lg bg-white/92 border text-sm text-[#052954] placeholder:text-[#8A9BAE] transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#052954]/20 ${
             errors.website
               ? 'border-red-600 focus:border-red-600'
               : 'border-[#CFD8E1] focus:border-[#052954]'
@@ -304,34 +304,34 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="contact-message" className="block text-sm font-medium text-[#052954] mb-1.5">
+        <label htmlFor="contact-message" className="block text-xs sm:text-[13px] font-semibold text-[#052954] mb-1">
           How can we help
         </label>
         <textarea
           id="contact-message"
           name="message"
-          rows={4}
+          rows={2}
           value={values.message}
           onChange={handleChange}
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? 'contact-message-error' : undefined}
-          className={`w-full px-3.5 py-2.5 rounded-lg bg-white border text-sm text-[#052954] placeholder:text-[#8A9BAE] resize-y transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#052954]/20 ${
+          className={`w-full px-3 py-2 rounded-lg bg-white/92 border text-sm text-[#052954] placeholder:text-[#8A9BAE] resize-y transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#052954]/20 ${
             errors.message
               ? 'border-red-600 focus:border-red-600'
               : 'border-[#CFD8E1] focus:border-[#052954]'
           }`}
         />
         {errors.message && (
-          <p id="contact-message-error" className="mt-1.5 text-xs font-medium text-red-700">
+          <p id="contact-message-error" className="mt-1 text-xs font-medium text-red-700">
             {errors.message}
           </p>
         )}
       </div>
 
-      <div className="pt-1">
+      <div className="pt-0.5">
         <button
           type="submit"
-          className="px-6 py-2.5 min-h-[44px] text-sm font-medium rounded-lg bg-[#052954] text-white hover:bg-[#0B3D78] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052954]"
+          className="px-5 py-2 min-h-[40px] text-sm font-medium rounded-lg bg-[#052954] text-white hover:bg-[#0B3D78] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052954]"
         >
           Send Message
         </button>

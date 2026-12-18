@@ -3,14 +3,22 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Mail } from 'lucide-react';
+import { useState } from 'react';
+import { Info, Mail } from 'lucide-react';
+import { AdministrativeSupportPackageModal } from './AdministrativeSupportPackageModal';
+import { GrowthSupportPackageModal } from './GrowthSupportPackageModal';
+import { SocialMediaSupportPackageModal } from './SocialMediaSupportPackageModal';
 import {
   PACKAGES_CONTACT_EMAIL,
   RETAINER_GUIDELINES,
   SUPPORT_PACKAGES,
+  type SupportPackage,
 } from '../utils/packages';
 
 export function PackagesPage() {
+  const [activePackageModal, setActivePackageModal] =
+    useState<SupportPackage | null>(null);
+
   return (
     <div className="mt-8 sm:mt-10 space-y-10 sm:space-y-12">
       {/* Monthly Support Packages Grid */}
@@ -72,15 +80,16 @@ export function PackagesPage() {
                 </div>
 
                 <div className="pt-4 border-t border-[#E2E8F0] flex justify-end">
-                  <a
-                    href={pkg.detailsPdfUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`More details about ${pkg.title} (opens PDF in a new tab)`}
-                    className="inline-flex items-center text-sm font-medium text-[#052954] hover:text-[#0B3D78] no-underline hover:underline underline-offset-4 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052954] rounded-sm"
+                  <button
+                    type="button"
+                    onClick={() => setActivePackageModal(pkg)}
+                    aria-haspopup="dialog"
+                    aria-expanded={activePackageModal?.id === pkg.id}
+                    className="inline-flex items-center gap-2 min-h-[40px] px-3 py-1.5 -mr-3 rounded-lg text-sm font-semibold text-[#052954] hover:text-[#0B3D78] hover:bg-[#E8EEF3]/70 transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052954]"
                   >
-                    More details...
-                  </a>
+                    <Info className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>More information</span>
+                  </button>
                 </div>
               </div>
             </article>
@@ -128,6 +137,27 @@ export function PackagesPage() {
           ))}
         </ul>
       </section>
+
+      {activePackageModal?.id === 'administrative-support' && (
+        <AdministrativeSupportPackageModal
+          pdfUrl={activePackageModal.detailsPdfUrl}
+          onClose={() => setActivePackageModal(null)}
+        />
+      )}
+
+      {activePackageModal?.id === 'social-media-support' && (
+        <SocialMediaSupportPackageModal
+          pdfUrl={activePackageModal.detailsPdfUrl}
+          onClose={() => setActivePackageModal(null)}
+        />
+      )}
+
+      {activePackageModal?.id === 'growth-support' && (
+        <GrowthSupportPackageModal
+          pdfUrl={activePackageModal.detailsPdfUrl}
+          onClose={() => setActivePackageModal(null)}
+        />
+      )}
     </div>
   );
 }

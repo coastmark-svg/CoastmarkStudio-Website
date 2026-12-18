@@ -5,7 +5,11 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { SOCIAL_MEDIA_AUDITS, SOCIAL_MEDIA_AUDITS_EMAIL } from './projects';
+import {
+  BRANDING_OPTIONS,
+  PROJECTS_CONTACT_EMAIL,
+  SOCIAL_MEDIA_AUDITS,
+} from './projects';
 import {
   PACKAGES_CONTACT_EMAIL,
   RETAINER_GUIDELINES,
@@ -46,7 +50,48 @@ test('SOCIAL_MEDIA_AUDITS defines the two audit tiers with accurate pricing and 
     ),
     true
   );
-  assert.equal(SOCIAL_MEDIA_AUDITS_EMAIL, 'audits@coastmarkbusinessstudio.com');
+  assert.equal(PROJECTS_CONTACT_EMAIL, 'projects@coastmarkbusinessstudio.com');
+});
+
+test('BRANDING_OPTIONS defines Brand Audit and Brand Essentials with pricing and all eight items each', () => {
+  assert.equal(BRANDING_OPTIONS.length, 2);
+  assert.deepEqual(
+    BRANDING_OPTIONS.map((option) => ({
+      id: option.id,
+      title: option.title,
+      price: option.price,
+    })),
+    [
+      { id: 'brand-audit', title: 'Brand Audit', price: '$195' },
+      { id: 'brand-essentials', title: 'Brand Essentials', price: '$795' },
+    ]
+  );
+  assert.deepEqual(
+    BRANDING_OPTIONS[0].items.map((item) => item.label),
+    [
+      'Logo and identity',
+      'Colours',
+      'Typography',
+      'Marketing materials',
+      'Website',
+      'Social media',
+      'Brand messaging',
+      'Overall impression',
+    ]
+  );
+  assert.deepEqual(
+    BRANDING_OPTIONS[1].items.map((item) => item.label),
+    [
+      'Brand discovery',
+      'Logo development',
+      'Logo variations',
+      'Colour palette',
+      'Typography',
+      'Brand style guide',
+      'Social media branding',
+      'Final assets',
+    ]
+  );
 });
 
 test('SUPPORT_PACKAGES defines all three packages with exact pricing, hours, services, and PDF handouts', () => {
