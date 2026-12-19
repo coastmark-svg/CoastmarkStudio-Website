@@ -15,6 +15,39 @@ interface OpeningSoonModalProps {
   onUnlock: () => void;
 }
 
+interface ImageBox {
+  top: number;
+  left: number;
+  width: number;
+  height: number;
+}
+
+interface ExpandedStageState {
+  index: number;
+  box: ImageBox;
+  isExpanded: boolean;
+  isClosing: boolean;
+}
+
+function getTargetImageBox(naturalWidth: number, naturalHeight: number): ImageBox {
+  const padding = window.innerWidth < 640 ? 16 : 32;
+  const topReserve = window.innerWidth < 640 ? 64 : 72;
+  const availableWidth = Math.max(120, window.innerWidth - padding * 2);
+  const availableHeight = Math.max(120, window.innerHeight - padding - topReserve);
+  const aspect = naturalWidth > 0 && naturalHeight > 0 ? naturalWidth / naturalHeight : 16 / 9;
+
+  let width = availableWidth;
+  let height = width / aspect;
+  if (height > availableHeight) {
+    height = availableHeight;
+    width = height * aspect;
+  }
+
+  const left = (window.innerWidth - width) / 2;
+  const top = topReserve + (availableHeight - height) / 2;
+  return { top, left, width, height };
+}
+
 const COASTMARK_LOGO_SRC = './assets/aistudio/Coastmark-logo_horizontal_transparent_25460f42.png';
 const BLUEPRINT_HERO_SRC = './assets/aistudio/New_Blueprint_cdfe1d98.png';
 const BUILD_STAGE_IMAGES = [
@@ -44,7 +77,11 @@ export function OpeningSoonModal({ onUnlock }: OpeningSoonModalProps) {
   const [passcodePromptOpen, setPasscodePromptOpen] = useState(false);
   const [passcodeInput, setPasscodeInput] = useState('');
   const [passcodeError, setPasscodeError] = useState('');
+  const [expandedStage, setExpandedStage] = useState<ExpandedStageState | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const stageButtonRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const stageImgRefs = useRef<(HTMLImageElement | null)[]>([]);
+  const closeTimeoutRef = useRef<number | null>(null);
 
   useEffect(() => {
     const tick = () => {
@@ -82,6 +119,116 @@ export function OpeningSoonModal({ onUnlock }: OpeningSoonModalProps) {
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [passcodePromptOpen]);
+
+  const openExpandedStage = (index: number) => {
+    if (closeTimeoutRef.current !== null) {
+      window.clearTimeout(closeTimeoutRef.current);
+      closeTimeoutRef.current = null;
+    }
+
+    const buttonEl = stageButtonRefs.current[index];
+    const imgEl = stageImgRefs.current[index];
+    if (!buttonEl) return;
+
+    const rect = buttonEl.getBoundingClientRect();
+    const originBox: ImageBox = {
+      top: rect.top,
+      left: rect.left,
+      width: rect.width,
+      height: rect.height,
+    };
+
+    setExpandedStage({
+      index,
+      box: originBox,
+      isExpanded: false,
+      isClosing: false,
+    });
+
+    const targetBox = getTargetImageBox(
+      imgEl?.naturalWidth ?? rect.width,
+      imgEl?.naturalHeight ?? rect.height
+    );
+
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        setExpandedStage((current) =>
+          current && current.index === index && !current.isClosing
+            ? { ...current, box: targetBox, isExpanded: true }
+            : current
+        );
+      });
+    });
+  };
+
+  const closeExpandedStage = () => {
+    if (!expandedStage || expandedStage.isClosing) return;
+
+    const closingIndex = expandedStage.index;
+    const buttonEl = stageButtonRefs.current[closingIndex];
+    const rect = buttonEl?.getBoundingClientRect();
+    const originBox: ImageBox = rect
+      ? {
+          top: rect.top,
+          left: rect.left,
+          width: rect.width,
+          height: rect.height,
+        }
+      : expandedStage.box;
+
+    setExpandedStage({
+      index: closingIndex,
+      box: originBox,
+      isExpanded: false,
+      isClosing: true,
+    });
+
+    closeTimeoutRef.current = window.setTimeout(() => {
+      setExpandedStage(null);
+      closeTimeoutRef.current = null;
+      buttonEl?.focus();
+    }, 320);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (closeTimeoutRef.current !== null) {
+        window.clearTimeout(closeTimeoutRef.current);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!expandedStage) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.stopPropagation();
+        closeExpandedStage();
+      }
+    };
+
+    const handleResize = () => {
+      setExpandedStage((current) => {
+        if (!current || current.isClosing) return current;
+        const imgEl = stageImgRefs.current[current.index];
+        return {
+          ...current,
+          box: getTargetImageBox(
+            imgEl?.naturalWidth ?? 16,
+            imgEl?.naturalHeight ?? 9
+          ),
+        };
+      });
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('resize', handleResize);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('resize', handleResize);
+    };
+  }, [expandedStage]);
 
   const openSecretBypass = () => {
     setPasscodeError('');
@@ -166,19 +313,34 @@ export function OpeningSoonModal({ onUnlock }: OpeningSoonModalProps) {
 
               {/* Right Column: Build 1, 2, 3 Arranged Vertically in Numerical Order */}
               <div className="grid grid-cols-3 md:grid-cols-1 gap-2 sm:gap-2.5">
-                {BUILD_STAGE_IMAGES.map((stage) => (
-                  <div
-                    key={stage.step}
-                    className="rounded-md overflow-hidden border border-[#6FD3E6]/35 bg-[#082447] shadow-[0_4px_14px_rgba(3,18,40,0.3)]"
-                  >
-                    <img
-                      src={stage.src}
-                      alt={stage.alt}
-                      referrerPolicy="no-referrer"
-                      className="w-full h-auto block"
-                    />
-                  </div>
-                ))}
+                {BUILD_STAGE_IMAGES.map((stage, index) => {
+                  const isActiveOrigin = expandedStage?.index === index;
+
+                  return (
+                    <button
+                      key={stage.step}
+                      ref={(el) => {
+                        stageButtonRefs.current[index] = el;
+                      }}
+                      type="button"
+                      onClick={() => openExpandedStage(index)}
+                      aria-label={`View larger image: ${stage.alt}`}
+                      className={`group relative rounded-md overflow-hidden border border-[#6FD3E6]/35 hover:border-[#6FD3E6] bg-[#082447] shadow-[0_4px_14px_rgba(3,18,40,0.3)] cursor-zoom-in transition-[border-color,opacity] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6FD3E6] ${
+                        isActiveOrigin ? 'opacity-0' : 'opacity-100'
+                      }`}
+                    >
+                      <img
+                        ref={(el) => {
+                          stageImgRefs.current[index] = el;
+                        }}
+                        src={stage.src}
+                        alt={stage.alt}
+                        referrerPolicy="no-referrer"
+                        className="w-full h-auto block transition-transform duration-200 group-hover:scale-[1.02]"
+                      />
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -272,6 +434,49 @@ export function OpeningSoonModal({ onUnlock }: OpeningSoonModalProps) {
                 </div>
               </div>
             </form>
+          </div>
+        )}
+        {/* Fullscreen Zoom Lightbox for Build Stage Images */}
+        {expandedStage && (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={BUILD_STAGE_IMAGES[expandedStage.index].alt}
+            onClick={closeExpandedStage}
+            className={`fixed inset-0 z-[60] transition-opacity duration-300 ease-out ${
+              expandedStage.isExpanded
+                ? 'bg-[#041E3D]/92 opacity-100'
+                : 'bg-[#041E3D]/0 opacity-0'
+            }`}
+          >
+            <button
+              type="button"
+              onClick={(event) => {
+                event.stopPropagation();
+                closeExpandedStage();
+              }}
+              aria-label="Close enlarged image"
+              className={`fixed top-4 right-4 sm:top-5 sm:right-6 z-[70] inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-lg bg-white text-[#052954] font-semibold text-sm shadow-[0_8px_24px_rgba(0,0,0,0.35)] hover:bg-[#E8EEF3] cursor-pointer transition-opacity duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+                expandedStage.isExpanded ? 'opacity-100' : 'opacity-0'
+              }`}
+            >
+              <X className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>Close</span>
+            </button>
+
+            <img
+              src={BUILD_STAGE_IMAGES[expandedStage.index].src}
+              alt={BUILD_STAGE_IMAGES[expandedStage.index].alt}
+              referrerPolicy="no-referrer"
+              onClick={(event) => event.stopPropagation()}
+              style={{
+                top: `${expandedStage.box.top}px`,
+                left: `${expandedStage.box.left}px`,
+                width: `${expandedStage.box.width}px`,
+                height: `${expandedStage.box.height}px`,
+              }}
+              className="fixed z-[65] object-contain rounded-lg border border-[#6FD3E6]/45 shadow-[0_24px_64px_rgba(0,0,0,0.55)] transition-[top,left,width,height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            />
           </div>
         )}
       </div>

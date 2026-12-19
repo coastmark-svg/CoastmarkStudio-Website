@@ -26,7 +26,7 @@ const PAGE_TITLES: Record<Exclude<PageId, 'home'>, string> = {
 };
 
 const CONTACT_BACKGROUND_IMAGE =
-  './assets/aistudio/file_00000000f51481f5aab215412c9265ce_4d85238c.png';
+  './assets/aistudio/file_00000000e48c81f58e515f49f8465a91_9274b10d.png';
 
 // SEO & AEO: Renders semantic section landmarks (<section>, <h1>-<h3>, <article>) and clear entity/FAQ copy
 // aligned with the Schema.org ProfessionalService, OfferCatalog, and FAQPage JSON-LD in index.html.
