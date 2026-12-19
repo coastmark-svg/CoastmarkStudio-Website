@@ -45,7 +45,6 @@ export function OpeningSoonModal({ onUnlock }: OpeningSoonModalProps) {
   const [passcodeInput, setPasscodeInput] = useState('');
   const [passcodeError, setPasscodeError] = useState('');
   const inputRef = useRef<HTMLInputElement | null>(null);
-  const lastTapRef = useRef<number>(0);
 
   useEffect(() => {
     const tick = () => {
@@ -90,16 +89,6 @@ export function OpeningSoonModal({ onUnlock }: OpeningSoonModalProps) {
     setPasscodePromptOpen(true);
   };
 
-  const handleTouchDoubleTap = () => {
-    const now = Date.now();
-    if (now - lastTapRef.current < 350) {
-      lastTapRef.current = 0;
-      openSecretBypass();
-    } else {
-      lastTapRef.current = now;
-    }
-  };
-
   const handlePasscodeSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (isValidPreviewPasscode(passcodeInput)) {
@@ -127,8 +116,7 @@ export function OpeningSoonModal({ onUnlock }: OpeningSoonModalProps) {
         {/* White Header Containing the Coastmark Logo & Compact Countdown */}
         <header className="bg-white border-b border-[#D4DCE4] px-5 sm:px-8 py-3.5 sm:py-4 flex items-center justify-between gap-4 shrink-0">
           <div
-            onDoubleClick={openSecretBypass}
-            onTouchEnd={handleTouchDoubleTap}
+            onClick={openSecretBypass}
             className="select-none cursor-default flex items-center"
           >
             <img
@@ -156,12 +144,18 @@ export function OpeningSoonModal({ onUnlock }: OpeningSoonModalProps) {
           </div>
         </header>
 
-        {/* Scrollable Hero Body: Left Blueprint + Right Vertical Build 1-2-3 Stack + Tagline */}
+        {/* Scrollable Hero Body: Left Headline + Blueprint & Right Vertical Build 1-2-3 Stack */}
         <div className="flex-1 min-h-0 overflow-y-auto bg-[#0B2F5B]">
           <div className="w-full bg-[#0B2F5B] px-4 sm:px-6 py-4 sm:py-5">
-            <div className="grid grid-cols-1 md:grid-cols-[3fr_1fr] gap-3 sm:gap-3.5 items-center">
-              {/* Left-Aligned Main Construction Blueprint */}
-              <div className="w-full flex justify-start">
+            <div className="grid grid-cols-1 md:grid-cols-[3fr_1fr] gap-3 sm:gap-3.5 items-start">
+              {/* Left Column: Top-Aligned Headline Above Main Construction Blueprint */}
+              <div className="w-full flex flex-col gap-3 sm:gap-3.5">
+                <h1
+                  id="opening-soon-headline"
+                  className="font-display text-[clamp(1.2rem,2.35vw,1.72rem)] font-bold tracking-tight leading-[1.15] text-white text-left text-balance"
+                >
+                  We&apos;re building a better way to support your business
+                </h1>
                 <img
                   src={BLUEPRINT_HERO_SRC}
                   alt="Coastmark Business Studio brand logo construction blueprint"
@@ -188,23 +182,12 @@ export function OpeningSoonModal({ onUnlock }: OpeningSoonModalProps) {
               </div>
             </div>
           </div>
-
-          {/* One-Line Launch Message */}
-          <div className="px-5 sm:px-8 py-5 sm:py-6 border-t border-[#6FD3E6]/25 bg-[#082447] text-center">
-            <h1
-              id="opening-soon-headline"
-              className="font-display text-[clamp(1.125rem,2.45vw,1.68rem)] font-bold tracking-tight leading-snug text-white md:whitespace-nowrap"
-            >
-              We&apos;re building a better way to support your business
-            </h1>
-          </div>
         </div>
 
         {/* Clean White Modal Footer */}
         <footer className="bg-white border-t border-[#D4DCE4] px-5 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0 text-xs sm:text-[13px] text-[#3B5572]">
           <span
-            onDoubleClick={openSecretBypass}
-            onTouchEnd={handleTouchDoubleTap}
+            onClick={openSecretBypass}
             className="select-none cursor-default font-medium tabular-nums"
           >
             &copy; 2027 Coastmark Business Studio
@@ -219,7 +202,7 @@ export function OpeningSoonModal({ onUnlock }: OpeningSoonModalProps) {
           </a>
         </footer>
 
-        {/* Hidden Team Passcode Prompt (Revealed only on Double-Click) */}
+        {/* Hidden Team Passcode Prompt (Revealed on Single-Click) */}
         {passcodePromptOpen && (
           <div
             className="absolute inset-0 z-20 flex items-center justify-center p-4 bg-[#052954]/75"
