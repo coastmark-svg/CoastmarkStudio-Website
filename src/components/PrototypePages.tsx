@@ -26,7 +26,7 @@ const PAGE_TITLES: Record<Exclude<PageId, 'home'>, string> = {
 };
 
 const CONTACT_BACKGROUND_IMAGE =
-  './assets/aistudio/file_00000000ab3c81f5840742328a34bdd0_463f5f9f.png';
+  './assets/aistudio/file_00000000f51481f5aab215412c9265ce_4d85238c.png';
 
 // SEO & AEO: Renders semantic section landmarks (<section>, <h1>-<h3>, <article>) and clear entity/FAQ copy
 // aligned with the Schema.org ProfessionalService, OfferCatalog, and FAQPage JSON-LD in index.html.
@@ -40,7 +40,7 @@ export function PrototypePage({ page }: PrototypePageProps) {
         aria-labelledby="contact-title"
         className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 pt-3 sm:pt-4 pb-8 sm:pb-12"
       >
-        <div className="relative overflow-hidden bg-[#F5EDE4] rounded-2xl border border-[#D4DCE4] min-h-[380px] sm:min-h-[430px] lg:min-h-[465px] p-5 sm:p-8 lg:px-9 lg:py-7 flex items-center">
+        <div className="relative overflow-hidden bg-[#EEF2F6] rounded-2xl border border-[#D4DCE4] min-h-[380px] sm:min-h-[430px] lg:min-h-[465px] p-5 sm:p-8 lg:px-9 lg:py-7 flex items-center">
           {/* Dedicated Embossed Coastal Studio Contact Backdrop */}
           <img
             src={CONTACT_BACKGROUND_IMAGE}

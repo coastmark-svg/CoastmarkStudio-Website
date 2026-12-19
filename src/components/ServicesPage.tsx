@@ -58,8 +58,8 @@ export function ServicesPage() {
       <div className="flow-root">
         <div className="portrait:hidden mb-5 sm:mb-3 sm:ml-7 md:ml-9 sm:float-right w-56 sm:w-56 md:w-[250px] lg:w-[275px] mx-auto sm:mx-0">
           <img
-            src="./assets/aistudio/file_00000000efd481f5b1edce71772d9350_dc3569cb.png"
-            alt="Embossed cream spiral notepad listing checked items for Organization, Appointments, Social Media, and Creative Services alongside a silver pen, coffee mug, plant, and laptop"
+            src="./assets/aistudio/file_00000000a88c81f5992b11e9b3f91da2_dc346171.png"
+            alt="Embossed white spiral notepad listing checked items for Organization, Appointments, Social Media, and Creative Services alongside a silver pen, coffee mug, plant, and laptop"
             referrerPolicy="no-referrer"
             className="w-full h-auto block"
           />
