@@ -10,6 +10,7 @@ import { PrototypePage } from './components/PrototypePages';
 import { LAUNCH_GATE_ENABLED, LAUNCH_PREVIEW_STORAGE_KEY } from './utils/launchGate';
 import {
   HERO_IMAGES,
+  HERO_IMAGE_FALLBACKS,
   getHeroTimeOfDay,
   type HeroTimeOfDay,
 } from './utils/heroTheme';
@@ -352,13 +353,19 @@ export default function App() {
           >
             <div className="relative overflow-hidden bg-[#062447] rounded-2xl border border-[#D4DCE4] min-h-[380px] sm:min-h-[430px] lg:min-h-[480px] flex items-center p-6 sm:p-10 md:p-12 lg:p-16">
               {/* Background Photo */}
-              <img
-                src={HERO_IMAGES[heroTimeOfDay]}
-                alt=""
-                aria-hidden="true"
-                referrerPolicy="no-referrer"
-                className="absolute inset-0 w-full h-full object-cover object-[78%_center] md:object-center"
-              />
+              <picture className="absolute inset-0 w-full h-full block">
+                <source srcSet={HERO_IMAGES[heroTimeOfDay]} type="image/webp" />
+                <img
+                  src={HERO_IMAGE_FALLBACKS[heroTimeOfDay]}
+                  alt=""
+                  aria-hidden="true"
+                  loading="eager"
+                  decoding="async"
+                  fetchPriority="high"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover object-[78%_center] md:object-center"
+                />
+              </picture>
 
               {/* Subtle Reduced Directional Scrim for Contrast While Showing the Full Background */}
               <div

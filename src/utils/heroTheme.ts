@@ -6,9 +6,15 @@
 export type HeroTimeOfDay = 'day' | 'evening' | 'night';
 
 export const HERO_IMAGES: Record<HeroTimeOfDay, string> = {
-  day: './assets/aistudio/Hero_Day_520e11a9.png',
-  evening: './assets/aistudio/Hero_Evening_6c8f52a4.png',
-  night: './assets/aistudio/Hero_Night_7f5c79d5.png',
+  day: './assets/aistudio/hero-day.webp',
+  evening: './assets/aistudio/hero-evening.webp',
+  night: './assets/aistudio/hero-night.webp',
+};
+
+export const HERO_IMAGE_FALLBACKS: Record<HeroTimeOfDay, string> = {
+  day: './assets/aistudio/hero-day.jpg',
+  evening: './assets/aistudio/hero-evening.jpg',
+  night: './assets/aistudio/hero-night.jpg',
 };
 
 export function getHeroTimeOfDay(date: Date = new Date()): HeroTimeOfDay {
