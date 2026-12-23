@@ -4,18 +4,21 @@
  */
 
 import { useEffect, useState } from 'react';
-import { BookOpen, Play, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { CaseStudiesFlipBookModal } from './CaseStudiesFlipBookModal';
+import { MarkusGameModal } from './MarkusGameModal';
 import { NotepadMessageModal } from './NotepadMessageModal';
 import { TooManyHatsModal } from './TooManyHatsModal';
 
 const HOW_COASTMARK_VIDEO_SRC = './assets/aistudio/Website_a0b81949.mp4';
+const OFFICE_SCENE_IMG = './assets/aistudio/file_000000000cb481f5a1b58d29ea3fd558_50857c5a.png';
 
 export function HowCoastmarkHelpsPage() {
   const [isVideoOpen, setIsVideoOpen] = useState(false);
   const [isBookOpen, setIsBookOpen] = useState(false);
   const [isNotepadOpen, setIsNotepadOpen] = useState(false);
   const [isGameOpen, setIsGameOpen] = useState(false);
+  const [isMarkusOpen, setIsMarkusOpen] = useState(false);
 
   useEffect(() => {
     if (!isVideoOpen) return;
@@ -39,54 +42,42 @@ export function HowCoastmarkHelpsPage() {
       >
         <div className="lg:col-span-7 relative overflow-hidden rounded-xl border border-[#D4DCE4] bg-[#F8FAFC]">
           <img
-            src="./assets/aistudio/1797266867844_fcc746e7.jpg"
-            alt="Coastmark Business Studio workspace with a computer monitor displaying The Business Behind Your Business video and a Case Studies book on the desk"
+            src={OFFICE_SCENE_IMG}
+            alt="Coastmark Business Studio workspace with a computer monitor displaying The Business Behind Your Business video, a Case Studies book, a spiral notepad, and the Markus bobblehead figure on the desk"
             referrerPolicy="no-referrer"
             className="w-full h-auto block select-none"
           />
 
-          {/* Interactive Monitor Screen Hotspot */}
+          {/* Invisible Monitor Screen Hotspot */}
           <button
             type="button"
             onClick={() => setIsVideoOpen(true)}
             aria-label="Play video: The Business Behind Your Business"
-            className="group absolute left-[8.4%] top-[20.5%] w-[36.2%] h-[40.5%] rounded-[4px] flex items-end justify-center pb-[3%] sm:pb-[3.5%] bg-[#052954]/0 hover:bg-[#052954]/15 transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7D45E]"
-          >
-            <span className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-[#052954]/92 border border-[#F7D45E] text-white shadow-[0_4px_14px_rgba(5,41,84,0.45)] transition-transform duration-200 group-hover:scale-105 group-hover:bg-[#052954]">
-              <Play
-                className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#F7D45E] fill-current shrink-0"
-                aria-hidden="true"
-              />
-              <span className="text-[10px] sm:text-xs font-semibold tracking-wide whitespace-nowrap">
-                Watch Video
-              </span>
-            </span>
-          </button>
+            className="absolute left-[6.5%] top-[18%] w-[39.5%] h-[46.5%] rounded-[8px] bg-transparent border-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7D45E]"
+          />
 
-          {/* Interactive Case Studies Book Hotspot */}
+          {/* Invisible Case Studies Book Hotspot */}
           <button
             type="button"
             onClick={() => setIsBookOpen(true)}
             aria-label="Open Case Studies flip book"
-            className="group absolute left-[61.5%] top-[45%] w-[20%] h-[37.5%] rounded-[6px] flex items-end justify-center pb-[0.5%] sm:pb-[1%] bg-[#052954]/0 hover:bg-[#F7D45E]/12 transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7D45E]"
-          >
-            <span className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-[#052954]/94 border border-[#F7D45E] text-white shadow-[0_4px_14px_rgba(5,41,84,0.45)] transition-transform duration-200 group-hover:scale-105 group-hover:bg-[#052954]">
-              <BookOpen
-                className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#F7D45E] shrink-0"
-                aria-hidden="true"
-              />
-              <span className="text-[9px] sm:text-[11px] font-semibold tracking-wide whitespace-nowrap">
-                Open Book
-              </span>
-            </span>
-          </button>
+            className="absolute left-[60%] top-[45.5%] w-[18.2%] h-[33.5%] rounded-[6px] bg-transparent border-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7D45E]"
+          />
 
           {/* Invisible Spiral Notebook Click Hotspot */}
           <button
             type="button"
             onClick={() => setIsNotepadOpen(true)}
             aria-label="Open quick message notepad"
-            className="absolute left-[43.5%] top-[82%] w-[24%] h-[15.5%] rounded-[4px] bg-transparent border-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7D45E]"
+            className="absolute left-[43.5%] top-[81%] w-[24.5%] h-[16.5%] rounded-[4px] bg-transparent border-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7D45E]"
+          />
+
+          {/* Invisible Markus Bobblehead Game Hotspot */}
+          <button
+            type="button"
+            onClick={() => setIsMarkusOpen(true)}
+            aria-label="Play the Markus game"
+            className="absolute left-[81.8%] top-[52%] w-[10.5%] h-[29.5%] rounded-[8px] bg-transparent border-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7D45E]"
           />
 
           {/* Invisible Back Wall Logo Easter Egg Hotspot */}
@@ -210,6 +201,9 @@ export function HowCoastmarkHelpsPage() {
 
       {/* Too Many Hats Easter Egg Game Modal */}
       {isGameOpen && <TooManyHatsModal onClose={() => setIsGameOpen(false)} />}
+
+      {/* Markus Game Modal */}
+      {isMarkusOpen && <MarkusGameModal onClose={() => setIsMarkusOpen(false)} />}
     </div>
   );
 }
