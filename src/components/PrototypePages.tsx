@@ -5,6 +5,7 @@
 
 import { ContactForm } from './ContactForm';
 import { HowCoastmarkHelpsPage } from './HowCoastmarkHelpsPage';
+import { InsightsPage } from './InsightsPage';
 import { PackagesPage } from './PackagesPage';
 import { ProjectsPage } from './ProjectsPage';
 import { ServicesPage } from './ServicesPage';
@@ -20,6 +21,7 @@ const PAGE_TITLES: Record<Exclude<PageId, 'home'>, string> = {
   services: 'Services',
   packages: 'Packages',
   projects: 'Projects',
+  insights: 'Coastmark Insights',
   about: 'Welcome to Coastmark Business Studio',
   contact: 'Contact',
   'how-coastmark-can-help': 'How Coastmark Can Help.',
@@ -107,6 +109,10 @@ export function PrototypePage({ page }: PrototypePageProps) {
             ) : page === 'projects' ? (
               <p className="mt-3 text-lg sm:text-xl font-medium leading-relaxed text-[#3B5572]">
                 Focused, fixed-scope support for specific business milestones — no monthly retainer required.
+              </p>
+            ) : page === 'insights' ? (
+              <p className="mt-3 text-lg sm:text-xl font-medium leading-relaxed text-[#3B5572]">
+                The latest developments, practical advice and opportunities that matter to small businesses.
               </p>
             ) : (
               <p className="mt-3 text-lg sm:text-xl font-medium leading-relaxed text-[#3B5572]">
@@ -202,6 +208,8 @@ export function PrototypePage({ page }: PrototypePageProps) {
         {page === 'how-coastmark-can-help' && <HowCoastmarkHelpsPage />}
 
         {page === 'projects' && <ProjectsPage />}
+
+        {page === 'insights' && <InsightsPage />}
       </div>
     </section>
   );

@@ -24,6 +24,7 @@ const NAV_LINKS: readonly { id: PageId; label: string; hash: string }[] = [
   { id: 'services', label: 'Services', hash: '#services' },
   { id: 'packages', label: 'Packages', hash: '#packages' },
   { id: 'projects', label: 'Projects', hash: '#projects' },
+  { id: 'insights', label: 'Insights', hash: '#insights' },
   { id: 'contact', label: 'Contact', hash: '#contact' },
 ];
 
@@ -53,6 +54,11 @@ const PAGE_SEO_METADATA: Record<PageId, { title: string; description: string }> 
     title: 'Projects & Social Media Audits | Coastmark Business Studio',
     description:
       'Explore independent Social Media Audits from Coastmark Business Studio — Social Media Overview and Social Media Health Check.',
+  },
+  insights: {
+    title: 'Insights | Coastmark Business Studio',
+    description:
+      'The latest business briefings, practical small business outlook checklists, one-minute tips, and Coastmark Business Studio updates.',
   },
   contact: {
     title: 'Contact | Coastmark Business Studio',

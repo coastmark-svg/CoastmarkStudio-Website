@@ -8,6 +8,7 @@ export type PageId =
   | 'services'
   | 'packages'
   | 'projects'
+  | 'insights'
   | 'about'
   | 'contact'
   | 'how-coastmark-can-help';
@@ -20,6 +21,8 @@ export function getPageFromHash(hash: string): PageId {
       return 'packages';
     case '#projects':
       return 'projects';
+    case '#insights':
+      return 'insights';
     case '#welcome':
     case '#about-us':
     case '#about':
