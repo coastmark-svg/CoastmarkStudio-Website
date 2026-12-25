@@ -355,7 +355,7 @@ export default function App() {
                     onClick={(e) =>
                       navigateTo(e, 'how-coastmark-can-help', '#how-coastmark-can-help')
                     }
-                    className="inline-flex items-center justify-center px-6 py-2.5 min-h-[44px] text-sm font-medium text-white rounded-md bg-white/15 hover:bg-white/25 backdrop-blur-xs border border-white/45 transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    className="inline-flex items-center justify-center px-6 py-2.5 min-h-[44px] text-sm font-semibold text-white rounded-md bg-[#052954]/80 hover:bg-[#0B3D78]/92 backdrop-blur-xs border border-[#6FD3E6]/65 hover:border-[#F7D45E]/85 shadow-[0_6px_18px_rgba(4,30,61,0.35)] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7D45E]"
                   >
                     How Coastmark Can Help
                   </a>

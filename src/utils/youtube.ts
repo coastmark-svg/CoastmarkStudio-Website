@@ -40,5 +40,5 @@ export function getPublicYouTubeLinks(inputUrl: string): YouTubeVideoLinks {
 }
 
 export const HOW_COASTMARK_HELPS_VIDEO = getPublicYouTubeLinks(
-  'https://youtu.be/9AkeR0osSdg'
+  'https://youtu.be/yuqBTu-Fj0I?is=nG0Djeqy5eY7LBh4'
 );

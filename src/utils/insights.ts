@@ -107,7 +107,7 @@ export const INSIGHT_SECTION_META: Record<
   },
   'coastmark-corner': {
     eyebrow: 'Coastmark Corner',
-    title: 'Studio Updates & Tips',
+    title: 'Updates & Tips',
     subtitle: 'What we are building plus quick one-minute tips you can use right away.',
   },
 };

@@ -148,14 +148,14 @@ test('getPageFromHash routes #projects and #packages while dropping removed #res
 });
 
 test('getPublicYouTubeLinks converts YouTube share and studio URLs into public watch and embed URLs', () => {
-  assert.equal(HOW_COASTMARK_HELPS_VIDEO.videoId, '9AkeR0osSdg');
+  assert.equal(HOW_COASTMARK_HELPS_VIDEO.videoId, 'yuqBTu-Fj0I');
   assert.equal(
     HOW_COASTMARK_HELPS_VIDEO.watchUrl,
-    'https://www.youtube.com/watch?v=9AkeR0osSdg'
+    'https://www.youtube.com/watch?v=yuqBTu-Fj0I'
   );
   assert.equal(
     HOW_COASTMARK_HELPS_VIDEO.embedUrl,
-    'https://www.youtube.com/embed/9AkeR0osSdg?autoplay=1&rel=0'
+    'https://www.youtube.com/embed/yuqBTu-Fj0I?autoplay=1&rel=0'
   );
   assert.equal(
     getPublicYouTubeLinks('https://studio.youtube.com/video/9AkeR0osSdg/edit').watchUrl,

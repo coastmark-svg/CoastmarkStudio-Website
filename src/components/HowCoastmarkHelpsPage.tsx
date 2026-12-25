@@ -4,14 +4,14 @@
  */
 
 import { useEffect, useState } from 'react';
-import { X } from 'lucide-react';
+import { ExternalLink, X } from 'lucide-react';
+import { HOW_COASTMARK_HELPS_VIDEO } from '../utils/youtube';
 import { CaseStudiesFlipBookModal } from './CaseStudiesFlipBookModal';
 import { MarkusGameModal } from './MarkusGameModal';
 import { NotepadMessageModal } from './NotepadMessageModal';
 import { TooManyHatsModal } from './TooManyHatsModal';
 
-const HOW_COASTMARK_VIDEO_SRC = './assets/aistudio/Website_a0b81949.mp4';
-const OFFICE_SCENE_IMG = './assets/aistudio/file_000000000cb481f5a1b58d29ea3fd558_50857c5a.png';
+const OFFICE_SCENE_IMG = './assets/aistudio/file_00000000863c91f585904959a5dd615d_00fe98af.png';
 
 export function HowCoastmarkHelpsPage() {
   const [isVideoOpen, setIsVideoOpen] = useState(false);
@@ -43,7 +43,7 @@ export function HowCoastmarkHelpsPage() {
         <div className="lg:col-span-7 relative overflow-hidden rounded-xl border border-[#D4DCE4] bg-[#F8FAFC]">
           <img
             src={OFFICE_SCENE_IMG}
-            alt="Coastmark Business Studio workspace with a computer monitor displaying The Business Behind Your Business video, a Case Studies book, a spiral notepad, and the Markus bobblehead figure on the desk"
+            alt="Coastmark Business Studio workspace with a computer monitor displaying Introducing Coastmark Business Studio, a Case Studies book, a spiral notepad, and the Markus bobblehead figure on the desk"
             referrerPolicy="no-referrer"
             className="w-full h-auto block select-none"
           />
@@ -52,7 +52,7 @@ export function HowCoastmarkHelpsPage() {
           <button
             type="button"
             onClick={() => setIsVideoOpen(true)}
-            aria-label="Play video: The Business Behind Your Business"
+            aria-label="Play video: Introducing Coastmark Business Studio"
             className="absolute left-[6.5%] top-[18%] w-[39.5%] h-[46.5%] rounded-[8px] bg-transparent border-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7D45E]"
           />
 
@@ -159,12 +159,21 @@ export function HowCoastmarkHelpsPage() {
                   id="coastmark-video-dialog-title"
                   className="font-display text-base sm:text-lg font-bold tracking-tight text-white truncate"
                 >
-                  The Business Behind Your Business
+                  Introducing Coastmark Business Studio
                 </h2>
                 <p className="text-xs text-[#F7D45E]">Coastmark Business Studio</p>
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
+                <a
+                  href={HOW_COASTMARK_HELPS_VIDEO.watchUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-medium text-white/90 hover:text-white bg-white/10 hover:bg-white/20 border border-white/20 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7D45E]"
+                >
+                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span className="hidden sm:inline">Watch on YouTube</span>
+                </a>
                 <button
                   type="button"
                   onClick={() => setIsVideoOpen(false)}
@@ -177,17 +186,14 @@ export function HowCoastmarkHelpsPage() {
             </div>
 
             <div className="relative w-full aspect-video bg-black">
-              <video
-                src={HOW_COASTMARK_VIDEO_SRC}
-                controls
-                autoPlay
-                playsInline
-                preload="metadata"
-                aria-label="The Business Behind Your Business — Coastmark Business Studio"
-                className="w-full h-full object-contain bg-black"
-              >
-                Your browser does not support embedded video playback.
-              </video>
+              <iframe
+                src={HOW_COASTMARK_HELPS_VIDEO.embedUrl}
+                title="Introducing Coastmark Business Studio"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+                referrerPolicy="strict-origin-when-cross-origin"
+                className="w-full h-full border-0 bg-black"
+              />
             </div>
           </div>
         </div>

@@ -3,15 +3,13 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import {
   Calendar,
   Compass,
   Lightbulb,
   Newspaper,
-  Search,
   Sparkles,
-  X,
 } from 'lucide-react';
 import {
   INSIGHTS_EDITIONS,
@@ -179,107 +177,12 @@ function InsightArticleCard({ article }: { article: DatedInsightArticle }) {
 }
 
 export function InsightsPage() {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedEditionId, setSelectedEditionId] = useState<string>('all');
-
   const latestEdition = INSIGHTS_EDITIONS[0];
 
-  const filtered = useMemo(
-    () => filterInsights(INSIGHTS_EDITIONS, searchQuery, selectedEditionId),
-    [searchQuery, selectedEditionId]
-  );
-
-  const hasActiveFilter = searchQuery.trim().length > 0 || selectedEditionId !== 'all';
+  const filtered = useMemo(() => filterInsights(INSIGHTS_EDITIONS, ''), []);
 
   return (
     <div className="mt-6 sm:mt-8 space-y-6 sm:space-y-8">
-      {/* Masthead Search & Edition Controls */}
-      <div className="rounded-xl bg-[#F7FAFC] border border-[#D4DCE4] p-4 sm:p-5 space-y-3.5">
-        <div className="flex flex-col md:flex-row md:items-center gap-3">
-          {/* Live Search Input */}
-          <div className="relative flex-1">
-            <Search
-              className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#4B6680] pointer-events-none"
-              aria-hidden="true"
-            />
-            <input
-              type="search"
-              id="insights-search"
-              value={searchQuery}
-              onChange={(event) => setSearchQuery(event.target.value)}
-              placeholder="Search news, tips, topics, sources, or editions..."
-              aria-label="Search Coastmark Insights"
-              className="w-full min-h-[44px] pl-10 pr-10 py-2 text-sm rounded-lg bg-white border border-[#CFD8E1] text-[#052954] placeholder:text-[#647B94] focus:outline-none focus:border-[#0F6F82] focus:ring-2 focus:ring-[#0F6F82]/20"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery('')}
-                aria-label="Clear search"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 inline-flex items-center justify-center rounded-md text-[#4B6680] hover:text-[#052954] hover:bg-[#E8EEF3] cursor-pointer"
-              >
-                <X className="w-4 h-4" aria-hidden="true" />
-              </button>
-            )}
-          </div>
-
-          {/* Edition Filter Selector */}
-          <div className="flex items-center gap-2 shrink-0">
-            <label htmlFor="insights-edition-filter" className="sr-only">
-              Filter by edition
-            </label>
-            <select
-              id="insights-edition-filter"
-              value={selectedEditionId}
-              onChange={(event) => setSelectedEditionId(event.target.value)}
-              className="min-h-[44px] px-3.5 py-2 text-sm font-medium rounded-lg bg-white border border-[#CFD8E1] text-[#052954] focus:outline-none focus:border-[#0F6F82] focus:ring-2 focus:ring-[#0F6F82]/20 cursor-pointer"
-            >
-              <option value="all">
-                All Editions ({INSIGHTS_EDITIONS.length})
-              </option>
-              {INSIGHTS_EDITIONS.map((edition) => (
-                <option key={edition.id} value={edition.id}>
-                  {edition.editionLabel} — {edition.shortDate}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        {/* Status Bar: Latest Date / Active Filter Summary */}
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#4B6680]">
-          <p className="inline-flex items-center gap-1.5 font-medium">
-            <Calendar className="w-3.5 h-3.5 text-[#0F6F82] shrink-0" aria-hidden="true" />
-            <span>
-              Latest: <strong className="text-[#052954]">{latestEdition.editionLabel}</strong> ·{' '}
-              {latestEdition.dateLabel}
-            </span>
-          </p>
-
-          <div className="flex items-center gap-3">
-            {hasActiveFilter ? (
-              <>
-                <span aria-live="polite" className="font-semibold text-[#052954]">
-                  {filtered.totalMatches} {filtered.totalMatches === 1 ? 'result' : 'results'} found
-                </span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSearchQuery('');
-                    setSelectedEditionId('all');
-                  }}
-                  className="font-semibold text-[#0F6F82] hover:text-[#052954] underline underline-offset-2 cursor-pointer"
-                >
-                  Clear filters
-                </button>
-              </>
-            ) : (
-              <span>Scroll each section below to browse earlier items.</span>
-            )}
-          </div>
-        </div>
-      </div>
-
       {/* Three Independently Scrollable Sections */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch">
         {SECTION_ORDER.map((sectionId) => {
@@ -322,10 +225,9 @@ export function InsightsPage() {
                   ))
                 ) : (
                   <div className="rounded-xl bg-white border border-dashed border-[#CFD8E1] p-6 text-center space-y-1.5">
-                    <p className="text-sm font-semibold text-[#052954]">No matching items</p>
+                    <p className="text-sm font-semibold text-[#052954]">No items yet</p>
                     <p className="text-xs text-[#4B6680]">
-                      Try another search term or clear your filters to view all{' '}
-                      {meta.eyebrow} posts.
+                      New {meta.eyebrow} updates will appear here.
                     </p>
                   </div>
                 )}
