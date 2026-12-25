@@ -49,6 +49,7 @@ export interface InsightArticle {
 
 export interface InsightComicStrip {
   src: string;
+  fallbackSrc?: string;
   alt: string;
   caption?: string;
 }
@@ -283,6 +284,11 @@ export const INSIGHTS_EDITIONS: InsightEdition[] = [
         "That's something worth taking into 2027.",
       ],
       signOff: 'Until next week, stay informed, stay organised and keep moving forward.',
+    },
+    comicStrip: {
+      src: './assets/aistudio/markus-intro.webp',
+      fallbackSrc: './assets/aistudio/markus-intro.jpg',
+      alt: 'The (Mis)Adventures of Markus: Meet Markus! A four-panel comic strip introducing Markus as the self-appointed business guru keeping an eye on news, trends, updates, and opportunities for small businesses in 2027.',
     },
     editorialNote:
       'This content is provided for general information and should not be treated as legal, tax or financial advice. Readers should check original sources and consult an appropriately qualified professional where necessary.',

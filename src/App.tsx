@@ -4,10 +4,9 @@
  */
 
 import { useEffect, useState } from 'react';
-import { Lock, Menu, X } from 'lucide-react';
-import { OpeningSoonModal } from './components/OpeningSoonModal';
+import { Menu, X } from 'lucide-react';
 import { PrototypePage } from './components/PrototypePages';
-import { LAUNCH_GATE_ENABLED, LAUNCH_PREVIEW_STORAGE_KEY } from './utils/launchGate';
+import { getLaunchCountdown, type CountdownParts } from './utils/launchGate';
 import {
   HERO_IMAGES,
   HERO_IMAGE_FALLBACKS,
@@ -16,7 +15,9 @@ import {
 } from './utils/heroTheme';
 import { getPageFromHash, type PageId } from './utils/navigation';
 
-const CLIENT_PORTAL_URL = 'https://ais-pre-blcacmvuqm477jjr3glktj-915422076387.us-east1.run.app';
+function padTwo(value: number): string {
+  return String(value).padStart(2, '0');
+}
 
 const NAV_LINKS: readonly { id: PageId; label: string; hash: string }[] = [
   { id: 'home', label: 'Home', hash: '#home' },
@@ -130,52 +131,26 @@ export default function App() {
   const [activePage, setActivePage] = useState<PageId>(() =>
     typeof window !== 'undefined' ? getPageFromHash(window.location.hash) : 'home'
   );
-  const [loginModalOpen, setLoginModalOpen] = useState<boolean>(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [heroTimeOfDay, setHeroTimeOfDay] = useState<HeroTimeOfDay>(() => getHeroTimeOfDay());
-  const [isPreviewUnlocked, setIsPreviewUnlocked] = useState<boolean>(() => {
-    if (!LAUNCH_GATE_ENABLED || typeof window === 'undefined') return true;
-    try {
-      return window.localStorage.getItem(LAUNCH_PREVIEW_STORAGE_KEY) === 'true';
-    } catch {
-      return false;
-    }
-  });
-
-  const handleUnlockPreview = () => {
-    setIsPreviewUnlocked(true);
-    try {
-      window.localStorage.setItem(LAUNCH_PREVIEW_STORAGE_KEY, 'true');
-    } catch {
-      // Ignore storage failures in restricted contexts
-    }
-  };
-
-  const handleLockPreview = () => {
-    setIsPreviewUnlocked(false);
-    try {
-      window.localStorage.removeItem(LAUNCH_PREVIEW_STORAGE_KEY);
-    } catch {
-      // Ignore storage failures in restricted contexts
-    }
-  };
+  const [countdown, setCountdown] = useState<CountdownParts>(() => getLaunchCountdown());
 
   useEffect(() => {
-    const syncHeroTime = () => {
+    const syncHeroAndCountdown = () => {
       setHeroTimeOfDay(getHeroTimeOfDay());
+      setCountdown(getLaunchCountdown());
     };
-    const intervalId = window.setInterval(syncHeroTime, 60_000);
-    document.addEventListener('visibilitychange', syncHeroTime);
+    const intervalId = window.setInterval(syncHeroAndCountdown, 15_000);
+    document.addEventListener('visibilitychange', syncHeroAndCountdown);
     return () => {
       window.clearInterval(intervalId);
-      document.removeEventListener('visibilitychange', syncHeroTime);
+      document.removeEventListener('visibilitychange', syncHeroAndCountdown);
     };
   }, []);
 
   useEffect(() => {
     const onHashChange = () => {
       setActivePage(getPageFromHash(window.location.hash));
-      setLoginModalOpen(false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
     window.addEventListener('hashchange', onHashChange);
@@ -221,17 +196,6 @@ export default function App() {
     canonicalLink.setAttribute('href', canonicalUrl);
   }, [activePage]);
 
-  useEffect(() => {
-    if (!loginModalOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setLoginModalOpen(false);
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [loginModalOpen]);
-
   const navigateTo = (
     e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>,
     page: PageId,
@@ -239,13 +203,16 @@ export default function App() {
   ) => {
     e.preventDefault();
     setActivePage(page);
-    setLoginModalOpen(false);
     setMobileMenuOpen(false);
     if (window.location.hash !== hash) {
       window.history.pushState(null, '', hash);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  const compactCountdownText = countdown.isLaunched
+    ? 'Now Open'
+    : `${countdown.days}d · ${padTwo(countdown.hours)}h · ${padTwo(countdown.minutes)}m`;
 
   return (
     <div id="top" className="min-h-screen flex flex-col bg-[#E8EEF3] text-[#052954]">
@@ -291,28 +258,15 @@ export default function App() {
                 })}
               </nav>
 
-              {/* Zone 3: Login Action & Mobile Toggle */}
-              <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setLoginModalOpen(true);
-                    setMobileMenuOpen(false);
-                  }}
-                  aria-haspopup="dialog"
-                  aria-expanded={loginModalOpen}
-                  className="px-3.5 sm:px-4 py-2 min-h-[40px] text-xs sm:text-sm font-medium rounded-lg whitespace-nowrap shrink-0 bg-transparent text-[#3B5572] border border-[#CFD8E1] hover:border-[#052954] hover:text-[#052954] hover:bg-[#F8FAFC] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052954]"
-                >
-                  Login
-                </button>
-
+              {/* Zone 3: Mobile Navigation Toggle */}
+              <div className="md:hidden flex items-center shrink-0">
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen((prev) => !prev)}
                   aria-expanded={mobileMenuOpen}
                   aria-controls="mobile-navigation"
                   aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-                  className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-[#052954] hover:bg-neutral-100 transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052954]"
+                  className="inline-flex items-center justify-center w-11 h-11 rounded-lg text-[#052954] hover:bg-neutral-100 transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052954]"
                 >
                   {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
                 </button>
@@ -357,7 +311,7 @@ export default function App() {
             id="hero"
             className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 pt-3 sm:pt-4 pb-8 sm:pb-12"
           >
-            <div className="relative overflow-hidden bg-[#062447] rounded-2xl border border-[#D4DCE4] min-h-[380px] sm:min-h-[430px] lg:min-h-[480px] flex items-center p-6 sm:p-10 md:p-12 lg:p-16">
+            <div className="relative overflow-hidden bg-[#062447] rounded-2xl border border-[#D4DCE4] min-h-[380px] sm:min-h-[430px] lg:min-h-[480px] flex items-center px-6 pt-6 pb-16 sm:p-10 md:p-12 lg:p-16">
               {/* Background Photo */}
               <picture className="absolute inset-0 w-full h-full block">
                 <source srcSet={HERO_IMAGES[heroTimeOfDay]} type="image/webp" />
@@ -407,6 +361,23 @@ export default function App() {
                   </a>
                 </div>
               </div>
+
+              {/* Subtle Bottom-Right Launch Countdown */}
+              <div className="absolute bottom-3.5 right-4 sm:bottom-4 sm:right-6 z-10 text-right pointer-events-none select-none rounded-lg bg-[#041E3D]/62 backdrop-blur-[3px] border border-white/15 px-3 py-1.5">
+                <p className="text-[10px] font-semibold tracking-[0.14em] uppercase text-[#F7D45E] leading-tight">
+                  Opening Soon
+                </p>
+                <p
+                  aria-label={
+                    countdown.isLaunched
+                      ? 'Now Open'
+                      : `${countdown.days} days, ${countdown.hours} hours, ${countdown.minutes} minutes until 25 January 2027`
+                  }
+                  className="mt-0.5 text-[11px] sm:text-xs font-medium text-white/95 tabular-nums whitespace-nowrap leading-tight"
+                >
+                  {compactCountdownText}
+                </p>
+              </div>
             </div>
           </section>
         ) : (
@@ -437,71 +408,6 @@ export default function App() {
           </div>
         </div>
       </footer>
-      {/* Client Portal Confirmation Modal */}
-      {loginModalOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#052954]/45 backdrop-blur-xs p-4"
-          onClick={() => setLoginModalOpen(false)}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="login-modal-title"
-            aria-describedby="login-modal-description"
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-2xl bg-white border border-[#D4DCE4] shadow-xl p-6 sm:p-7"
-          >
-            <h2
-              id="login-modal-title"
-              className="font-display text-2xl font-bold tracking-tight text-[#052954]"
-            >
-              Client Portal
-            </h2>
-            <p
-              id="login-modal-description"
-              className="mt-2.5 text-sm sm:text-[15px] leading-relaxed text-[#2A496B]"
-            >
-              This will take you to your client portal. You will need your login credentials.
-            </p>
-            <div className="mt-6 flex flex-wrap items-center justify-end gap-3">
-              <button
-                type="button"
-                onClick={() => setLoginModalOpen(false)}
-                className="px-5 py-2.5 min-h-[44px] text-sm font-medium rounded-lg bg-white text-[#052954] border border-[#CFD8E1] hover:bg-[#E8EEF3] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052954]"
-              >
-                Cancel
-              </button>
-              <a
-                href={CLIENT_PORTAL_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setLoginModalOpen(false)}
-                className="inline-flex items-center justify-center px-5 py-2.5 min-h-[44px] text-sm font-medium rounded-lg bg-[#052954] text-white hover:bg-[#0B3D78] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052954]"
-              >
-                Proceed
-              </a>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Pre-Launch Opening Soon Modal (Option 1: Secret Double-Click Passcode Bypass) */}
-      {LAUNCH_GATE_ENABLED && !isPreviewUnlocked && (
-        <OpeningSoonModal onUnlock={handleUnlockPreview} />
-      )}
-
-      {/* Discreet Corner Control to Re-Lock Preview Mode After Bypass */}
-      {LAUNCH_GATE_ENABLED && isPreviewUnlocked && (
-        <button
-          type="button"
-          onClick={handleLockPreview}
-          title="Return to Opening Soon screen"
-          className="fixed bottom-4 left-4 z-40 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#052954]/90 text-white text-xs font-medium border border-white/25 shadow-lg hover:bg-[#052954] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052954]"
-        >
-          <Lock className="w-3.5 h-3.5 text-[#F6D37A]" aria-hidden="true" />
-          <span>Lock Preview</span>
-        </button>
-      )}
     </div>
   );
 }

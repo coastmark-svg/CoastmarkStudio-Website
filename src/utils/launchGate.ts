@@ -6,7 +6,7 @@
 /**
  * Set to false when Coastmark Business Studio officially opens to remove the pre-launch gate.
  */
-export const LAUNCH_GATE_ENABLED = true;
+export const LAUNCH_GATE_ENABLED = false;
 
 export const LAUNCH_TARGET_ISO = '2027-01-25T00:00:00-05:00';
 export const LAUNCH_PREVIEW_STORAGE_KEY = 'coastmark_preview_unlocked_v1';

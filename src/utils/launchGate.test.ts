@@ -13,8 +13,8 @@ import {
   LAUNCH_TARGET_ISO,
 } from './launchGate.ts';
 
-test('LAUNCH_GATE_ENABLED starts enabled and targets 25 January 2027', () => {
-  assert.equal(LAUNCH_GATE_ENABLED, true);
+test('LAUNCH_GATE_ENABLED is disabled and targets 25 January 2027', () => {
+  assert.equal(LAUNCH_GATE_ENABLED, false);
   assert.ok(LAUNCH_TARGET_ISO.startsWith('2027-01-25T00:00:00'));
 });
 

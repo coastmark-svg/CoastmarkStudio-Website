@@ -335,63 +335,70 @@ export function InsightsPage() {
         })}
       </div>
 
-      {/* Final Thought Section (with optional future cartoon strip slot) */}
+      {/* Final Thought Section & Cartoon Strip Card */}
       {filtered.finalThoughts.length > 0 && (
         <section
           aria-labelledby="insights-final-thought-heading"
-          className="space-y-4"
+          className="space-y-5"
         >
           {filtered.finalThoughts.map((thought) => (
             <div
               key={thought.editionId}
-              className="rounded-2xl bg-[#052954] px-6 sm:px-8 py-6 sm:py-7 shadow-[0_8px_24px_rgba(5,41,84,0.14)]"
+              className={
+                thought.comicStrip
+                  ? 'grid grid-cols-1 lg:grid-cols-[1fr_minmax(320px,420px)] gap-5 sm:gap-6 items-start'
+                  : ''
+              }
             >
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/15">
-                <h2
-                  id="insights-final-thought-heading"
-                  className="text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] text-[#F7D45E]"
-                >
-                  A Final Thought
-                </h2>
-                <span className="text-xs font-medium text-white/80 tabular-nums">
-                  {thought.editionLabel} · {thought.dateLabel}
-                </span>
-              </div>
+              <div className="rounded-2xl bg-[#052954] px-6 sm:px-7 py-5 sm:py-6 shadow-[0_6px_20px_rgba(5,41,84,0.12)]">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/15">
+                  <h2
+                    id="insights-final-thought-heading"
+                    className="text-xs font-semibold uppercase tracking-[0.16em] text-[#F7D45E]"
+                  >
+                    A Final Thought
+                  </h2>
+                  <span className="text-xs font-medium text-white/75 tabular-nums">
+                    {thought.editionLabel} · {thought.dateLabel}
+                  </span>
+                </div>
 
-              <div
-                className={`mt-4 gap-6 items-center ${
-                  thought.comicStrip ? 'grid grid-cols-1 md:grid-cols-12' : ''
-                }`}
-              >
-                <div className={thought.comicStrip ? 'md:col-span-7 space-y-3' : 'max-w-3xl space-y-3'}>
+                <div className="mt-4 space-y-3">
                   {thought.paragraphs.map((paragraph, index) => (
                     <p
                       key={index}
-                      className="font-display text-lg sm:text-[21px] font-semibold leading-relaxed text-white text-balance"
+                      className="text-sm sm:text-[15.5px] font-normal leading-relaxed text-white/95"
                     >
                       {paragraph}
                     </p>
                   ))}
-                  <p className="pt-1 text-sm sm:text-[15px] italic text-[#F7D45E]">
+                  <p className="pt-1 text-xs sm:text-sm italic text-[#F7D45E]">
                     {thought.signOff}
                   </p>
                 </div>
-
-                {thought.comicStrip && (
-                  <figure className="md:col-span-5 rounded-xl overflow-hidden bg-white p-2 border border-white/20">
-                    <img
-                      src={thought.comicStrip.src}
-                      alt={thought.comicStrip.alt}
-                      className="w-full h-auto rounded-lg block"
-                    />
-                    {thought.comicStrip.caption && (
-                      <figcaption className="mt-1.5 text-center text-xs text-[#3B5572]">
-                        {thought.comicStrip.caption}
-                      </figcaption>
-                    )}
-                  </figure>
-                )}
               </div>
+
+              {thought.comicStrip && (
+                <figure className="rounded-2xl bg-white border border-[#D4DCE4] p-2.5 shadow-[0_6px_20px_rgba(5,41,84,0.08)] overflow-hidden">
+                  <picture className="block w-full">
+                    <source srcSet={thought.comicStrip.src} type="image/webp" />
+                    <img
+                      src={thought.comicStrip.fallbackSrc ?? thought.comicStrip.src}
+                      alt={thought.comicStrip.alt}
+                      width={1000}
+                      height={1000}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-auto rounded-xl block"
+                    />
+                  </picture>
+                  {thought.comicStrip.caption && (
+                    <figcaption className="mt-2 px-1 text-center text-xs text-[#3B5572]">
+                      {thought.comicStrip.caption}
+                    </figcaption>
+                  )}
+                </figure>
+              )}
             </div>
           ))}
         </section>
