@@ -15,7 +15,13 @@ import {
   type SupportPackage,
 } from '../utils/packages';
 
-export function PackagesPage() {
+import { PAGE_PATHS, type PageId } from '../utils/navigation';
+
+interface PackagesPageProps {
+  onNavigate?: (page: PageId, href: string) => void;
+}
+
+export function PackagesPage({ onNavigate }: PackagesPageProps) {
   const [activePackageModal, setActivePackageModal] =
     useState<SupportPackage | null>(null);
 
@@ -136,6 +142,21 @@ export function PackagesPage() {
             </li>
           ))}
         </ul>
+
+        <p className="mt-5 pt-4 border-t border-[#E2E8F0] text-sm text-[#3B5572]">
+          Have questions about hours, rollovers, or custom plans?{' '}
+          <a
+            href={PAGE_PATHS.faqs}
+            onClick={(e) => {
+              if (!onNavigate) return;
+              e.preventDefault();
+              onNavigate('faqs', PAGE_PATHS.faqs);
+            }}
+            className="font-semibold text-[#052954] hover:text-[#0B3D78] underline underline-offset-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052954] rounded-sm"
+          >
+            Read our FAQs
+          </a>
+        </p>
       </section>
 
       {activePackageModal?.id === 'administrative-support' && (

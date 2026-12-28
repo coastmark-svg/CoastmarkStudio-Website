@@ -4,17 +4,20 @@
  */
 
 import { ContactForm } from './ContactForm';
+import { FAQsPage } from './FAQsPage';
 import { HowCoastmarkHelpsPage } from './HowCoastmarkHelpsPage';
 import { InsightsPage } from './InsightsPage';
 import { PackagesPage } from './PackagesPage';
 import { ProjectsPage } from './ProjectsPage';
 import { ServicesPage } from './ServicesPage';
-import { type PageId } from '../utils/navigation';
+import { PAGE_PATHS, type PageId } from '../utils/navigation';
 
 export type { PageId };
 
 interface PrototypePageProps {
   page: Exclude<PageId, 'home'>;
+  initialFaqId?: string | null;
+  onNavigate?: (page: PageId, href: string) => void;
 }
 
 const PAGE_TITLES: Record<Exclude<PageId, 'home'>, string> = {
@@ -22,6 +25,7 @@ const PAGE_TITLES: Record<Exclude<PageId, 'home'>, string> = {
   packages: 'Packages',
   projects: 'Projects',
   insights: 'Coastmark Insights',
+  faqs: 'Frequently Asked Questions',
   about: 'Welcome to Coastmark Business Studio',
   contact: 'Contact',
   'how-coastmark-can-help': 'How Coastmark Can Help.',
@@ -32,7 +36,7 @@ const CONTACT_BACKGROUND_IMAGE =
 
 // SEO & AEO: Renders semantic section landmarks (<section>, <h1>-<h3>, <article>) and clear entity/FAQ copy
 // aligned with the Schema.org ProfessionalService, OfferCatalog, and FAQPage JSON-LD in index.html.
-export function PrototypePage({ page }: PrototypePageProps) {
+export function PrototypePage({ page, initialFaqId, onNavigate }: PrototypePageProps) {
   const title = PAGE_TITLES[page];
 
   if (page === 'contact') {
@@ -75,6 +79,21 @@ export function PrototypePage({ page }: PrototypePageProps) {
             <div className="mt-4">
               <ContactForm />
             </div>
+
+            <p className="mt-3 text-xs sm:text-sm font-medium text-[#2A496B]">
+              Have a quick question?{' '}
+              <a
+                href={PAGE_PATHS.faqs}
+                onClick={(e) => {
+                  if (!onNavigate) return;
+                  e.preventDefault();
+                  onNavigate('faqs', PAGE_PATHS.faqs);
+                }}
+                className="font-semibold text-[#052954] hover:text-[#0B3D78] underline underline-offset-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052954] rounded-sm"
+              >
+                Read our FAQs
+              </a>
+            </p>
           </div>
         </div>
       </section>
@@ -114,6 +133,10 @@ export function PrototypePage({ page }: PrototypePageProps) {
               <p className="mt-3 text-lg sm:text-xl font-medium leading-relaxed text-[#3B5572]">
                 The latest developments, practical advice and opportunities that matter to small businesses.
               </p>
+            ) : page === 'faqs' ? (
+              <p className="mt-3 text-lg sm:text-xl font-medium leading-relaxed text-[#3B5572]">
+                Clear answers about our services, monthly support packages, fixed-scope projects, and how we work together.
+              </p>
             ) : (
               <p className="mt-3 text-lg sm:text-xl font-medium leading-relaxed text-[#3B5572]">
                 Administrative support, social media management, and creative services — brought together under one dependable point of contact.
@@ -125,7 +148,7 @@ export function PrototypePage({ page }: PrototypePageProps) {
         {/* Page-Specific Content & Minimalist Grayscale Placeholder Layouts */}
         {page === 'services' && <ServicesPage />}
 
-        {page === 'packages' && <PackagesPage />}
+        {page === 'packages' && <PackagesPage onNavigate={onNavigate} />}
 
         {page === 'about' && (
           <div className="mt-8 sm:mt-10 space-y-10 sm:space-y-12">
@@ -207,9 +230,13 @@ export function PrototypePage({ page }: PrototypePageProps) {
 
         {page === 'how-coastmark-can-help' && <HowCoastmarkHelpsPage />}
 
-        {page === 'projects' && <ProjectsPage />}
+        {page === 'projects' && <ProjectsPage onNavigate={onNavigate} />}
 
         {page === 'insights' && <InsightsPage />}
+
+        {page === 'faqs' && (
+          <FAQsPage initialOpenFaqId={initialFaqId} onNavigate={onNavigate} />
+        )}
       </div>
     </section>
   );

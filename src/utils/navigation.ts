@@ -9,6 +9,7 @@ export type PageId =
   | 'packages'
   | 'projects'
   | 'insights'
+  | 'faqs'
   | 'about'
   | 'contact'
   | 'how-coastmark-can-help';
@@ -22,6 +23,7 @@ export const PAGE_PATHS: Record<PageId, string> = {
   packages: '/packages/',
   projects: '/projects/',
   insights: '/insights/',
+  faqs: '/faqs/',
   contact: '/contact/',
   'how-coastmark-can-help': '/how-coastmark-can-help/',
 };
@@ -59,6 +61,11 @@ export const PAGE_SEO_METADATA: Record<PageId, { title: string; description: str
     description:
       'The latest business briefings, practical small business outlook checklists, one-minute tips, and Coastmark Business Studio updates.',
   },
+  faqs: {
+    title: 'FAQs | Coastmark Business Studio',
+    description:
+      'Answers to common questions about Coastmark Business Studio services, monthly packages, pricing, retainer hours, fixed-scope projects, and working together.',
+  },
   contact: {
     title: 'Contact | Coastmark Business Studio',
     description:
@@ -81,6 +88,9 @@ export function getPageFromHash(hash: string): PageId {
       return 'projects';
     case '#insights':
       return 'insights';
+    case '#faqs':
+    case '#faq':
+      return 'faqs';
     case '#welcome':
     case '#about-us':
     case '#about':
@@ -105,6 +115,9 @@ export function getPageFromPathname(pathname: string): PageId {
       return 'projects';
     case '/insights':
       return 'insights';
+    case '/faqs':
+    case '/faq':
+      return 'faqs';
     case '/welcome':
     case '/about-us':
     case '/about':

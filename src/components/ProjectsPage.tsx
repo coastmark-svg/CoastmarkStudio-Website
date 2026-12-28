@@ -14,7 +14,13 @@ import {
   type BrandingOption,
 } from '../utils/projects';
 
-export function ProjectsPage() {
+import { PAGE_PATHS, type PageId } from '../utils/navigation';
+
+interface ProjectsPageProps {
+  onNavigate?: (page: PageId, href: string) => void;
+}
+
+export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
   const [activeBrandingModal, setActiveBrandingModal] =
     useState<BrandingOption | null>(null);
 
@@ -148,6 +154,21 @@ export function ProjectsPage() {
           <span>{PROJECTS_CONTACT_EMAIL}</span>
         </a>
       </div>
+
+      <p className="text-sm text-[#3B5572] px-1">
+        Have questions about how audits or branding projects work?{' '}
+        <a
+          href={PAGE_PATHS.faqs}
+          onClick={(e) => {
+            if (!onNavigate) return;
+            e.preventDefault();
+            onNavigate('faqs', PAGE_PATHS.faqs);
+          }}
+          className="font-semibold text-[#052954] hover:text-[#0B3D78] underline underline-offset-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052954] rounded-sm"
+        >
+          Read our FAQs
+        </a>
+      </p>
 
       {activeBrandingModal?.id === 'brand-audit' && (
         <BrandAuditModal

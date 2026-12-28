@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
+import {FAQ_CATEGORIES, FAQ_ITEMS} from './src/utils/faqs';
 import {INSIGHTS_EDITIONS} from './src/utils/insights';
 import {
   PAGE_PATHS,
@@ -133,6 +134,32 @@ function renderPrerenderedMain(page: Exclude<PageId, 'home'>): string {
             <h1 id="insights-title" class="font-display text-3xl sm:text-5xl font-bold text-[#052954]">Coastmark Insights</h1>
             ${latest ? `<p class="mt-2 text-sm font-semibold text-[#3B5572]">${escapeHtml(latest.editionLabel)} · ${escapeHtml(latest.dateLabel)}</p><p class="mt-3 text-lg text-[#3B5572]">${escapeHtml(latest.tagline)}</p>` : ''}
             <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5">${articles}</div>
+          </div>
+        </section>`;
+    }
+    case 'faqs': {
+      const sections = FAQ_CATEGORIES.map((category) => {
+        const items = FAQ_ITEMS.filter((item) => item.category === category.id)
+          .map(
+            (item) => `
+              <article class="rounded-xl bg-[#F8FAFC] border border-[#D4DCE4] p-5">
+                <h3 class="font-semibold text-base text-[#052954]">${escapeHtml(item.question)}</h3>
+                <p class="mt-2 text-sm text-[#2A496B]">${escapeHtml(item.answer)}</p>
+              </article>`
+          )
+          .join('');
+        return `
+            <div class="mt-8">
+              <h2 class="font-display text-2xl font-bold text-[#052954]">${escapeHtml(category.title)}</h2>
+              <div class="mt-3 space-y-3">${items}</div>
+            </div>`;
+      }).join('');
+      return `
+        <section id="faqs" aria-labelledby="faqs-title" class="w-full max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 pt-3 sm:pt-4 pb-8 sm:pb-12">
+          <div class="bg-white rounded-2xl border border-[#D4DCE4] px-6 sm:px-10 md:px-12 lg:px-16 py-8 sm:py-10">
+            <h1 id="faqs-title" class="font-display text-3xl sm:text-5xl font-bold text-[#052954]">Frequently Asked Questions</h1>
+            <p class="mt-3 text-lg text-[#3B5572]">Clear answers about our services, monthly support packages, fixed-scope projects, and how we work together.</p>
+            ${sections}
           </div>
         </section>`;
     }

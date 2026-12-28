@@ -4,8 +4,10 @@
  */
 
 import { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, Search, X } from 'lucide-react';
 import { PrototypePage } from './components/PrototypePages';
+import { SiteSearchModal } from './components/SiteSearchModal';
+import { type SearchResultItem } from './utils/siteSearch';
 import {
   HERO_IMAGES,
   HERO_IMAGE_FALLBACKS,
@@ -92,6 +94,8 @@ export default function App() {
       : 'home'
   );
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
+  const [searchOpen, setSearchOpen] = useState<boolean>(false);
+  const [pendingFaqId, setPendingFaqId] = useState<string | null>(null);
   const [heroTimeOfDay, setHeroTimeOfDay] = useState<HeroTimeOfDay>(() => getHeroTimeOfDay());
 
   useEffect(() => {
@@ -104,6 +108,17 @@ export default function App() {
       window.clearInterval(intervalId);
       document.removeEventListener('visibilitychange', syncHeroTime);
     };
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
   useEffect(() => {
@@ -167,18 +182,30 @@ export default function App() {
     canonicalLink.setAttribute('href', canonicalUrl);
   }, [activePage]);
 
+  const navigateProgrammatic = (page: PageId, href: string, faqId?: string | null) => {
+    setActivePage(page);
+    setPendingFaqId(faqId ?? null);
+    setMobileMenuOpen(false);
+    setSearchOpen(false);
+    if (window.location.pathname !== href || window.location.hash) {
+      window.history.pushState(null, '', href);
+    }
+    if (!faqId) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
   const navigateTo = (
     e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>,
     page: PageId,
     href: string
   ) => {
     e.preventDefault();
-    setActivePage(page);
-    setMobileMenuOpen(false);
-    if (window.location.pathname !== href || window.location.hash) {
-      window.history.pushState(null, '', href);
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    navigateProgrammatic(page, href);
+  };
+
+  const handleSelectSearchResult = (item: SearchResultItem) => {
+    navigateProgrammatic(item.page, item.href, item.faqId ?? null);
   };
 
   return (
@@ -203,30 +230,50 @@ export default function App() {
                 />
               </a>
 
-              {/* Zone 2: Desktop & Tablet Navigation Links */}
-              <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-3 lg:gap-6">
-                {NAV_LINKS.map((link) => {
-                  const isActive = activePage === link.id;
-                  return (
-                    <a
-                      key={link.id}
-                      href={link.href}
-                      onClick={(e) => navigateTo(e, link.id, link.href)}
-                      aria-current={isActive ? 'page' : undefined}
-                      className={`text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 underline-offset-8 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#052954] rounded-sm ${
-                        isActive
-                          ? 'text-[#052954] underline'
-                          : 'text-[#3B5572] hover:text-[#052954]'
-                      }`}
-                    >
-                      {link.label}
-                    </a>
-                  );
-                })}
-              </nav>
+              {/* Zone 2: Desktop & Tablet Navigation Links + Compact Search Icon */}
+              <div className="hidden md:flex items-center gap-3 lg:gap-5">
+                <nav aria-label="Primary navigation" className="flex items-center gap-3 lg:gap-6">
+                  {NAV_LINKS.map((link) => {
+                    const isActive = activePage === link.id;
+                    return (
+                      <a
+                        key={link.id}
+                        href={link.href}
+                        onClick={(e) => navigateTo(e, link.id, link.href)}
+                        aria-current={isActive ? 'page' : undefined}
+                        className={`text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 underline-offset-8 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#052954] rounded-sm ${
+                          isActive
+                            ? 'text-[#052954] underline'
+                            : 'text-[#3B5572] hover:text-[#052954]'
+                        }`}
+                      >
+                        {link.label}
+                      </a>
+                    );
+                  })}
+                </nav>
 
-              {/* Zone 3: Mobile Navigation Toggle */}
-              <div className="md:hidden flex items-center shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setSearchOpen(true)}
+                  aria-label="Search website"
+                  title="Search (Ctrl+K)"
+                  className="inline-flex items-center justify-center w-9 h-9 rounded-lg text-[#3B5572] hover:text-[#052954] hover:bg-[#E8EEF3] transition-colors duration-150 cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052954]"
+                >
+                  <Search className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
+
+              {/* Zone 3: Mobile Search & Navigation Toggle */}
+              <div className="md:hidden flex items-center gap-1 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setSearchOpen(true)}
+                  aria-label="Search website"
+                  className="inline-flex items-center justify-center w-11 h-11 rounded-lg text-[#052954] hover:bg-neutral-100 transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052954]"
+                >
+                  <Search className="w-5 h-5" aria-hidden="true" />
+                </button>
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -265,6 +312,18 @@ export default function App() {
                     </a>
                   );
                 })}
+                <a
+                  href={PAGE_PATHS.faqs}
+                  onClick={(e) => navigateTo(e, 'faqs', PAGE_PATHS.faqs)}
+                  aria-current={activePage === 'faqs' ? 'page' : undefined}
+                  className={`min-h-[44px] px-3 rounded-lg flex items-center text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052954] ${
+                    activePage === 'faqs'
+                      ? 'bg-[#E8EEF3] text-[#052954] font-semibold'
+                      : 'text-[#3B5572] hover:bg-neutral-100 hover:text-[#052954]'
+                  }`}
+                >
+                  FAQs
+                </a>
               </nav>
             )}
           </div>
@@ -331,16 +390,30 @@ export default function App() {
             </div>
           </section>
         ) : (
-          <PrototypePage page={activePage} />
+          <PrototypePage
+            page={activePage}
+            initialFaqId={pendingFaqId}
+            onNavigate={navigateProgrammatic}
+          />
         )}
       </main>
 
       {/* Simple Footer */}
       <footer id="footer" className="w-full border-t border-[#CFD8E1] bg-[#E2E9F0]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 py-6 sm:py-8 flex flex-wrap items-center justify-between gap-4 sm:gap-6">
-          <p className="text-xs sm:text-sm font-medium text-[#3B5572] tabular-nums">
-            &copy; {new Date().getFullYear()} Coastmark Business Studio
-          </p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <p className="text-xs sm:text-sm font-medium text-[#3B5572] tabular-nums">
+              &copy; {new Date().getFullYear()} Coastmark Business Studio
+            </p>
+            <a
+              href={PAGE_PATHS.faqs}
+              onClick={(e) => navigateTo(e, 'faqs', PAGE_PATHS.faqs)}
+              aria-current={activePage === 'faqs' ? 'page' : undefined}
+              className="text-xs sm:text-sm font-medium text-[#3B5572] hover:text-[#052954] underline underline-offset-4 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052954] rounded-sm"
+            >
+              FAQs
+            </a>
+          </div>
 
           <div className="flex items-center gap-2 sm:gap-3 ml-auto">
             {SOCIAL_LINKS.map((item) => (
@@ -358,6 +431,13 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      {searchOpen && (
+        <SiteSearchModal
+          onClose={() => setSearchOpen(false)}
+          onSelectResult={handleSelectSearchResult}
+        />
+      )}
     </div>
   );
 }
