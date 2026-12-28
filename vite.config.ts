@@ -177,8 +177,23 @@ function renderPrerenderedMain(page: Exclude<PageId, 'home'>): string {
         <section id="how-coastmark-can-help" aria-labelledby="how-coastmark-can-help-title" class="w-full max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 pt-3 sm:pt-4 pb-8 sm:pb-12">
           <div class="bg-white rounded-2xl border border-[#D4DCE4] px-6 sm:px-10 md:px-12 lg:px-16 py-8 sm:py-10">
             <h1 id="how-coastmark-can-help-title" class="font-display text-3xl sm:text-5xl font-bold text-[#052954]">How Coastmark Can Help.</h1>
-            <p class="mt-3 text-lg text-[#3B5572]">Administrative support, social media management, and creative services — brought together under one dependable point of contact.</p>
-            <p class="mt-4 text-[#2A496B]">Explore our introductory video, case studies, interactive planning activity, and direct studio contact inside our interactive office experience.</p>
+            <h2 class="mt-6 font-display text-2xl font-bold text-[#052954]">What Makes Coastmark Different</h2>
+            <p class="mt-2 text-[#2A496B]">The business behind your business. Running a business means wearing many hats. Coastmark brings administrative support, social media management, and creative services together, giving you one dependable partner for the everyday support your business needs.</p>
+            <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-5">
+              <article class="rounded-xl bg-[#F8FAFC] border border-[#D4DCE4] p-5">
+                <h3 class="font-display text-lg font-bold text-[#052954]">One Point of Contact</h3>
+                <p class="mt-2 text-sm text-[#2A496B]">Administrative support, social media management and creative services brought together under one roof.</p>
+              </article>
+              <article class="rounded-xl bg-[#F8FAFC] border border-[#D4DCE4] p-5">
+                <h3 class="font-display text-lg font-bold text-[#052954]">A Consistent Brand and Message</h3>
+                <p class="mt-2 text-sm text-[#2A496B]">Everything works together to maintain a recognizable, professional and consistent brand.</p>
+              </article>
+              <article class="rounded-xl bg-[#F8FAFC] border border-[#D4DCE4] p-5">
+                <h3 class="font-display text-lg font-bold text-[#052954]">Support That Works Around You</h3>
+                <p class="mt-2 text-sm text-[#2A496B]">Flexible service packages allow you to focus on the areas where you need the most help as your business grows.</p>
+              </article>
+            </div>
+            <p class="mt-6 text-[#052954] font-medium">More time to run your business. More consistency in how it operates. Better support when you need it.</p>
           </div>
         </section>`;
   }
@@ -281,6 +296,17 @@ export default defineConfig(() => {
             const outDir = path.join(distDir, routePath.replace(/^\/|\/$/g, ''));
             fs.mkdirSync(outDir, {recursive: true});
             fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf8');
+          }
+
+          // Ensure standalone verification documents work at both /<slug> and /<slug>/
+          const standaloneDocs = ['privacy-policy', 'terms-of-service', 'data-deletion'];
+          for (const slug of standaloneDocs) {
+            const fileHtml = path.join(distDir, `${slug}.html`);
+            if (fs.existsSync(fileHtml)) {
+              const dir = path.join(distDir, slug);
+              fs.mkdirSync(dir, {recursive: true});
+              fs.copyFileSync(fileHtml, path.join(dir, 'index.html'));
+            }
           }
         },
       },

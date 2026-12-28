@@ -417,6 +417,24 @@ export default function App() {
             >
               FAQs
             </a>
+            <a
+              href="/privacy-policy"
+              className="text-xs font-medium text-[#5A718B] hover:text-[#052954] underline underline-offset-4 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052954] rounded-sm"
+            >
+              Privacy Policy
+            </a>
+            <a
+              href="/terms-of-service"
+              className="text-xs font-medium text-[#5A718B] hover:text-[#052954] underline underline-offset-4 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052954] rounded-sm"
+            >
+              Terms of Service
+            </a>
+            <a
+              href="/data-deletion"
+              className="text-xs font-medium text-[#5A718B] hover:text-[#052954] underline underline-offset-4 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052954] rounded-sm"
+            >
+              Data Deletion
+            </a>
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3 ml-auto">

@@ -34,12 +34,38 @@ export function HowCoastmarkHelpsPage() {
   }, [isVideoOpen]);
 
   return (
-    <div className="mt-8 sm:mt-10">
-      {/* Studio Showcase & What Makes Coastmark Different */}
+    <div className="mt-8 sm:mt-10 space-y-6 sm:space-y-8">
+      {/* What Makes Coastmark Different (Left) & Interactive Studio Showcase (Right) */}
       <section
         aria-labelledby="what-makes-coastmark-different-heading"
         className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center"
       >
+        <div className="lg:col-span-5 rounded-xl bg-[#F8FAFC] border border-[#D4DCE4] overflow-hidden flex flex-col">
+          <div className="bg-[#052954] px-6 py-4">
+            <h2
+              id="what-makes-coastmark-different-heading"
+              className="font-display text-lg sm:text-xl font-bold tracking-tight text-white leading-snug text-balance"
+            >
+              What Makes Coastmark Different
+            </h2>
+            <p className="mt-1 text-xs sm:text-sm font-medium text-[#F7D45E]">
+              The business behind your business.
+            </p>
+          </div>
+
+          <div className="p-6 space-y-3.5 text-sm leading-relaxed text-[#2A496B]">
+            <p>
+              Running a business means wearing many hats. It&apos;s often the everyday administrative tasks, marketing demands and creative work that take up valuable time and distract you from what matters most — running and growing your business.
+            </p>
+            <p>
+              Outsourcing can help, but managing multiple providers, different working styles and separate points of contact can create challenges of their own.
+            </p>
+            <p>
+              Coastmark brings these services together, giving you one dependable partner for the everyday support your business needs.
+            </p>
+          </div>
+        </div>
+
         <div className="lg:col-span-7 relative overflow-hidden rounded-xl border border-[#D4DCE4] bg-[#F8FAFC]">
           <img
             src={OFFICE_SCENE_IMG}
@@ -88,57 +114,46 @@ export function HowCoastmarkHelpsPage() {
             className="absolute left-[50%] top-[12%] w-[41%] h-[20%] rounded-[6px] bg-transparent border-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7D45E]"
           />
         </div>
-
-        <div className="lg:col-span-5 rounded-xl bg-[#F8FAFC] border border-[#D4DCE4] overflow-hidden flex flex-col">
-          <div className="bg-[#052954] px-6 py-4">
-            <h2
-              id="what-makes-coastmark-different-heading"
-              className="font-display text-lg sm:text-xl font-bold tracking-tight text-white leading-snug text-balance"
-            >
-              What Makes Coastmark Different
-            </h2>
-            <p className="mt-1 text-xs sm:text-sm font-medium text-[#F7D45E]">
-              The business behind your business.
-            </p>
-          </div>
-
-          <div className="p-6 space-y-4 text-sm leading-relaxed text-[#2A496B]">
-            <p>
-              It&apos;s often the everyday details that consume valuable time and hold a business back. Outsourcing can help, but juggling multiple contractors creates challenges of its own.
-            </p>
-
-            <ul className="space-y-2.5">
-              <li className="flex items-start gap-2.5">
-                <span aria-hidden="true" className="text-[#052954] select-none font-semibold">
-                  •
-                </span>
-                <span>
-                  <span className="font-semibold text-[#052954]">One point of contact:</span>{' '}
-                  Administrative tasks, social media, and creative work managed together without vendor fatigue.
-                </span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span aria-hidden="true" className="text-[#052954] select-none font-semibold">
-                  •
-                </span>
-                <span>
-                  <span className="font-semibold text-[#052954]">Consistent brand care:</span>{' '}
-                  Every message, graphic, post, and update stays cohesive because one studio knows your business.
-                </span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span aria-hidden="true" className="text-[#052954] select-none font-semibold">
-                  •
-                </span>
-                <span>
-                  <span className="font-semibold text-[#052954]">Practical flexibility:</span>{' '}
-                  Support adapts to your priorities each month so you can stay focused on serving customers and growing.
-                </span>
-              </li>
-            </ul>
-          </div>
-        </div>
       </section>
+
+      {/* Three Key Pillars */}
+      <section aria-label="How Coastmark supports your business" className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <article className="rounded-xl bg-[#F8FAFC] border border-[#D4DCE4] p-6">
+          <h3 className="font-display text-lg font-bold tracking-tight text-[#052954]">
+            One Point of Contact
+          </h3>
+          <p className="mt-2 text-sm leading-relaxed text-[#2A496B]">
+            Administrative support, social media management and creative services brought together under one roof. Spend less time coordinating different providers and more time focusing on your business.
+          </p>
+        </article>
+
+        <article className="rounded-xl bg-[#F8FAFC] border border-[#D4DCE4] p-6">
+          <h3 className="font-display text-lg font-bold tracking-tight text-[#052954]">
+            A Consistent Brand and Message
+          </h3>
+          <p className="mt-2 text-sm leading-relaxed text-[#2A496B]">
+            From your business documents and communications to your social media and marketing materials, everything works together to maintain a recognizable, professional and consistent brand.
+          </p>
+        </article>
+
+        <article className="rounded-xl bg-[#F8FAFC] border border-[#D4DCE4] p-6">
+          <h3 className="font-display text-lg font-bold tracking-tight text-[#052954]">
+            Support That Works Around You
+          </h3>
+          <p className="mt-2 text-sm leading-relaxed text-[#2A496B]">
+            Your business priorities change, and your support should be able to change with them. Our flexible service packages allow you to focus on the areas where you need the most help as your business develops and grows.
+          </p>
+        </article>
+      </section>
+
+      {/* Closing Statement Strip */}
+      <div className="rounded-xl bg-[#052954] px-6 sm:px-8 py-5 text-center shadow-[0_6px_20px_rgba(5,41,84,0.12)]">
+        <p className="text-sm sm:text-[15.5px] font-medium leading-relaxed text-white/95">
+          More time to run your business.{' '}
+          <span className="text-[#F7D45E] font-semibold">More consistency in how it operates.</span>{' '}
+          Better support when you need it.
+        </p>
+      </div>
 
       {/* Video Player Modal */}
       {isVideoOpen && (
