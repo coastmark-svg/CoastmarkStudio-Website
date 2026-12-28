@@ -29,10 +29,21 @@ export interface InsightCallout {
   text: string;
 }
 
+export interface InsightStatCallout {
+  value: string;
+  label: string;
+  secondary?: string;
+}
+
 export interface InsightArticle {
   id: string;
   section: InsightSectionId;
   badge?: string;
+  isLead?: boolean;
+  readTime?: string;
+  summary?: string;
+  statCallout?: InsightStatCallout;
+  interactiveChecklist?: boolean;
   title: string;
   paragraphs?: string[];
   schedule?: InsightScheduleRow[];
@@ -50,6 +61,7 @@ export interface InsightArticle {
 export interface InsightComicStrip {
   src: string;
   fallbackSrc?: string;
+  title?: string;
   alt: string;
   caption?: string;
 }
@@ -93,29 +105,34 @@ export interface DatedFinalThought {
 
 export const INSIGHT_SECTION_META: Record<
   InsightSectionId,
-  { title: string; subtitle: string; eyebrow: string }
+  { title: string; tabLabel: string; subtitle: string; eyebrow: string }
 > = {
   'business-briefing': {
     eyebrow: 'Business Briefing',
+    tabLabel: 'Business Briefing',
     title: "What's Happening?",
     subtitle: 'News, regulatory updates, and local developments affecting small businesses.',
   },
   'small-business-outlook': {
     eyebrow: 'Small Business Outlook',
+    tabLabel: 'Outlook',
     title: 'Planning Ahead',
     subtitle: 'Actionable checklists, practical guidance, and big-picture perspective.',
   },
   'coastmark-corner': {
     eyebrow: 'Coastmark Corner',
+    tabLabel: 'Coastmark Corner',
     title: 'Updates & Tips',
     subtitle: 'What we are building plus quick one-minute tips you can use right away.',
   },
 };
 
+export const INSIGHTS_CHECKLIST_STORAGE_KEY = 'coastmark_insights_checklist_v1';
+
 /**
  * Add future editions to the TOP of this array (newest first).
- * Each edition automatically appears at the top of its 3 scrollable sections,
- * in the edition selector, and in live search across the whole page.
+ * Each edition automatically becomes the featured issue while older editions
+ * remain accessible from the Past Editions strip.
  */
 export const INSIGHTS_EDITIONS: InsightEdition[] = [
   {
@@ -131,6 +148,15 @@ export const INSIGHTS_EDITIONS: InsightEdition[] = [
       {
         id: 'ed01-maine-minimum-wage',
         section: 'business-briefing',
+        isLead: true,
+        readTime: '1 min read',
+        summary:
+          'Maine raises its minimum wage to $15.70/hr (and the tipped service wage to $7.85/hr) starting January 1, 2027. Check payroll, budgets, and workplace notices.',
+        statCallout: {
+          value: '$15.70',
+          label: 'per hour · effective Jan 1, 2027',
+          secondary: 'Tipped service wage: $7.85/hr',
+        },
         title: 'Maine minimum wage rises on January 1',
         paragraphs: [
           'New Maine minimum wage from January 1, 2027: $15.70 per hour.',
@@ -156,6 +182,14 @@ export const INSIGHTS_EDITIONS: InsightEdition[] = [
       {
         id: 'ed01-workforce-resilience',
         section: 'business-briefing',
+        readTime: '2 min read',
+        summary:
+          "Westbrook manufacturer American Roots illustrates how quickly staffing disruptions can ripple into sales, delivery, and cash flow.",
+        statCallout: {
+          value: '$600K',
+          label: 'sales shortfall reported',
+          secondary: '14 job losses linked',
+        },
         title: 'Maine manufacturer highlights the importance of workforce resilience',
         paragraphs: [
           'A recent report on Westbrook-based clothing manufacturer American Roots illustrates how unexpected workforce disruption can affect even established businesses.',
@@ -178,6 +212,14 @@ export const INSIGHTS_EDITIONS: InsightEdition[] = [
       {
         id: 'ed01-sba-research-funding',
         section: 'business-briefing',
+        readTime: '2 min read',
+        summary:
+          'Revised SBA commercialisation rules gradually raise outside funding requirements for high-volume SBIR and STTR recipients through 2029.',
+        statCallout: {
+          value: '0% → 50%',
+          label: 'outside funding by 2029',
+          secondary: '2027: 0% · 2028: 33%',
+        },
         title: 'SBA changes requirements for certain research-funded businesses',
         paragraphs: [
           'The Small Business Administration has announced revised commercialisation requirements for businesses receiving SBIR and STTR research funding.',
@@ -201,6 +243,15 @@ export const INSIGHTS_EDITIONS: InsightEdition[] = [
       {
         id: 'ed01-five-things-year-end',
         section: 'small-business-outlook',
+        badge: 'Interactive Checklist',
+        interactiveChecklist: true,
+        readTime: '2 min read',
+        summary:
+          "December is more than a busy trading month. Tick off these five practical checks to get your business ready for 2027.",
+        statCallout: {
+          value: '5 Steps',
+          label: 'year-end readiness checklist',
+        },
         title: 'Five things worth doing before the year ends',
         paragraphs: [
           "December is more than just a busy trading month. It's a useful opportunity to get your business ready for 2027.",
@@ -236,6 +287,9 @@ export const INSIGHTS_EDITIONS: InsightEdition[] = [
       {
         id: 'ed01-better-way-to-support',
         section: 'coastmark-corner',
+        readTime: '1 min read',
+        summary:
+          "Running a small business often means wearing too many hats. Here's how Coastmark brings everyday support under one roof.",
         title: 'A better way to support your business',
         paragraphs: [
           'Running a small business often means wearing too many hats.',
@@ -254,6 +308,9 @@ export const INSIGHTS_EDITIONS: InsightEdition[] = [
         id: 'ed01-one-minute-tip-website',
         section: 'coastmark-corner',
         badge: 'One-Minute Business Tip',
+        readTime: '1 min read',
+        summary:
+          'Try the 30-second homepage test to see if a brand-new visitor immediately understands what you offer and how to reach you.',
         title: 'Your website is your shop window',
         paragraphs: [
           "When was the last time you looked at your website as if you'd never visited it before?",
@@ -286,14 +343,27 @@ export const INSIGHTS_EDITIONS: InsightEdition[] = [
       signOff: 'Until next week, stay informed, stay organised and keep moving forward.',
     },
     comicStrip: {
-      src: './assets/aistudio/markus-intro.webp',
-      fallbackSrc: './assets/aistudio/markus-intro.jpg',
+      src: '/assets/aistudio/markus-intro.webp',
+      fallbackSrc: '/assets/aistudio/markus-intro.jpg',
+      title: 'The (Mis)Adventures of Markus',
       alt: 'The (Mis)Adventures of Markus: Meet Markus! A four-panel comic strip introducing Markus as the self-appointed business guru keeping an eye on news, trends, updates, and opportunities for small businesses in 2027.',
     },
     editorialNote:
       'This content is provided for general information and should not be treated as legal, tax or financial advice. Readers should check original sources and consult an appropriately qualified professional where necessary.',
   },
 ];
+
+export function toDatedArticles(edition: InsightEdition): DatedInsightArticle[] {
+  return edition.articles.map((article) => ({
+    ...article,
+    editionId: edition.id,
+    editionNumber: edition.editionNumber,
+    editionLabel: edition.editionLabel,
+    dateLabel: edition.dateLabel,
+    shortDate: edition.shortDate,
+    isoDate: edition.isoDate,
+  }));
+}
 
 function getArticleSearchText(article: DatedInsightArticle): string {
   const parts: string[] = [
@@ -304,6 +374,7 @@ function getArticleSearchText(article: DatedInsightArticle): string {
     INSIGHT_SECTION_META[article.section].eyebrow,
     INSIGHT_SECTION_META[article.section].title,
     article.badge ?? '',
+    article.summary ?? '',
     article.title,
     ...(article.paragraphs ?? []),
     ...(article.closingNote ?? []),
@@ -333,6 +404,7 @@ function getFinalThoughtSearchText(thought: DatedFinalThought): string {
     'A Final Thought',
     ...thought.paragraphs,
     thought.signOff,
+    thought.comicStrip?.title ?? '',
     thought.comicStrip?.alt ?? '',
     thought.comicStrip?.caption ?? '',
   ]
@@ -366,19 +438,10 @@ export function filterInsights(
   const finalThoughts: DatedFinalThought[] = [];
 
   for (const edition of scopedEditions) {
-    for (const article of edition.articles) {
-      const dated: DatedInsightArticle = {
-        ...article,
-        editionId: edition.id,
-        editionNumber: edition.editionNumber,
-        editionLabel: edition.editionLabel,
-        dateLabel: edition.dateLabel,
-        shortDate: edition.shortDate,
-        isoDate: edition.isoDate,
-      };
-      const haystack = getArticleSearchText(dated);
+    for (const article of toDatedArticles(edition)) {
+      const haystack = getArticleSearchText(article);
       if (terms.length === 0 || terms.every((term) => haystack.includes(term))) {
-        bySection[article.section].push(dated);
+        bySection[article.section].push(article);
       }
     }
 

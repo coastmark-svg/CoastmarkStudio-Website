@@ -24,8 +24,8 @@ test('getHeroTimeOfDay maps night hours (20:00 - 05:59) to night', () => {
   assert.equal(getHeroTimeOfDay(new Date(2026, 5, 1, 5, 59, 0)), 'night');
 });
 
-test('HERO_IMAGES uses relative ./assets/aistudio paths for GitHub Pages portability', () => {
+test('HERO_IMAGES uses root-relative /assets/aistudio paths for clean URLs', () => {
   for (const src of Object.values(HERO_IMAGES)) {
-    assert.ok(src.startsWith('./assets/aistudio/'), `Expected relative path, got: ${src}`);
+    assert.ok(src.startsWith('/assets/aistudio/'), `Expected root-relative path, got: ${src}`);
   }
 });

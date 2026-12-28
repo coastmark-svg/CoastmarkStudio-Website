@@ -11,7 +11,7 @@ import { MarkusGameModal } from './MarkusGameModal';
 import { NotepadMessageModal } from './NotepadMessageModal';
 import { TooManyHatsModal } from './TooManyHatsModal';
 
-const OFFICE_SCENE_IMG = './assets/aistudio/file_00000000863c91f585904959a5dd615d_00fe98af.png';
+const OFFICE_SCENE_IMG = '/assets/aistudio/file_00000000863c91f585904959a5dd615d_00fe98af.png';
 
 export function HowCoastmarkHelpsPage() {
   const [isVideoOpen, setIsVideoOpen] = useState(false);

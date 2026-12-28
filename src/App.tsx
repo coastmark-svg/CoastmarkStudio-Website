@@ -6,72 +6,30 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { PrototypePage } from './components/PrototypePages';
-import { getLaunchCountdown, type CountdownParts } from './utils/launchGate';
 import {
   HERO_IMAGES,
   HERO_IMAGE_FALLBACKS,
   getHeroTimeOfDay,
   type HeroTimeOfDay,
 } from './utils/heroTheme';
-import { getPageFromHash, type PageId } from './utils/navigation';
+import {
+  PAGE_PATHS,
+  PAGE_SEO_METADATA,
+  getCanonicalUrl,
+  getPageFromHash,
+  getPageFromLocation,
+  type PageId,
+} from './utils/navigation';
 
-function padTwo(value: number): string {
-  return String(value).padStart(2, '0');
-}
-
-const NAV_LINKS: readonly { id: PageId; label: string; hash: string }[] = [
-  { id: 'home', label: 'Home', hash: '#home' },
-  { id: 'about', label: 'Welcome', hash: '#welcome' },
-  { id: 'services', label: 'Services', hash: '#services' },
-  { id: 'packages', label: 'Packages', hash: '#packages' },
-  { id: 'projects', label: 'Projects', hash: '#projects' },
-  { id: 'insights', label: 'Insights', hash: '#insights' },
-  { id: 'contact', label: 'Contact', hash: '#contact' },
+const NAV_LINKS: readonly { id: PageId; label: string; href: string }[] = [
+  { id: 'home', label: 'Home', href: PAGE_PATHS.home },
+  { id: 'about', label: 'Welcome', href: PAGE_PATHS.about },
+  { id: 'services', label: 'Services', href: PAGE_PATHS.services },
+  { id: 'packages', label: 'Packages', href: PAGE_PATHS.packages },
+  { id: 'projects', label: 'Projects', href: PAGE_PATHS.projects },
+  { id: 'insights', label: 'Insights', href: PAGE_PATHS.insights },
+  { id: 'contact', label: 'Contact', href: PAGE_PATHS.contact },
 ];
-
-// SEO & AEO: Page-specific titles and concise, intent-rich descriptions synced dynamically on navigation.
-const PAGE_SEO_METADATA: Record<PageId, { title: string; description: string }> = {
-  home: {
-    title: 'Coastmark Business Studio | Virtual Business Support',
-    description:
-      'Coastmark Business Studio provides practical administrative support, social media management, and creative services for small businesses in Maine and beyond.',
-  },
-  about: {
-    title: 'Welcome | Coastmark Business Studio',
-    description:
-      'Learn how Coastmark Business Studio brings administrative assistance, social media management, and creative services together under one dependable point of contact.',
-  },
-  services: {
-    title: 'Services | Coastmark Business Studio',
-    description:
-      'Explore administrative support, social media management, and creative services designed to keep entrepreneurs and small businesses organized and visible.',
-  },
-  packages: {
-    title: 'Packages & Pricing | Coastmark Business Studio',
-    description:
-      'Compare monthly support packages from Coastmark Business Studio: Administrative Support, Social Media Support, and Growth Support.',
-  },
-  projects: {
-    title: 'Projects & Social Media Audits | Coastmark Business Studio',
-    description:
-      'Explore independent Social Media Audits from Coastmark Business Studio — Social Media Overview and Social Media Health Check.',
-  },
-  insights: {
-    title: 'Insights | Coastmark Business Studio',
-    description:
-      'The latest business briefings, practical small business outlook checklists, one-minute tips, and Coastmark Business Studio updates.',
-  },
-  contact: {
-    title: 'Contact | Coastmark Business Studio',
-    description:
-      'Get in touch with Coastmark Business Studio to discuss administrative support, social media management, or custom small-business support packages.',
-  },
-  'how-coastmark-can-help': {
-    title: 'How Coastmark Can Help | Coastmark Business Studio',
-    description:
-      'Discover what makes Coastmark Business Studio different — combining administrative support, social media management, and creative services under one dependable point of contact.',
-  },
-};
 
 const SOCIAL_LINKS = [
   {
@@ -129,32 +87,47 @@ function SocialIcon({ id }: { id: (typeof SOCIAL_LINKS)[number]['id'] }) {
 
 export default function App() {
   const [activePage, setActivePage] = useState<PageId>(() =>
-    typeof window !== 'undefined' ? getPageFromHash(window.location.hash) : 'home'
+    typeof window !== 'undefined'
+      ? getPageFromLocation(window.location.pathname, window.location.hash)
+      : 'home'
   );
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [heroTimeOfDay, setHeroTimeOfDay] = useState<HeroTimeOfDay>(() => getHeroTimeOfDay());
-  const [countdown, setCountdown] = useState<CountdownParts>(() => getLaunchCountdown());
 
   useEffect(() => {
-    const syncHeroAndCountdown = () => {
+    const syncHeroTime = () => {
       setHeroTimeOfDay(getHeroTimeOfDay());
-      setCountdown(getLaunchCountdown());
     };
-    const intervalId = window.setInterval(syncHeroAndCountdown, 15_000);
-    document.addEventListener('visibilitychange', syncHeroAndCountdown);
+    const intervalId = window.setInterval(syncHeroTime, 60_000);
+    document.addEventListener('visibilitychange', syncHeroTime);
     return () => {
       window.clearInterval(intervalId);
-      document.removeEventListener('visibilitychange', syncHeroAndCountdown);
+      document.removeEventListener('visibilitychange', syncHeroTime);
     };
   }, []);
 
   useEffect(() => {
-    const onHashChange = () => {
-      setActivePage(getPageFromHash(window.location.hash));
+    // Gracefully canonicalize legacy #hash URLs (e.g. /#services -> /services/) on first load
+    if (window.location.hash) {
+      const hashPage = getPageFromHash(window.location.hash);
+      if (hashPage !== 'home' || window.location.hash.toLowerCase() === '#home') {
+        const targetPath = PAGE_PATHS[hashPage];
+        if (window.location.pathname !== targetPath || window.location.hash) {
+          window.history.replaceState(null, '', targetPath);
+        }
+      }
+    }
+
+    const onLocationChange = () => {
+      setActivePage(getPageFromLocation(window.location.pathname, window.location.hash));
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('popstate', onLocationChange);
+    window.addEventListener('hashchange', onLocationChange);
+    return () => {
+      window.removeEventListener('popstate', onLocationChange);
+      window.removeEventListener('hashchange', onLocationChange);
+    };
   }, []);
 
   useEffect(() => {
@@ -162,9 +135,7 @@ export default function App() {
     const meta = PAGE_SEO_METADATA[activePage];
     document.title = meta.title;
 
-    const canonicalUrl = `${window.location.origin}${window.location.pathname}${
-      activePage === 'home' ? '' : window.location.hash
-    }`;
+    const canonicalUrl = getCanonicalUrl(activePage);
 
     const setMetaContent = (selector: string, value: string) => {
       const element = document.querySelector(selector);
@@ -199,20 +170,16 @@ export default function App() {
   const navigateTo = (
     e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>,
     page: PageId,
-    hash: string
+    href: string
   ) => {
     e.preventDefault();
     setActivePage(page);
     setMobileMenuOpen(false);
-    if (window.location.hash !== hash) {
-      window.history.pushState(null, '', hash);
+    if (window.location.pathname !== href || window.location.hash) {
+      window.history.pushState(null, '', href);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
-
-  const compactCountdownText = countdown.isLaunched
-    ? 'Now Open'
-    : `${countdown.days}d · ${padTwo(countdown.hours)}h · ${padTwo(countdown.minutes)}m`;
 
   return (
     <div id="top" className="min-h-screen flex flex-col bg-[#E8EEF3] text-[#052954]">
@@ -223,13 +190,13 @@ export default function App() {
             <div className="flex items-center justify-between gap-3 md:gap-5 lg:gap-8 min-h-[56px] sm:min-h-[68px] lg:min-h-[84px]">
               {/* Zone 1: Brand Logo */}
               <a
-                href="#home"
-                onClick={(e) => navigateTo(e, 'home', '#home')}
+                href={PAGE_PATHS.home}
+                onClick={(e) => navigateTo(e, 'home', PAGE_PATHS.home)}
                 aria-label="Coastmark Business Studio"
                 className="flex items-center shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#052954] rounded-sm"
               >
                 <img
-                  src="./assets/aistudio/Coastmark-logo_horizontal_transparent_25460f42.png"
+                  src="/assets/aistudio/Coastmark-logo_horizontal_transparent_25460f42.png"
                   alt="Coastmark Business Studio — Your business. Better supported."
                   referrerPolicy="no-referrer"
                   className="h-14 sm:h-[68px] md:h-[64px] lg:h-[84px] w-auto object-contain"
@@ -243,8 +210,8 @@ export default function App() {
                   return (
                     <a
                       key={link.id}
-                      href={link.hash}
-                      onClick={(e) => navigateTo(e, link.id, link.hash)}
+                      href={link.href}
+                      onClick={(e) => navigateTo(e, link.id, link.href)}
                       aria-current={isActive ? 'page' : undefined}
                       className={`text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 underline-offset-8 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#052954] rounded-sm ${
                         isActive
@@ -285,8 +252,8 @@ export default function App() {
                   return (
                     <a
                       key={link.id}
-                      href={link.hash}
-                      onClick={(e) => navigateTo(e, link.id, link.hash)}
+                      href={link.href}
+                      onClick={(e) => navigateTo(e, link.id, link.href)}
                       aria-current={isActive ? 'page' : undefined}
                       className={`min-h-[44px] px-3 rounded-lg flex items-center text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052954] ${
                         isActive
@@ -311,7 +278,7 @@ export default function App() {
             id="hero"
             className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 pt-3 sm:pt-4 pb-8 sm:pb-12"
           >
-            <div className="relative overflow-hidden bg-[#062447] rounded-2xl border border-[#D4DCE4] min-h-[380px] sm:min-h-[430px] lg:min-h-[480px] flex items-center px-6 pt-6 pb-16 sm:p-10 md:p-12 lg:p-16">
+            <div className="relative overflow-hidden bg-[#062447] rounded-2xl border border-[#D4DCE4] min-h-[380px] sm:min-h-[430px] lg:min-h-[480px] flex items-center p-6 sm:p-10 md:p-12 lg:p-16">
               {/* Background Photo */}
               <picture className="absolute inset-0 w-full h-full block">
                 <source srcSet={HERO_IMAGES[heroTimeOfDay]} type="image/webp" />
@@ -351,32 +318,15 @@ export default function App() {
                 {/* Primary Hero Glass CTA */}
                 <div className="mt-7 sm:mt-8 flex items-center justify-start">
                   <a
-                    href="#how-coastmark-can-help"
+                    href={PAGE_PATHS['how-coastmark-can-help']}
                     onClick={(e) =>
-                      navigateTo(e, 'how-coastmark-can-help', '#how-coastmark-can-help')
+                      navigateTo(e, 'how-coastmark-can-help', PAGE_PATHS['how-coastmark-can-help'])
                     }
                     className="inline-flex items-center justify-center px-6 py-2.5 min-h-[44px] text-sm font-semibold text-white rounded-md bg-[#052954]/80 hover:bg-[#0B3D78]/92 backdrop-blur-xs border border-[#6FD3E6]/65 hover:border-[#F7D45E]/85 shadow-[0_6px_18px_rgba(4,30,61,0.35)] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7D45E]"
                   >
                     How Coastmark Can Help
                   </a>
                 </div>
-              </div>
-
-              {/* Subtle Bottom-Right Launch Countdown */}
-              <div className="absolute bottom-3.5 right-4 sm:bottom-4 sm:right-6 z-10 text-right pointer-events-none select-none rounded-lg bg-[#041E3D]/62 backdrop-blur-[3px] border border-white/15 px-3 py-1.5">
-                <p className="text-[10px] font-semibold tracking-[0.14em] uppercase text-[#F7D45E] leading-tight">
-                  Opening Soon
-                </p>
-                <p
-                  aria-label={
-                    countdown.isLaunched
-                      ? 'Now Open'
-                      : `${countdown.days} days, ${countdown.hours} hours, ${countdown.minutes} minutes until 25 January 2027`
-                  }
-                  className="mt-0.5 text-[11px] sm:text-xs font-medium text-white/95 tabular-nums whitespace-nowrap leading-tight"
-                >
-                  {compactCountdownText}
-                </p>
               </div>
             </div>
           </section>

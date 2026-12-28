@@ -3,308 +3,748 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
+  ArrowRight,
   Calendar,
-  Compass,
+  Check,
+  ChevronRight,
+  Clock,
   Lightbulb,
-  Newspaper,
-  Sparkles,
+  Maximize2,
+  X,
 } from 'lucide-react';
 import {
+  INSIGHTS_CHECKLIST_STORAGE_KEY,
   INSIGHTS_EDITIONS,
   INSIGHT_SECTION_META,
-  filterInsights,
+  toDatedArticles,
   type DatedInsightArticle,
   type InsightSectionId,
 } from '../utils/insights';
+import { InsightReaderModal } from './InsightReaderModal';
 
-const SECTION_ORDER: readonly InsightSectionId[] = [
-  'business-briefing',
-  'small-business-outlook',
-  'coastmark-corner',
+type CategoryTabId = 'all' | InsightSectionId;
+
+const CATEGORY_TABS: readonly { id: CategoryTabId; label: string }[] = [
+  { id: 'all', label: 'All' },
+  { id: 'business-briefing', label: 'Business Briefing' },
+  { id: 'small-business-outlook', label: 'Outlook' },
+  { id: 'coastmark-corner', label: 'Coastmark Corner' },
 ];
 
-function SectionIcon({ id }: { id: InsightSectionId }) {
-  if (id === 'business-briefing') {
-    return <Newspaper className="w-4 h-4 text-[#F7D45E] shrink-0" aria-hidden="true" />;
+function loadCompletedChecklist(): Set<string> {
+  if (typeof window === 'undefined') return new Set();
+  try {
+    const raw = window.localStorage.getItem(INSIGHTS_CHECKLIST_STORAGE_KEY);
+    if (!raw) return new Set();
+    const parsed: unknown = JSON.parse(raw);
+    if (Array.isArray(parsed)) {
+      return new Set(parsed.filter((item): item is string => typeof item === 'string'));
+    }
+    return new Set();
+  } catch {
+    return new Set();
   }
-  if (id === 'small-business-outlook') {
-    return <Compass className="w-4 h-4 text-[#F7D45E] shrink-0" aria-hidden="true" />;
-  }
-  return <Sparkles className="w-4 h-4 text-[#F7D45E] shrink-0" aria-hidden="true" />;
-}
-
-function InsightArticleCard({ article }: { article: DatedInsightArticle }) {
-  const isTip = Boolean(article.badge);
-
-  return (
-    <article
-      className={`rounded-xl bg-white border p-4 sm:p-5 shadow-[0_2px_10px_rgba(5,41,84,0.04)] space-y-3 ${
-        isTip ? 'border-[#0F6F82]/35 ring-1 ring-[#0F6F82]/10' : 'border-[#D4DCE4]'
-      }`}
-    >
-      {/* Edition & Date Stamp */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#E6EEF5]">
-        <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#4B6680]">
-          <Calendar className="w-3.5 h-3.5 text-[#0F6F82] shrink-0" aria-hidden="true" />
-          <span>{article.editionLabel}</span>
-          <span aria-hidden="true">·</span>
-          <time dateTime={article.isoDate}>{article.shortDate}</time>
-        </div>
-
-        {article.badge && (
-          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0F6F82] tracking-wide uppercase">
-            <Lightbulb className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            <span>{article.badge}</span>
-          </span>
-        )}
-      </div>
-
-      {/* Article Title */}
-      <h3 className="font-display text-lg font-bold tracking-tight leading-snug text-[#052954] text-balance">
-        {article.title}
-      </h3>
-
-      {/* Body Paragraphs */}
-      {article.paragraphs && article.paragraphs.length > 0 && (
-        <div className="space-y-2.5 text-sm leading-relaxed text-[#2A496B]">
-          {article.paragraphs.map((paragraph, index) => (
-            <p key={index}>{paragraph}</p>
-          ))}
-        </div>
-      )}
-
-      {/* Optional Schedule Table (e.g., SBA phased percentages) */}
-      {article.schedule && article.schedule.length > 0 && (
-        <div className="rounded-lg bg-[#F7FAFC] border border-[#D4DCE4] overflow-hidden">
-          <dl className="divide-y divide-[#E6EEF5]">
-            {article.schedule.map((row) => (
-              <div
-                key={row.label}
-                className="flex items-center justify-between gap-4 px-3.5 py-2 text-sm"
-              >
-                <dt className="font-medium text-[#2A496B]">{row.label}</dt>
-                <dd className="font-bold text-[#052954] tabular-nums">{row.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      )}
-
-      {/* Optional Bullet Groups */}
-      {article.bulletGroups &&
-        article.bulletGroups.map((group) => (
-          <div key={group.heading} className="space-y-1.5 pt-1">
-            <p className="text-xs font-bold uppercase tracking-[0.06em] text-[#052954]">
-              {group.heading}:
-            </p>
-            <ul className="space-y-1.5 text-sm leading-relaxed text-[#2A496B]">
-              {group.items.map((item) => (
-                <li key={item} className="flex items-start gap-2">
-                  <span aria-hidden="true" className="text-[#0F6F82] font-bold select-none">
-                    •
-                  </span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-
-      {/* Optional Numbered Action Steps */}
-      {article.numberedPoints && article.numberedPoints.length > 0 && (
-        <ol className="space-y-3 pt-1">
-          {article.numberedPoints.map((point) => (
-            <li
-              key={point.number}
-              className="flex items-start gap-3 rounded-lg bg-[#F7FAFC] border border-[#E6EEF5] p-3"
-            >
-              <span
-                aria-hidden="true"
-                className="w-6 h-6 rounded-md bg-[#052954] text-[#F7D45E] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 tabular-nums"
-              >
-                {point.number}
-              </span>
-              <div className="space-y-0.5 min-w-0">
-                <p className="text-sm font-bold text-[#052954]">{point.title}</p>
-                <p className="text-sm leading-relaxed text-[#2A496B]">{point.body}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      )}
-
-      {/* Optional Closing Note */}
-      {article.closingNote && article.closingNote.length > 0 && (
-        <div className="space-y-2 text-sm leading-relaxed text-[#2A496B]">
-          {article.closingNote.map((note, index) => (
-            <p key={index} className="italic">
-              {note}
-            </p>
-          ))}
-        </div>
-      )}
-
-      {/* Optional Highlight Callout (e.g., What to do / Our tip) */}
-      {article.callout && (
-        <div className="rounded-lg bg-[#F0F7FA] border-l-3 border-[#0F6F82] px-3.5 py-2.5 text-sm leading-relaxed text-[#052954]">
-          <strong className="font-bold text-[#0F6F82]">{article.callout.label}: </strong>
-          <span className="text-[#2A496B]">{article.callout.text}</span>
-        </div>
-      )}
-
-      {/* Optional Brand Signature */}
-      {article.signature && (
-        <div className="pt-2 border-t border-[#E6EEF5]">
-          <p className="font-display text-sm font-bold text-[#052954]">
-            {article.signature.brand}
-          </p>
-          <p className="text-xs font-medium text-[#0F6F82] italic">
-            {article.signature.tagline}
-          </p>
-        </div>
-      )}
-
-      {/* Optional Source Attribution */}
-      {article.source && (
-        <p className="pt-2 border-t border-[#E6EEF5] text-xs text-[#4B6680]">
-          <span className="font-semibold text-[#3B5572]">Source:</span> {article.source}
-        </p>
-      )}
-    </article>
-  );
 }
 
 export function InsightsPage() {
-  const latestEdition = INSIGHTS_EDITIONS[0];
+  const [activeEditionId, setActiveEditionId] = useState<string>(INSIGHTS_EDITIONS[0].id);
+  const [activeTab, setActiveTab] = useState<CategoryTabId>('all');
+  const [readerArticleId, setReaderArticleId] = useState<string | null>(null);
+  const [isComicExpanded, setIsComicExpanded] = useState(false);
+  const [completedKeys, setCompletedKeys] = useState<Set<string>>(() =>
+    loadCompletedChecklist()
+  );
 
-  const filtered = useMemo(() => filterInsights(INSIGHTS_EDITIONS, ''), []);
+  const activeEdition = useMemo(
+    () => INSIGHTS_EDITIONS.find((ed) => ed.id === activeEditionId) ?? INSIGHTS_EDITIONS[0],
+    [activeEditionId]
+  );
+  const isLatestEdition = activeEdition.id === INSIGHTS_EDITIONS[0].id;
+
+  const editionArticles = useMemo(() => toDatedArticles(activeEdition), [activeEdition]);
+
+  const leadArticle = useMemo(
+    () => editionArticles.find((article) => article.isLead) ?? editionArticles[0],
+    [editionArticles]
+  );
+
+  const railArticles = useMemo(
+    () => editionArticles.filter((article) => article.id !== leadArticle?.id),
+    [editionArticles, leadArticle]
+  );
+
+  const briefingSecondary = useMemo(
+    () =>
+      editionArticles.filter(
+        (article) =>
+          article.section === 'business-briefing' && article.id !== leadArticle?.id
+      ),
+    [editionArticles, leadArticle]
+  );
+
+  const checklistArticle = useMemo(
+    () =>
+      editionArticles.find(
+        (article) =>
+          article.section === 'small-business-outlook' && article.interactiveChecklist
+      ),
+    [editionArticles]
+  );
+
+  const outlookOtherArticles = useMemo(
+    () =>
+      editionArticles.filter(
+        (article) =>
+          article.section === 'small-business-outlook' &&
+          article.id !== checklistArticle?.id
+      ),
+    [editionArticles, checklistArticle]
+  );
+
+  const coastmarkArticles = useMemo(
+    () => editionArticles.filter((article) => article.section === 'coastmark-corner'),
+    [editionArticles]
+  );
+
+  const filteredTabArticles = useMemo(
+    () =>
+      activeTab === 'all'
+        ? editionArticles
+        : editionArticles.filter((article) => article.section === activeTab),
+    [activeTab, editionArticles]
+  );
+
+  const tabCounts = useMemo<Record<CategoryTabId, number>>(
+    () => ({
+      all: editionArticles.length,
+      'business-briefing': editionArticles.filter((a) => a.section === 'business-briefing')
+        .length,
+      'small-business-outlook': editionArticles.filter(
+        (a) => a.section === 'small-business-outlook'
+      ).length,
+      'coastmark-corner': editionArticles.filter((a) => a.section === 'coastmark-corner')
+        .length,
+    }),
+    [editionArticles]
+  );
+
+  const readerIndex = useMemo(
+    () => editionArticles.findIndex((article) => article.id === readerArticleId),
+    [editionArticles, readerArticleId]
+  );
+  const readerArticle = readerIndex >= 0 ? editionArticles[readerIndex] : null;
+
+  const toggleChecklistItem = (key: string) => {
+    setCompletedKeys((prev) => {
+      const next = new Set(prev);
+      if (next.has(key)) {
+        next.delete(key);
+      } else {
+        next.add(key);
+      }
+      try {
+        window.localStorage.setItem(
+          INSIGHTS_CHECKLIST_STORAGE_KEY,
+          JSON.stringify(Array.from(next))
+        );
+      } catch {
+        // Ignore storage errors in restricted browsing modes
+      }
+      return next;
+    });
+  };
+
+  useEffect(() => {
+    if (!isComicExpanded) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsComicExpanded(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isComicExpanded]);
+
+  const getArticleSnippet = (article: DatedInsightArticle): string =>
+    article.summary ?? article.paragraphs?.[0] ?? '';
+
+  const renderChecklistCard = (article: DatedInsightArticle) => {
+    const points = article.numberedPoints ?? [];
+    const doneCount = points.filter((pt) =>
+      completedKeys.has(`${article.id}:${pt.number}`)
+    ).length;
+    const progressPct = points.length > 0 ? (doneCount / points.length) * 100 : 0;
+
+    return (
+      <article
+        key={article.id}
+        className="rounded-2xl bg-white border border-[#D4DCE4] p-5 sm:p-6 shadow-[0_2px_14px_rgba(5,41,84,0.05)] flex flex-col justify-between gap-4"
+      >
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#0F6F82]">
+              {INSIGHT_SECTION_META[article.section].eyebrow} · Checklist
+            </span>
+            <span className="text-xs font-semibold text-[#052954] tabular-nums">
+              {doneCount} of {points.length} done
+            </span>
+          </div>
+
+          <div>
+            <h3 className="font-display text-xl font-bold tracking-tight text-[#052954] leading-snug text-balance">
+              {article.title}
+            </h3>
+            <p className="mt-1.5 text-sm leading-relaxed text-[#4B6680]">
+              {getArticleSnippet(article)}
+            </p>
+          </div>
+
+          {/* Sleek Progress Track */}
+          <div className="h-1.5 w-full rounded-full bg-[#E6EEF5] overflow-hidden">
+            <div
+              className="h-full bg-[#0F6F82] transition-all duration-300"
+              style={{ width: `${progressPct}%` }}
+            />
+          </div>
+
+          {/* Interactive Check-Off List */}
+          <ol className="space-y-2">
+            {points.map((point) => {
+              const key = `${article.id}:${point.number}`;
+              const isDone = completedKeys.has(key);
+
+              return (
+                <li key={point.number}>
+                  <button
+                    type="button"
+                    onClick={() => toggleChecklistItem(key)}
+                    aria-pressed={isDone}
+                    className={`w-full text-left flex items-start gap-3 rounded-xl border px-3.5 py-2.5 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F6F82] ${
+                      isDone
+                        ? 'bg-[#F0F7FA] border-[#0F6F82]/35'
+                        : 'bg-[#F7FAFC] border-[#E6EEF5] hover:border-[#0F6F82]/45'
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
+                        isDone
+                          ? 'bg-[#0F6F82] text-white'
+                          : 'bg-white border-2 border-[#B9C8D8] text-transparent'
+                      }`}
+                    >
+                      <Check className="w-3.5 h-3.5 stroke-[2.75]" />
+                    </span>
+                    <div className="min-w-0">
+                      <p
+                        className={`text-sm font-semibold leading-snug transition-colors ${
+                          isDone ? 'text-[#4B6680] line-through' : 'text-[#052954]'
+                        }`}
+                      >
+                        {point.title}
+                      </p>
+                      <p className="text-xs leading-relaxed text-[#4B6680] mt-0.5">
+                        {point.body}
+                      </p>
+                    </div>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+
+        <div className="pt-3 border-t border-[#E6EEF5] flex items-center justify-between gap-3">
+          <span className="text-xs text-[#647B94]">Progress saves in your browser</span>
+          <button
+            type="button"
+            onClick={() => setReaderArticleId(article.id)}
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[#052954] hover:text-[#0F6F82] cursor-pointer transition-colors"
+          >
+            <span>Open full view</span>
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </button>
+        </div>
+      </article>
+    );
+  };
+
+  const renderPreviewCard = (article: DatedInsightArticle, compact = false) => {
+    const isTip = Boolean(article.badge && !article.interactiveChecklist);
+
+    return (
+      <article
+        key={article.id}
+        className={`group rounded-2xl border transition-all duration-150 flex flex-col justify-between cursor-pointer focus-within:ring-2 focus-within:ring-[#0F6F82]/30 ${
+          isTip
+            ? 'bg-[#F0F7FA] border-[#0F6F82]/30 border-l-4 border-l-[#0F6F82] hover:border-[#0F6F82]/60'
+            : 'bg-white border-[#D4DCE4] hover:border-[#052954]/35 hover:shadow-[0_6px_20px_rgba(5,41,84,0.08)]'
+        } ${compact ? 'p-4 sm:p-5' : 'p-5 sm:p-6'}`}
+        onClick={() => setReaderArticleId(article.id)}
+      >
+        <div className="space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+            <span
+              className={`font-bold uppercase tracking-[0.12em] inline-flex items-center gap-1 ${
+                isTip ? 'text-[#0F6F82]' : 'text-[#3B5572]'
+              }`}
+            >
+              {isTip && <Lightbulb className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />}
+              {article.badge ?? INSIGHT_SECTION_META[article.section].eyebrow}
+            </span>
+            {article.readTime && (
+              <span className="inline-flex items-center gap-1 text-[#647B94] font-medium">
+                <Clock className="w-3 h-3 shrink-0" aria-hidden="true" />
+                {article.readTime}
+              </span>
+            )}
+          </div>
+
+          <h3
+            className={`font-display font-bold tracking-tight text-[#052954] group-hover:text-[#0F6F82] transition-colors leading-snug text-balance ${
+              compact ? 'text-lg' : 'text-lg sm:text-xl'
+            }`}
+          >
+            <button
+              type="button"
+              onClick={(event) => {
+                event.stopPropagation();
+                setReaderArticleId(article.id);
+              }}
+              className="text-left cursor-pointer focus-visible:outline-none"
+            >
+              {article.title}
+            </button>
+          </h3>
+
+          {article.statCallout && (
+            <div className="rounded-lg bg-[#F7FAFC] border border-[#E6EEF5] px-3 py-2 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+              <span className="font-display text-lg font-bold text-[#052954] tabular-nums">
+                {article.statCallout.value}
+              </span>
+              <span className="text-xs font-medium text-[#4B6680]">
+                {article.statCallout.label}
+              </span>
+            </div>
+          )}
+
+          <p className="text-sm leading-relaxed text-[#2A496B] line-clamp-3">
+            {getArticleSnippet(article)}
+          </p>
+        </div>
+
+        <div className="mt-4 pt-3 border-t border-[#E6EEF5]/90 flex items-center justify-between gap-2 text-xs">
+          <span className="text-[#647B94] font-medium tabular-nums">
+            {article.shortDate}
+          </span>
+          <span className="inline-flex items-center gap-1 font-semibold text-[#052954] group-hover:text-[#0F6F82] transition-colors">
+            <span>{isTip ? 'Read tip' : 'Read story'}</span>
+            <ArrowRight
+              className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </span>
+        </div>
+      </article>
+    );
+  };
 
   return (
-    <div className="mt-6 sm:mt-8 space-y-6 sm:space-y-8">
-      {/* Three Independently Scrollable Sections */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch">
-        {SECTION_ORDER.map((sectionId) => {
-          const meta = INSIGHT_SECTION_META[sectionId];
-          const items = filtered.bySection[sectionId];
+    <div className="mt-6 sm:mt-7 space-y-6 sm:space-y-8">
+      {/* Edition Masthead & Category Tabs */}
+      <div className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 text-xs sm:text-[13px] text-[#4B6680]">
+          <div className="inline-flex flex-wrap items-center gap-2 font-medium">
+            <Calendar className="w-4 h-4 text-[#0F6F82] shrink-0" aria-hidden="true" />
+            <span className="font-bold text-[#052954]">{activeEdition.editionLabel}</span>
+            <span aria-hidden="true">·</span>
+            <time dateTime={activeEdition.isoDate}>{activeEdition.dateLabel}</time>
+            {isLatestEdition ? (
+              <span className="ml-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#0F6F82] border border-[#0F6F82]/30 bg-[#F0F7FA] px-2 py-0.5 rounded">
+                Latest Issue
+              </span>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setActiveEditionId(INSIGHTS_EDITIONS[0].id)}
+                className="ml-1 text-xs font-semibold text-[#0F6F82] hover:text-[#052954] underline underline-offset-2 cursor-pointer"
+              >
+                Back to latest
+              </button>
+            )}
+          </div>
 
-          return (
-            <section
-              key={sectionId}
-              aria-labelledby={`insights-section-${sectionId}`}
-              className="rounded-xl bg-[#F7FAFC] border border-[#D4DCE4] overflow-hidden flex flex-col"
-            >
-              {/* Section Header */}
-              <div className="bg-[#052954] px-5 py-4 flex items-start justify-between gap-3 shrink-0">
-                <div className="min-w-0">
-                  <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F7D45E]">
-                    <SectionIcon id={sectionId} />
-                    <span>{meta.eyebrow}</span>
-                  </p>
-                  <h2
-                    id={`insights-section-${sectionId}`}
-                    className="mt-1 font-display text-lg font-bold tracking-tight text-white leading-snug"
-                  >
-                    {meta.title}
-                  </h2>
-                </div>
+          <span className="text-xs text-[#647B94] tabular-nums">
+            {editionArticles.length} stories in this edition
+          </span>
+        </div>
+
+        {/* Clean Horizontal Category Tabs */}
+        <div
+          role="tablist"
+          aria-label="Insights categories"
+          className="flex items-center gap-1 sm:gap-2 overflow-x-auto border-b border-[#D4DCE4] -mb-px"
+        >
+          {CATEGORY_TABS.map((tab) => {
+            const isSelected = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                onClick={() => setActiveTab(tab.id)}
+                className={`relative px-3 sm:px-4 py-2.5 text-sm font-semibold whitespace-nowrap shrink-0 border-b-2 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052954] ${
+                  isSelected
+                    ? 'border-[#052954] text-[#052954]'
+                    : 'border-transparent text-[#4B6680] hover:text-[#052954] hover:border-[#CFD8E1]'
+                }`}
+              >
+                <span>{tab.label}</span>
                 <span
-                  aria-label={`${items.length} items`}
-                  className="px-2 py-0.5 rounded-md bg-white/12 text-xs font-semibold text-white/95 tabular-nums shrink-0 mt-0.5"
+                  className={`ml-1.5 text-[11px] tabular-nums ${
+                    isSelected ? 'text-[#0F6F82]' : 'text-[#647B94]'
+                  }`}
                 >
-                  {items.length}
+                  {tabCounts[tab.id]}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* ALL TAB: Modern News-App Layout */}
+      {activeTab === 'all' && leadArticle && (
+        <div className="space-y-6 sm:space-y-7">
+          {/* Top Issue Hero: Lead Story + In This Edition Rail */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
+            {/* Lead Briefing Card */}
+            <article
+              onClick={() => setReaderArticleId(leadArticle.id)}
+              className="group lg:col-span-7 rounded-2xl bg-[#052954] p-6 sm:p-8 flex flex-col justify-between gap-6 shadow-[0_10px_28px_rgba(5,41,84,0.18)] cursor-pointer hover:bg-[#073163] transition-colors"
+            >
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                  <span className="font-bold uppercase tracking-[0.16em] text-[#F7D45E]">
+                    Lead Story · {INSIGHT_SECTION_META[leadArticle.section].eyebrow}
+                  </span>
+                  {leadArticle.readTime && (
+                    <span className="inline-flex items-center gap-1 text-white/75 font-medium">
+                      <Clock className="w-3.5 h-3.5 text-[#F7D45E]" aria-hidden="true" />
+                      {leadArticle.readTime}
+                    </span>
+                  )}
+                </div>
+
+                <h2 className="font-display text-[clamp(1.6rem,3vw,2.25rem)] font-bold tracking-tight leading-[1.12] text-white text-balance">
+                  <button
+                    type="button"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      setReaderArticleId(leadArticle.id);
+                    }}
+                    className="text-left cursor-pointer focus-visible:outline-none"
+                  >
+                    {leadArticle.title}
+                  </button>
+                </h2>
+
+                {leadArticle.statCallout && (
+                  <div className="rounded-xl bg-white/10 border border-white/15 px-4 py-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <div className="flex flex-wrap items-baseline gap-2.5">
+                      <span className="font-display text-2xl sm:text-3xl font-bold text-[#F7D45E] tabular-nums">
+                        {leadArticle.statCallout.value}
+                      </span>
+                      <span className="text-xs sm:text-sm font-medium text-white/90">
+                        {leadArticle.statCallout.label}
+                      </span>
+                    </div>
+                    {leadArticle.statCallout.secondary && (
+                      <span className="text-xs font-medium text-[#6FD3E6] tabular-nums">
+                        {leadArticle.statCallout.secondary}
+                      </span>
+                    )}
+                  </div>
+                )}
+
+                <p className="text-sm sm:text-[15.5px] leading-relaxed text-white/90 max-w-xl">
+                  {getArticleSnippet(leadArticle)}
+                </p>
+              </div>
+
+              <div className="pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
+                <span className="text-xs text-white/75 tabular-nums">
+                  {leadArticle.dateLabel}
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#F7D45E] text-[#052954] text-xs sm:text-sm font-bold group-hover:bg-white transition-colors">
+                  <span>Read full briefing</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </span>
+              </div>
+            </article>
+
+            {/* In This Edition Quick-Scan Rail */}
+            <aside
+              aria-label="In this edition"
+              className="lg:col-span-5 rounded-2xl bg-[#F7FAFC] border border-[#D4DCE4] overflow-hidden flex flex-col"
+            >
+              <div className="px-5 py-3.5 border-b border-[#D4DCE4] bg-white flex items-center justify-between gap-2">
+                <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-[#052954]">
+                  In This Edition
+                </h2>
+                <span className="text-[11px] font-medium text-[#647B94] tabular-nums">
+                  {activeEdition.shortDate}
                 </span>
               </div>
 
-              {/* Scrollable Feed of Dated Items */}
-              <div className="flex-1 max-h-[580px] overflow-y-auto overscroll-contain p-4 space-y-4">
-                {items.length > 0 ? (
-                  items.map((article) => (
-                    <InsightArticleCard key={article.id} article={article} />
-                  ))
-                ) : (
-                  <div className="rounded-xl bg-white border border-dashed border-[#CFD8E1] p-6 text-center space-y-1.5">
-                    <p className="text-sm font-semibold text-[#052954]">No items yet</p>
-                    <p className="text-xs text-[#4B6680]">
-                      New {meta.eyebrow} updates will appear here.
-                    </p>
-                  </div>
-                )}
+              <ul className="divide-y divide-[#E6EEF5] flex-1">
+                {railArticles.map((article) => (
+                  <li key={article.id}>
+                    <button
+                      type="button"
+                      onClick={() => setReaderArticleId(article.id)}
+                      className="w-full text-left px-5 py-3.5 hover:bg-white transition-colors flex items-center justify-between gap-3 cursor-pointer group focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#0F6F82]"
+                    >
+                      <div className="min-w-0 space-y-0.5">
+                        <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.12em]">
+                          <span className="text-[#0F6F82]">
+                            {article.badge ?? INSIGHT_SECTION_META[article.section].eyebrow}
+                          </span>
+                          {article.readTime && (
+                            <span className="text-[#647B94] font-medium normal-case tracking-normal">
+                              · {article.readTime}
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-sm font-bold text-[#052954] group-hover:text-[#0F6F82] leading-snug line-clamp-2 transition-colors">
+                          {article.title}
+                        </p>
+                      </div>
+                      <ChevronRight
+                        className="w-4 h-4 text-[#8DA2B8] group-hover:text-[#0F6F82] shrink-0 transition-transform group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          </div>
+
+          {/* Briefing Stories Row */}
+          {briefingSecondary.length > 0 && (
+            <section aria-labelledby="insights-briefings-heading" className="space-y-3.5">
+              <div className="flex items-center justify-between gap-2">
+                <h2
+                  id="insights-briefings-heading"
+                  className="text-xs font-bold uppercase tracking-[0.15em] text-[#052954]"
+                >
+                  More Business Briefings
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('business-briefing')}
+                  className="text-xs font-semibold text-[#0F6F82] hover:text-[#052954] cursor-pointer"
+                >
+                  View all briefings →
+                </button>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                {briefingSecondary.map((article) => renderPreviewCard(article))}
               </div>
             </section>
-          );
-        })}
-      </div>
+          )}
 
-      {/* Final Thought Section & Cartoon Strip Card */}
-      {filtered.finalThoughts.length > 0 && (
-        <section
-          aria-labelledby="insights-final-thought-heading"
-          className="space-y-5"
-        >
-          {filtered.finalThoughts.map((thought) => (
-            <div
-              key={thought.editionId}
-              className={
-                thought.comicStrip
-                  ? 'grid grid-cols-1 lg:grid-cols-[1fr_minmax(320px,420px)] gap-5 sm:gap-6 items-start'
-                  : ''
-              }
-            >
-              <div className="rounded-2xl bg-[#052954] px-6 sm:px-7 py-5 sm:py-6 shadow-[0_6px_20px_rgba(5,41,84,0.12)]">
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/15">
-                  <h2
-                    id="insights-final-thought-heading"
-                    className="text-xs font-semibold uppercase tracking-[0.16em] text-[#F7D45E]"
-                  >
-                    A Final Thought
-                  </h2>
-                  <span className="text-xs font-medium text-white/75 tabular-nums">
-                    {thought.editionLabel} · {thought.dateLabel}
-                  </span>
-                </div>
-
-                <div className="mt-4 space-y-3">
-                  {thought.paragraphs.map((paragraph, index) => (
-                    <p
-                      key={index}
-                      className="text-sm sm:text-[15.5px] font-normal leading-relaxed text-white/95"
-                    >
-                      {paragraph}
-                    </p>
-                  ))}
-                  <p className="pt-1 text-xs sm:text-sm italic text-[#F7D45E]">
-                    {thought.signOff}
-                  </p>
-                </div>
-              </div>
-
-              {thought.comicStrip && (
-                <figure className="rounded-2xl bg-white border border-[#D4DCE4] p-2.5 shadow-[0_6px_20px_rgba(5,41,84,0.08)] overflow-hidden">
-                  <picture className="block w-full">
-                    <source srcSet={thought.comicStrip.src} type="image/webp" />
-                    <img
-                      src={thought.comicStrip.fallbackSrc ?? thought.comicStrip.src}
-                      alt={thought.comicStrip.alt}
-                      width={1000}
-                      height={1000}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-auto rounded-xl block"
-                    />
-                  </picture>
-                  {thought.comicStrip.caption && (
-                    <figcaption className="mt-2 px-1 text-center text-xs text-[#3B5572]">
-                      {thought.comicStrip.caption}
-                    </figcaption>
-                  )}
-                </figure>
+          {/* Outlook Checklist + Coastmark Corner Spotlights */}
+          {(checklistArticle || coastmarkArticles.length > 0) && (
+            <section aria-label="Outlook and Coastmark Corner" className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+              {checklistArticle && (
+                <div className="lg:col-span-7">{renderChecklistCard(checklistArticle)}</div>
               )}
-            </div>
-          ))}
-        </section>
+
+              <div
+                className={`${
+                  checklistArticle ? 'lg:col-span-5' : 'lg:col-span-12'
+                } space-y-4 sm:space-y-5`}
+              >
+                {outlookOtherArticles.map((article) => renderPreviewCard(article, true))}
+                {coastmarkArticles.map((article) => renderPreviewCard(article, true))}
+              </div>
+            </section>
+          )}
+        </div>
       )}
+
+      {/* FILTERED CATEGORY TAB VIEW */}
+      {activeTab !== 'all' && (
+        <div className="space-y-4">
+          <div>
+            <h2 className="font-display text-2xl font-bold tracking-tight text-[#052954]">
+              {INSIGHT_SECTION_META[activeTab].title}
+            </h2>
+            <p className="mt-1 text-sm text-[#4B6680]">
+              {INSIGHT_SECTION_META[activeTab].subtitle}
+            </p>
+          </div>
+
+          <div
+            className={`grid grid-cols-1 gap-5 sm:gap-6 ${
+              filteredTabArticles.length > 1 ? 'md:grid-cols-2' : ''
+            }`}
+          >
+            {filteredTabArticles.map((article) =>
+              article.interactiveChecklist
+                ? renderChecklistCard(article)
+                : renderPreviewCard(article)
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Final Thought & Click-to-Enlarge Comic Spotlight */}
+      <section
+        aria-labelledby="insights-final-thought-heading"
+        className={
+          activeEdition.comicStrip
+            ? 'grid grid-cols-1 lg:grid-cols-[1fr_minmax(300px,380px)] gap-5 sm:gap-6 items-start'
+            : ''
+        }
+      >
+        <div className="rounded-2xl bg-[#052954] px-6 sm:px-7 py-5 sm:py-6 shadow-[0_6px_20px_rgba(5,41,84,0.12)]">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/15">
+            <h2
+              id="insights-final-thought-heading"
+              className="text-xs font-semibold uppercase tracking-[0.16em] text-[#F7D45E]"
+            >
+              A Final Thought
+            </h2>
+            <span className="text-xs font-medium text-white/75 tabular-nums">
+              {activeEdition.editionLabel} · {activeEdition.dateLabel}
+            </span>
+          </div>
+
+          <div className="mt-4 space-y-3">
+            {activeEdition.finalThought.paragraphs.map((paragraph, index) => (
+              <p
+                key={index}
+                className="text-sm sm:text-[15.5px] font-normal leading-relaxed text-white/95"
+              >
+                {paragraph}
+              </p>
+            ))}
+            <p className="pt-1 text-xs sm:text-sm italic text-[#F7D45E]">
+              {activeEdition.finalThought.signOff}
+            </p>
+          </div>
+        </div>
+
+        {activeEdition.comicStrip && (
+          <figure className="rounded-2xl bg-white border border-[#D4DCE4] p-2.5 shadow-[0_6px_20px_rgba(5,41,84,0.08)] overflow-hidden">
+            <div className="flex items-center justify-between gap-2 px-1 pb-2">
+              <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#052954]">
+                {activeEdition.comicStrip.title ?? "This Week's Comic"}
+              </span>
+              <button
+                type="button"
+                onClick={() => setIsComicExpanded(true)}
+                className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0F6F82] hover:text-[#052954] cursor-pointer"
+              >
+                <Maximize2 className="w-3 h-3" aria-hidden="true" />
+                <span>Enlarge</span>
+              </button>
+            </div>
+            <button
+              type="button"
+              onClick={() => setIsComicExpanded(true)}
+              aria-label={`Enlarge comic: ${activeEdition.comicStrip.title ?? 'Markus comic strip'}`}
+              className="block w-full rounded-xl overflow-hidden cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F6F82]"
+            >
+              <picture className="block w-full">
+                <source srcSet={activeEdition.comicStrip.src} type="image/webp" />
+                <img
+                  src={activeEdition.comicStrip.fallbackSrc ?? activeEdition.comicStrip.src}
+                  alt={activeEdition.comicStrip.alt}
+                  width={1000}
+                  height={1000}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-auto block hover:scale-[1.01] transition-transform duration-200"
+                />
+              </picture>
+            </button>
+          </figure>
+        )}
+      </section>
+
+      {/* Past Editions Archive Strip */}
+      <section aria-labelledby="insights-editions-heading" className="pt-2 space-y-3">
+        <div className="flex items-center justify-between gap-2">
+          <h2
+            id="insights-editions-heading"
+            className="text-xs font-bold uppercase tracking-[0.15em] text-[#3B5572]"
+          >
+            Editions Archive
+          </h2>
+          <span className="text-xs text-[#647B94]">
+            New editions appear here weekly
+          </span>
+        </div>
+
+        <div className="flex items-stretch gap-3 overflow-x-auto pb-1">
+          {INSIGHTS_EDITIONS.map((edition) => {
+            const isCurrent = edition.id === activeEdition.id;
+            return (
+              <button
+                key={edition.id}
+                type="button"
+                onClick={() => {
+                  setActiveEditionId(edition.id);
+                  setActiveTab('all');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                aria-current={isCurrent ? 'true' : undefined}
+                className={`min-w-[210px] text-left rounded-xl border px-4 py-3 transition-colors shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052954] ${
+                  isCurrent
+                    ? 'bg-[#052954] border-[#052954] text-white'
+                    : 'bg-[#F7FAFC] border-[#D4DCE4] text-[#052954] hover:border-[#0F6F82]'
+                }`}
+              >
+                <p
+                  className={`text-[10px] font-bold uppercase tracking-[0.14em] ${
+                    isCurrent ? 'text-[#F7D45E]' : 'text-[#0F6F82]'
+                  }`}
+                >
+                  {edition.editionLabel}
+                  {edition.id === INSIGHTS_EDITIONS[0].id ? ' · Latest' : ''}
+                </p>
+                <p
+                  className={`mt-1 text-sm font-semibold tabular-nums ${
+                    isCurrent ? 'text-white' : 'text-[#052954]'
+                  }`}
+                >
+                  {edition.shortDate}
+                </p>
+                <p
+                  className={`mt-0.5 text-xs ${
+                    isCurrent ? 'text-white/75' : 'text-[#647B94]'
+                  }`}
+                >
+                  {edition.articles.length} stories
+                </p>
+              </button>
+            );
+          })}
+        </div>
+      </section>
 
       {/* Editorial Note */}
       <aside
@@ -312,8 +752,68 @@ export function InsightsPage() {
         className="rounded-xl bg-[#F7FAFC] border border-[#D4DCE4] px-5 py-4 text-xs sm:text-[13px] leading-relaxed text-[#4B6680]"
       >
         <strong className="font-semibold text-[#052954]">Editorial Note: </strong>
-        {latestEdition.editorialNote}
+        {activeEdition.editorialNote}
       </aside>
+
+      {/* Article Reader Modal */}
+      {readerArticle && (
+        <InsightReaderModal
+          article={readerArticle}
+          currentIndex={readerIndex}
+          totalCount={editionArticles.length}
+          onClose={() => setReaderArticleId(null)}
+          onPrev={
+            readerIndex > 0
+              ? () => setReaderArticleId(editionArticles[readerIndex - 1].id)
+              : undefined
+          }
+          onNext={
+            readerIndex < editionArticles.length - 1
+              ? () => setReaderArticleId(editionArticles[readerIndex + 1].id)
+              : undefined
+          }
+          completedKeys={completedKeys}
+          onToggleChecklistItem={toggleChecklistItem}
+        />
+      )}
+
+      {/* Fullscreen Comic Lightbox */}
+      {isComicExpanded && activeEdition.comicStrip && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeEdition.comicStrip.title ?? 'Comic strip viewer'}
+          onClick={() => setIsComicExpanded(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#041E3D]/92 backdrop-blur-xs"
+        >
+          <button
+            type="button"
+            onClick={(event) => {
+              event.stopPropagation();
+              setIsComicExpanded(false);
+            }}
+            aria-label="Close enlarged comic"
+            className="fixed top-4 right-4 sm:top-5 sm:right-6 z-60 inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-lg bg-white text-[#052954] font-semibold text-sm shadow-xl hover:bg-[#E8EEF3] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            <X className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>Close</span>
+          </button>
+
+          <div
+            onClick={(event) => event.stopPropagation()}
+            className="max-w-[min(92vw,760px)] max-h-[88vh] rounded-2xl bg-white p-2 shadow-2xl overflow-hidden"
+          >
+            <picture className="block">
+              <source srcSet={activeEdition.comicStrip.src} type="image/webp" />
+              <img
+                src={activeEdition.comicStrip.fallbackSrc ?? activeEdition.comicStrip.src}
+                alt={activeEdition.comicStrip.alt}
+                className="w-full h-auto max-h-[calc(88vh-16px)] object-contain rounded-xl block"
+              />
+            </picture>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

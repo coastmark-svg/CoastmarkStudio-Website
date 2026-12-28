@@ -15,9 +15,9 @@ interface OpeningSoonModalProps {
   onUnlock: () => void;
 }
 
-const COASTMARK_LOGO_SRC = './assets/aistudio/Coastmark-logo_horizontal_transparent_25460f42.png';
-const BLUEPRINT_HERO_WEBP_SRC = './assets/aistudio/blueprint-hero.webp';
-const BLUEPRINT_HERO_JPG_SRC = './assets/aistudio/blueprint-hero.jpg';
+const COASTMARK_LOGO_SRC = '/assets/aistudio/Coastmark-logo_horizontal_transparent_25460f42.png';
+const BLUEPRINT_HERO_WEBP_SRC = '/assets/aistudio/blueprint-hero.webp';
+const BLUEPRINT_HERO_JPG_SRC = '/assets/aistudio/blueprint-hero.jpg';
 
 function padTwo(value: number): string {
   return String(value).padStart(2, '0');

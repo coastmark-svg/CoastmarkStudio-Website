@@ -28,7 +28,7 @@ const PAGE_TITLES: Record<Exclude<PageId, 'home'>, string> = {
 };
 
 const CONTACT_BACKGROUND_IMAGE =
-  './assets/aistudio/file_00000000e48c81f58e515f49f8465a91_9274b10d.png';
+  '/assets/aistudio/file_00000000e48c81f58e515f49f8465a91_9274b10d.png';
 
 // SEO & AEO: Renders semantic section landmarks (<section>, <h1>-<h3>, <article>) and clear entity/FAQ copy
 // aligned with the Schema.org ProfessionalService, OfferCatalog, and FAQPage JSON-LD in index.html.
@@ -154,7 +154,7 @@ export function PrototypePage({ page }: PrototypePageProps) {
 
               <figure className="order-first lg:order-last lg:col-span-5 w-full max-w-[440px] mx-auto lg:max-w-none rounded-2xl overflow-hidden border border-[#D4DCE4] bg-[#F7FAFC] shadow-sm">
                 <img
-                  src="./assets/aistudio/PencilOffice_Sitting_a54956ee.png"
+                  src="/assets/aistudio/PencilOffice_Sitting_a54956ee.png"
                   alt="Paul standing beside Elizabeth seated at the desk in the Coastmark Business Studio office"
                   referrerPolicy="no-referrer"
                   className="w-full h-auto block"
