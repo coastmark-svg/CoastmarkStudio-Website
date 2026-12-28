@@ -331,11 +331,11 @@ export default function App() {
       </header>
 
       {/* Main Content — Semantic <main> landmark for SEO crawlers and AEO entity extraction */}
-      <main className="flex-1">
+      <main>
         {activePage === 'home' ? (
           <section
             id="hero"
-            className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 pt-3 sm:pt-4 pb-8 sm:pb-12"
+            className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 pt-3 sm:pt-4 pb-5 sm:pb-8"
           >
             <div className="relative overflow-hidden bg-[#062447] rounded-2xl border border-[#D4DCE4] min-h-[380px] sm:min-h-[430px] lg:min-h-[480px] flex items-center p-6 sm:p-10 md:p-12 lg:p-16">
               {/* Background Photo */}
@@ -370,8 +370,12 @@ export default function App() {
                   <span className="block italic text-[#F7D45E]">Better supported.</span>
                 </h1>
 
-                <p className="mt-4 sm:mt-5 max-w-md text-base sm:text-lg font-normal leading-relaxed text-white/95 drop-shadow-[0_1px_4px_rgba(4,30,61,0.45)]">
-                  Professional, personalized support that takes care of the details — so you can spend more time doing what you do best.
+                <p className="mt-4 sm:mt-5 max-w-lg text-base sm:text-[17px] font-semibold leading-snug text-white drop-shadow-[0_1px_4px_rgba(4,30,61,0.5)]">
+                  More time to run your business. Less time managing everything around it.
+                </p>
+
+                <p className="mt-2.5 max-w-lg text-sm sm:text-[15.5px] font-normal leading-relaxed text-white/92 drop-shadow-[0_1px_4px_rgba(4,30,61,0.45)]">
+                  Running a business takes organization, creativity, consistent marketing, and time. Coastmark Business Studio brings practical business support, creative services, and digital solutions together — so you can stay organized, build your presence, and move forward with confidence.
                 </p>
 
                 {/* Primary Hero Glass CTA */}
@@ -381,7 +385,7 @@ export default function App() {
                     onClick={(e) =>
                       navigateTo(e, 'how-coastmark-can-help', PAGE_PATHS['how-coastmark-can-help'])
                     }
-                    className="inline-flex items-center justify-center px-6 py-2.5 min-h-[44px] text-sm font-semibold text-white rounded-md bg-[#052954]/80 hover:bg-[#0B3D78]/92 backdrop-blur-xs border border-[#6FD3E6]/65 hover:border-[#F7D45E]/85 shadow-[0_6px_18px_rgba(4,30,61,0.35)] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7D45E]"
+                    className="inline-flex items-center justify-center px-6 py-2.5 min-h-[44px] text-sm font-semibold text-white rounded-md bg-[#052954]/50 hover:bg-[#0B3D78]/72 backdrop-blur-sm border border-[#6FD3E6]/60 hover:border-[#F7D45E]/85 shadow-[0_6px_18px_rgba(4,30,61,0.28)] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7D45E]"
                   >
                     How Coastmark Can Help
                   </a>
@@ -400,7 +404,7 @@ export default function App() {
 
       {/* Simple Footer */}
       <footer id="footer" className="w-full border-t border-[#CFD8E1] bg-[#E2E9F0]">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 py-6 sm:py-8 flex flex-wrap items-center justify-between gap-4 sm:gap-6">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 py-4 sm:py-6 flex flex-wrap items-center justify-between gap-4 sm:gap-6">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <p className="text-xs sm:text-sm font-medium text-[#3B5572] tabular-nums">
               &copy; {new Date().getFullYear()} Coastmark Business Studio

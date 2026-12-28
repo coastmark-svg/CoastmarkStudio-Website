@@ -266,8 +266,8 @@ export default defineConfig(() => {
                 `<meta name="twitter:description" content="${escapedDesc}" />`
               )
               .replace(
-                /<main class="flex-1">[\s\S]*?<\/main>/,
-                `<main class="flex-1">${renderPrerenderedMain(page)}</main>`
+                /<main(?:\s+class="[^"]*")?>[\s\S]*?<\/main>/,
+                `<main>${renderPrerenderedMain(page)}</main>`
               )
               .replace(
                 'aria-current="page" class="text-sm font-medium whitespace-nowrap shrink-0 text-[#052954] underline underline-offset-8"',
