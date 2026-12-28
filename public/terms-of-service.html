@@ -49,11 +49,28 @@
       .brand-bar {
         display: flex;
         align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
         background: #FFFFFF;
         border: 1px solid #D4DCE4;
         border-radius: 14px;
         padding: 12px 24px;
         margin-bottom: 18px;
+      }
+      .back-link {
+        font-size: 14px;
+        font-weight: 600;
+        color: #052954;
+        text-decoration: none;
+        padding: 8px 12px;
+        border-radius: 8px;
+        border: 1px solid #D4DCE4;
+        background: #F8FAFC;
+        white-space: nowrap;
+      }
+      .back-link:hover {
+        background: #E8EEF3;
       }
       .brand-bar a {
         display: inline-flex;
@@ -174,6 +191,7 @@
             alt="Coastmark Business Studio — Your business. Better supported."
           />
         </a>
+        <a href="/" target="_top" class="back-link">&larr; Back to website</a>
       </header>
 
       <main>

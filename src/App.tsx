@@ -5,6 +5,11 @@
 
 import { useEffect, useState } from 'react';
 import { Menu, Search, X } from 'lucide-react';
+import {
+  POLICY_DOCUMENTS,
+  PolicyDocumentModal,
+  type PolicyDocumentSlug,
+} from './components/PolicyDocumentModal';
 import { PrototypePage } from './components/PrototypePages';
 import { SiteSearchModal } from './components/SiteSearchModal';
 import { type SearchResultItem } from './utils/siteSearch';
@@ -95,6 +100,7 @@ export default function App() {
   );
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [searchOpen, setSearchOpen] = useState<boolean>(false);
+  const [activePolicy, setActivePolicy] = useState<PolicyDocumentSlug | null>(null);
   const [pendingFaqId, setPendingFaqId] = useState<string | null>(null);
   const [heroTimeOfDay, setHeroTimeOfDay] = useState<HeroTimeOfDay>(() => getHeroTimeOfDay());
 
@@ -419,18 +425,30 @@ export default function App() {
             </a>
             <a
               href="/privacy-policy"
+              onClick={(e) => {
+                e.preventDefault();
+                setActivePolicy('privacy-policy');
+              }}
               className="text-xs font-medium text-[#5A718B] hover:text-[#052954] underline underline-offset-4 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052954] rounded-sm"
             >
               Privacy Policy
             </a>
             <a
               href="/terms-of-service"
+              onClick={(e) => {
+                e.preventDefault();
+                setActivePolicy('terms-of-service');
+              }}
               className="text-xs font-medium text-[#5A718B] hover:text-[#052954] underline underline-offset-4 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052954] rounded-sm"
             >
               Terms of Service
             </a>
             <a
               href="/data-deletion"
+              onClick={(e) => {
+                e.preventDefault();
+                setActivePolicy('data-deletion');
+              }}
               className="text-xs font-medium text-[#5A718B] hover:text-[#052954] underline underline-offset-4 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052954] rounded-sm"
             >
               Data Deletion
@@ -458,6 +476,13 @@ export default function App() {
         <SiteSearchModal
           onClose={() => setSearchOpen(false)}
           onSelectResult={handleSelectSearchResult}
+        />
+      )}
+
+      {activePolicy && (
+        <PolicyDocumentModal
+          doc={POLICY_DOCUMENTS[activePolicy]}
+          onClose={() => setActivePolicy(null)}
         />
       )}
     </div>
