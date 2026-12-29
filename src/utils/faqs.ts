@@ -102,7 +102,7 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
     category: 'packages-billing',
     question: 'Can I customize the tasks inside my monthly package?',
     answer:
-      'Yes. Each month you can select the tasks that matter most within your package scope and shared hour allowance. If you are not sure which package fits best, email packages@coastmarkbusinessstudio.com to tailor a plan.',
+      'Yes. Each month you can select the tasks that matter most within your package scope and shared hour allowance. If you are not sure which package fits best, email info@coastmarkbusinessstudio.com to tailor a plan.',
   },
   {
     id: 'one-off-projects',

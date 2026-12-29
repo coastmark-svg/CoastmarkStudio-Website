@@ -19,7 +19,7 @@ export interface RetainerGuideline {
   description: string;
 }
 
-export const PACKAGES_CONTACT_EMAIL = 'packages@coastmarkbusinessstudio.com';
+export const PACKAGES_CONTACT_EMAIL = 'info@coastmarkbusinessstudio.com';
 
 export const SUPPORT_PACKAGES: readonly SupportPackage[] = [
   {

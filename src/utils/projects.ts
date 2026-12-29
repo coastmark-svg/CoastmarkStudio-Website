@@ -11,7 +11,7 @@ export interface SocialMediaAuditTier {
   features: readonly string[];
 }
 
-export const PROJECTS_CONTACT_EMAIL = 'projects@coastmarkbusinessstudio.com';
+export const PROJECTS_CONTACT_EMAIL = 'info@coastmarkbusinessstudio.com';
 
 export const SOCIAL_MEDIA_AUDITS: readonly SocialMediaAuditTier[] = [
   {

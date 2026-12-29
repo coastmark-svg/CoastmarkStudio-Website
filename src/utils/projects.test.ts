@@ -50,7 +50,7 @@ test('SOCIAL_MEDIA_AUDITS defines the two audit tiers with accurate pricing and 
     ),
     true
   );
-  assert.equal(PROJECTS_CONTACT_EMAIL, 'projects@coastmarkbusinessstudio.com');
+  assert.equal(PROJECTS_CONTACT_EMAIL, 'info@coastmarkbusinessstudio.com');
 });
 
 test('BRANDING_OPTIONS defines Brand Audit and Brand Essentials with pricing and all eight items each', () => {
@@ -135,7 +135,7 @@ test('SUPPORT_PACKAGES defines all three packages with exact pricing, hours, ser
     SUPPORT_PACKAGES.some((pkg) => pkg.id === 'business-complete'),
     false
   );
-  assert.equal(PACKAGES_CONTACT_EMAIL, 'packages@coastmarkbusinessstudio.com');
+  assert.equal(PACKAGES_CONTACT_EMAIL, 'info@coastmarkbusinessstudio.com');
   assert.equal(RETAINER_GUIDELINES.length, 6);
 });
 

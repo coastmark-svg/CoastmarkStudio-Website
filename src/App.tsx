@@ -30,11 +30,11 @@ import {
 
 const NAV_LINKS: readonly { id: PageId; label: string; href: string }[] = [
   { id: 'home', label: 'Home', href: PAGE_PATHS.home },
-  { id: 'about', label: 'Welcome', href: PAGE_PATHS.about },
   { id: 'services', label: 'Services', href: PAGE_PATHS.services },
   { id: 'packages', label: 'Packages', href: PAGE_PATHS.packages },
   { id: 'projects', label: 'Projects', href: PAGE_PATHS.projects },
   { id: 'insights', label: 'Insights', href: PAGE_PATHS.insights },
+  { id: 'about', label: 'About', href: PAGE_PATHS.about },
   { id: 'contact', label: 'Contact', href: PAGE_PATHS.contact },
 ];
 
@@ -359,29 +359,29 @@ export default function App() {
                 />
               </picture>
 
-              {/* Subtle Reduced Directional Scrim for Contrast While Showing the Full Background */}
+              {/* Balanced Directional Scrim: Bright Photo + Crisp Text Readability */}
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-b from-[#041E3D]/70 via-[#041E3D]/40 to-transparent lg:bg-gradient-to-r lg:from-[#041E3D]/75 lg:via-[#041E3D]/40 lg:via-55% lg:to-transparent"
+                className="absolute inset-0 bg-gradient-to-b from-[#041E3D]/72 via-[#041E3D]/45 via-58% to-transparent lg:bg-gradient-to-r lg:from-[#041E3D]/76 lg:via-[#041E3D]/40 lg:via-45% lg:to-transparent"
               />
 
               {/* Foreground Content: Home Screen Introduction */}
               <div className="relative z-10 w-full max-w-xl flex flex-col justify-center">
-                <p className="text-xs sm:text-sm font-semibold tracking-[0.16em] uppercase text-[#F7D45E] mb-3 sm:mb-4 drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)]">
+                <p className="text-xs sm:text-sm font-semibold tracking-[0.16em] uppercase text-[#F7D45E] mb-3 sm:mb-4 [text-shadow:0_1px_6px_rgba(4,30,61,0.75)]">
                   Virtual Business Support <span aria-hidden="true">·</span> Maine &amp; Beyond
                 </p>
 
-                <h1 className="font-display text-[clamp(2.25rem,4.75vw,3.75rem)] font-bold tracking-tight leading-[1.06] text-white text-balance drop-shadow-[0_2px_8px_rgba(4,30,61,0.35)]">
+                <h1 className="font-display text-[clamp(2.25rem,4.75vw,3.75rem)] font-bold tracking-tight leading-[1.06] text-white text-balance [text-shadow:0_2px_12px_rgba(4,30,61,0.65)]">
                   <span className="block">Your business.</span>
                   <span className="block italic text-[#F7D45E]">Better supported.</span>
                 </h1>
 
-                <p className="mt-4 sm:mt-5 max-w-lg text-base sm:text-[17px] font-semibold leading-snug text-white drop-shadow-[0_1px_4px_rgba(4,30,61,0.5)]">
+                <p className="mt-4 sm:mt-5 max-w-md text-base sm:text-[18px] font-semibold leading-snug text-white [text-shadow:0_1px_8px_rgba(4,30,61,0.85),0_2px_3px_rgba(4,30,61,0.75)]">
                   More time to run your business. Less time managing everything around it.
                 </p>
 
-                <p className="mt-2.5 max-w-lg text-sm sm:text-[15.5px] font-normal leading-relaxed text-white/92 drop-shadow-[0_1px_4px_rgba(4,30,61,0.45)]">
-                  Running a business takes organization, creativity, consistent marketing, and time. Coastmark Business Studio brings practical business support, creative services, and digital solutions together — so you can stay organized, build your presence, and move forward with confidence.
+                <p className="mt-2.5 max-w-md text-[15.5px] sm:text-base font-medium leading-relaxed text-white [text-shadow:0_1px_8px_rgba(4,30,61,0.85),0_2px_3px_rgba(4,30,61,0.75)]">
+                  Coastmark brings practical business support, creative services, and digital solutions together — so you can stay organized, build your presence, and move forward with confidence.
                 </p>
 
                 {/* Primary Hero Glass CTA */}
