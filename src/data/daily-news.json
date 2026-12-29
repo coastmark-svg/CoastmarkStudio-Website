@@ -1,0 +1,279 @@
+{
+  "updatedAt": "2026-12-29T18:48:30.415Z",
+  "sources": [
+    {
+      "id": "small-biz-trends",
+      "name": "Small Business Trends",
+      "category": "small-business"
+    },
+    {
+      "id": "entrepreneur",
+      "name": "Entrepreneur",
+      "category": "small-business"
+    },
+    {
+      "id": "google-news-small-biz",
+      "name": "Google News",
+      "category": "small-business"
+    },
+    {
+      "id": "maine-public-business",
+      "name": "Maine Public",
+      "category": "maine-business"
+    },
+    {
+      "id": "google-news-maine-biz",
+      "name": "Google News",
+      "category": "maine-business"
+    },
+    {
+      "id": "social-media-today",
+      "name": "Social Media Today",
+      "category": "social-media"
+    },
+    {
+      "id": "social-media-examiner",
+      "name": "Social Media Examiner",
+      "category": "social-media"
+    },
+    {
+      "id": "google-news-social-media",
+      "name": "Google News",
+      "category": "social-media"
+    }
+  ],
+  "items": [
+    {
+      "id": "small-business-1t7mx5e",
+      "category": "small-business",
+      "title": "IRS Raises 2027 Business Mileage Rate to 76.5 Cents per Mile",
+      "url": "https://smallbiztrends.com/irs-raises-2027-business-mileage-rate-to-76-5-cents-per-mile/",
+      "source": "Small Business Trends",
+      "publishedAt": "2026-12-29T15:55:00.000Z",
+      "summary": "The IRS raises the 2027 business mileage rate to 76.5 cents per mile. Learn how the new rate affects vehicle deductions, expense tracking, and tax planning."
+    },
+    {
+      "id": "small-business-1dd7i97",
+      "category": "small-business",
+      "title": "Gusto Launches AI Connector to Simplify LLC Formation for Entrepreneurs",
+      "url": "https://smallbiztrends.com/gusto-launches-ai-connector-to-simplify-llc-formation-for-entrepreneurs/",
+      "source": "Small Business Trends",
+      "publishedAt": "2026-12-29T14:52:00.000Z",
+      "summary": "Gusto’s new AI connector lets entrepreneurs form an LLC in any U.S. state and apply for an EIN through ChatGPT or Claude, simplifying business setup."
+    },
+    {
+      "id": "small-business-1frc58p",
+      "category": "small-business",
+      "title": "Customers Are Sick of Being Told to ‘Download the App’ — Here’s What Some Companies Are Doing About It",
+      "url": "https://www.entrepreneur.com/business-news/customers-are-sick-of-being-told-to-download-the-app",
+      "source": "Entrepreneur",
+      "publishedAt": "2026-12-29T14:50:00.000Z",
+      "summary": "A viral post about apps putting people on a \"digital leash\" is striking a chord, and some businesses already have a fix."
+    },
+    {
+      "id": "small-business-1tnpo4g",
+      "category": "small-business",
+      "title": "Stop Waiting to Feel Ready — Fear Is the Price of Every Big Business Move",
+      "url": "https://www.entrepreneur.com/business-news/stop-waiting-to-feel-ready-fear-is-the-price-of-every-big-business-move",
+      "source": "Entrepreneur",
+      "publishedAt": "2026-12-29T14:30:00.000Z",
+      "summary": "Waiting to feel confident is the most expensive habit in business. Here is how I learned to move while I was still afraid."
+    },
+    {
+      "id": "small-business-sbb5f4",
+      "category": "small-business",
+      "title": "Voices of Small Business: Ohio Small Business Owner Talks About Employee Health Benefit Costs",
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPT2JNZHpfWHF1U3BPUFBtRmxRWVZlQUs3RVJrM2RhMHMxNHVteFhUZi12S0g1aG5GSXBkeWxZYWlfZzYxaG1lZzBlclVuZE8xM25KNzZBWDJDMVA4VkVLbmh3VzhDUXRoclV1enJtYTAyOTREa2FwNFFJaF9xOWdNdjlZSlVvX3NHX0VqTXZkeml1YXFEVlg1QmEtQ2dxSTM2bU9RRHR1N0N2Tk1idFV0WlQ2WWQwaFVUSnE2TU5wdnVHLXpZU1BFeEVOWWhEdw?oc=5",
+      "source": "NFIB",
+      "publishedAt": "2026-12-29T14:04:47.000Z"
+    },
+    {
+      "id": "small-business-1wt7zmo",
+      "category": "small-business",
+      "title": "How to Run a Product Validation Test Before You Launch",
+      "url": "https://smallbiztrends.com/product-validation/",
+      "source": "Small Business Trends",
+      "publishedAt": "2026-12-29T13:31:00.000Z",
+      "summary": "Learn how to run a product validation test before launch, gather feedback from your target audience, and refine your product to reduce risk and improve its chances of success."
+    },
+    {
+      "id": "social-media-6fzb1g",
+      "category": "social-media",
+      "title": "You Film, AI Does the Rest: How to Edit Video With AI",
+      "url": "https://www.socialmediaexaminer.com/you-film-ai-does-the-rest-how-to-edit-video-with-ai/",
+      "source": "Social Media Examiner",
+      "publishedAt": "2026-12-29T11:00:00.000Z",
+      "summary": "Do you put off making videos because editing takes too long? Wish you could hand off the cuts, animations, and music and still end up with a video that feels like yours? In this article, you’ll discover how to plan and…"
+    },
+    {
+      "id": "social-media-ktqht9",
+      "category": "social-media",
+      "title": "Conversion Tips, LinkedIn Features for 2027, and Industry News",
+      "url": "https://www.socialmediaexaminer.com/conversion-tips-linkedin-features-for-2027-and-industry-news/",
+      "source": "Social Media Examiner",
+      "publishedAt": "2026-12-29T10:30:00.000Z",
+      "summary": "Here’s a recap of the most important insights, trends, and updates you need to know about today! Catch up in minutes and go into the rest of the week prepared. In today’s …"
+    },
+    {
+      "id": "small-business-1sxcype",
+      "category": "small-business",
+      "title": "The Blind Spots Costing CEOs Their Next Stage of Growth",
+      "url": "https://www.entrepreneur.com/building-a-business/the-blind-spots-costing-ceos-their-next-stage-of-growth",
+      "source": "Entrepreneur",
+      "publishedAt": "2026-12-29T00:00:00.000Z",
+      "summary": "The most useful insights about your business may be the ones other people see and you don't."
+    },
+    {
+      "id": "small-business-yrqg77",
+      "category": "small-business",
+      "title": "Economic Development",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPNjhMLTJhRm54ZTh4WXVyZFE1dTh0bVhXbVI0SGR5MmVXbWlINm5TU1FBRmZha280VXZhek1SOFdwZG8zSDV1VS1TelNwWUtXMW13S3BNSGY4Z2l4bGc5d2NBZUZna1d2ZFY1M2wzOXFTTGFTNXQzZDZqSEpPN21YVA?oc=5",
+      "source": "Pima County, AZ (.gov)",
+      "publishedAt": "2026-12-28T21:15:10.000Z"
+    },
+    {
+      "id": "maine-business-18lakiz",
+      "category": "maine-business",
+      "title": "Real estate news from around Maine: Keller Williams, CORE, AI effect",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNRnh1Um1pZ1VEV2lkc0lnVl9rNEgtSFpKM19YX0FjZFE3bmEzX1dPazk5RTFjeC15a0g4c2w2X05tOEdjcXBLUWJ3bURyM2xuaEhwekNaLVJ3bzR1S3NaUFozbWZoMlE3TjBVSTJRSTItREZONmtIblF3ZmNBZFljeGVLYThsaDV4UlQtSVVBdW5zcGdhd2VRbFFoVQ?oc=5",
+      "source": "Mainebiz",
+      "publishedAt": "2026-12-28T20:30:13.000Z"
+    },
+    {
+      "id": "maine-business-mrw4u5",
+      "category": "maine-business",
+      "title": "Maine governor-elect urges tax on nonresident second-home owners",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOVmxoOGZtblNleWN1M0xRcXh2RmtBLTVxdVF2NTJWQkVpRGVnVzVrdEdGRFRwczliWU5Bbmx1bkZmWDBQeWR4cm8zYWJsU0pRZU9NemN0dm1ZX084dTNmeGdLRGk5TVdHTmVrMElXQkZQaGVVSFE5cUFXR0ZKdjhSV0xzX0Q1Rl9BT1daaHk4Ulk4MVVUc1oycUtn?oc=5",
+      "source": "Mainebiz",
+      "publishedAt": "2026-12-28T14:39:35.000Z"
+    },
+    {
+      "id": "maine-business-1fr1lhs",
+      "category": "maine-business",
+      "title": "Heating Crisis",
+      "url": "https://www.mainepublic.org/show/maine-calling/2026-12-28/heating-crisis",
+      "source": "Maine Public",
+      "publishedAt": "2026-12-28T12:00:00.000Z",
+      "summary": "How Mainers can get through the winter in the face of high heating costs (rebroadcast)"
+    },
+    {
+      "id": "maine-business-11ecit2",
+      "category": "maine-business",
+      "title": "Reny family inducted into Maine Business Hall of Fame",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPQ3V2MnVZVG9SWlNGUnd3YTJFN3JlVXFuVUNGY2FmZVZmSEhUdXBrTkRjRzV6RFFNUlNuMFRnc3BvWmdRZ004emEtdHJFOTFFMm9Uc2JoTl9HV0dIUzVPai1iUVBTT2FTUlB0YjFxaHRaRDVOQXg1V2dvSWNuNG9YcXFoeDlra3ktUjg4VEl6dW15RVIxVWI2OUdzTnEyN1ozdEJCUHJlRzRnQ1F0LV85TktZMjJWQVdOUVFJ?oc=5",
+      "source": "NewsBreak: Local News & Alerts",
+      "publishedAt": "2026-12-28T00:19:29.000Z"
+    },
+    {
+      "id": "maine-business-1190gnt",
+      "category": "maine-business",
+      "title": "Study details outlook for geothermal energy in Maine",
+      "url": "https://www.mainepublic.org/climate/2026-12-27/for-sun-12-27-study-details-outlook-for-geothermal-energy-in-maine",
+      "source": "Maine Public",
+      "publishedAt": "2026-12-27T10:00:00.000Z",
+      "summary": "The state has poor conditions for geothermal power plants but better prospects to heat and cool buildings with exchange networks."
+    },
+    {
+      "id": "maine-business-1vwispb",
+      "category": "maine-business",
+      "title": "Maine solar development plummets to 7-year low",
+      "url": "https://www.mainepublic.org/climate/2026-12-26/maine-solar-development-plummets-to-7-year-low",
+      "source": "Maine Public",
+      "publishedAt": "2026-12-26T10:00:00.000Z",
+      "summary": "Terminated federal and state incentives and local opposition have stalled construction of new solar farms in the state."
+    },
+    {
+      "id": "maine-business-1xgfucz",
+      "category": "maine-business",
+      "title": "Maine sued for a second time over lobster boat tracking rules",
+      "url": "https://www.mainepublic.org/business-and-economy/2026-12-26/maine-sued-for-a-second-time-over-lobster-boat-tracking-rules",
+      "source": "Maine Public",
+      "publishedAt": "2026-12-26T10:00:00.000Z",
+      "summary": "The rules require lobstermen with federal fishing permits to install monitors on their boats that continuously track their location."
+    },
+    {
+      "id": "maine-business-uv35fg",
+      "category": "maine-business",
+      "title": "Fire breaks out in downtown Biddeford business, prompting evacuations",
+      "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxPYkwxdEdHcEJ1a2dwN3pUNHFmUGxDUkNQLTl3TkprYS1ISUFlSDB0ckd3TG01Sm5kN21hN2o5S1g2T0t5T010SlhJekZHNWhmVzgtQ3BEN0J3UExYRWVUbi1KUlJxQVVFYThmNVlCeFhMSWhodjBwWlM5X0Qxa3JmdlotRG53ZjRlR3lpMng3X2JORHJFdWhVYTVsVWF4ZGc0elFlc1pBaDBxZEZxRm5pcjAwdGp5YTVTZmZ6MlRTNjRLSDBXQkhsdnI3LU92cC1MZnJ2bDJsemdUZ0sxNXBHdFZ6STJHVFVRYWtTcXRvS2NNbmpvcE1NOTJMYllGNmtYbzNTTU05WFI5Ni1EUmJVaFNB?oc=5",
+      "source": "newscentermaine.com",
+      "publishedAt": "2026-12-26T04:54:00.000Z"
+    },
+    {
+      "id": "social-media-by3bkl",
+      "category": "social-media",
+      "title": "Your Business Needs Only One or Two Social Media Accounts – Go Where Customers Are",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1IOF9fWmNUVnU3dmN5eUFzNkhkV2o0b3FKcXJpMFVSSkIteWhKVDVJSlJQRzNCSlpxd2pwQ1BTUHhrZzcwRERCRGFVZTJaYmR1dXVjWE1CUEJrZWFwUUNFbTRGU3Jmamp0emdWS2FlTUtaOTJSNkw0?oc=5",
+      "source": "Money Crashers",
+      "publishedAt": "2026-12-25T20:00:00.000Z"
+    },
+    {
+      "id": "maine-business-1a0elkc",
+      "category": "maine-business",
+      "title": "Maine Christmas Wreath Worker Deaths Follow Years of Safety Violations",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPaWJHTTZ6NnlNaVNMX1pRZWotZ0ZRekxuTEhUUGdITld1QS12SnRzTlJlSXgzN05qa2RDSjhOS1FkcHJjTGx6b09CWEI3Q0ZQRDJjZzVYQmdXMXJWREhsMlBPY05YYUNaWDZyUzdNTzN1Vm5CcDJaMjFsbjdLc0l0ak90RURFWVM5dE1ERUx2VWFERkVPbXJzb01ZcVFHVHUy?oc=5",
+      "source": "Newsweek",
+      "publishedAt": "2026-12-24T17:49:00.000Z"
+    },
+    {
+      "id": "social-media-9ugd39",
+      "category": "social-media",
+      "title": "The New LinkedIn: Getting Seen, Building Trust, and Turning Attention Into Business",
+      "url": "https://www.socialmediaexaminer.com/the-new-linkedin-getting-seen-building-trust-and-turning-attention-into-business/",
+      "source": "Social Media Examiner",
+      "publishedAt": "2026-12-24T11:00:00.000Z",
+      "summary": "Wondering how LinkedIn’s verification badges and new feed changes affect who sees your posts? Want to know what kind of LinkedIn content gets reposted, saved, and brings in new clients? ​In this article, you’ll discover…"
+    },
+    {
+      "id": "social-media-wrad7o",
+      "category": "social-media",
+      "title": "Nearly Half of Small Business Owners Run Social Media Alone",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE41a3k5SzBrS0NmX1NDVmZ4cVZDN1VWcTRCeVMtZXNVRF84QTNMRTkyVDBFVm9OVm9mOEJIZ1BFNEk3NkViVmNiTC1OdjVTNzRZRmIxUlp2dmZNdThYX2FRMFBGOFJXQVlhN041SVI3TVE0VHpHYk1lbkQtQW0?oc=5",
+      "source": "DesignRush",
+      "publishedAt": "2026-12-23T13:48:26.000Z"
+    },
+    {
+      "id": "small-business-87degx",
+      "category": "small-business",
+      "title": "The holiday shopping season is more crucial than ever for small-business owners",
+      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQV21MS0pKMFRTZTR2VF9nRUpJMmFJMnQ4d3o4Uy1lUDRuTUJLUlFidUNkMGNRZHhIRnpzMGZwOUdtRlJGcTVqTXNxWFJLWUxHRmFtZGM5cEtZWE9BakQ4REFfNHIzWXRfREVXUXpQa3JBV0RyTlVtbXZmdmNCN1c0LTJaYjZjajhieG9EZTVQWlFQLTRxVlI3UDBxcW5UUHBFZzI0UGRVdUliS09TQ09uZ0JXOVVfMFlIQWV2OWdvcUxDTm5CbE9WWXhRaU0?oc=5",
+      "source": "WGLT",
+      "publishedAt": "2026-12-22T22:54:47.000Z"
+    },
+    {
+      "id": "social-media-1cmdgsr",
+      "category": "social-media",
+      "title": "Google says AI overviews are eating into referral traffic",
+      "url": "https://www.socialmediatoday.com/news/google-says-ai-overviews-are-eating-into-referral-traffic/886670/",
+      "source": "Social Media Today",
+      "publishedAt": "2026-12-22T22:17:44.000Z",
+      "summary": "Search Engine Roundtable reported on a now-deleted blog post from the search giant that acknowledged a drop in clicks."
+    },
+    {
+      "id": "social-media-ac234r",
+      "category": "social-media",
+      "title": "Meta adds more data to help connect ads to conversions",
+      "url": "https://www.socialmediatoday.com/news/meta-adds-more-data-to-help-connect-ads-to-conversions/886665/",
+      "source": "Social Media Today",
+      "publishedAt": "2026-12-22T22:05:57.000Z",
+      "summary": "A new feature is designed to match ad response events to individual customers across an extended time frame."
+    },
+    {
+      "id": "social-media-cs6nv2",
+      "category": "social-media",
+      "title": "Indio Small Business Workshop To Focus On Social Media And Branding",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPeHVHOUlnaUFBbDlmYnJia1h3ank4c2c2QkxJcWN2R053bGxGR29yWF9WV19tWFNNd28xVjNFYzlmcjFocUxNZW9WZllBWWVzSDBYeTZYbF9XNHRCV0Y4OXNUdTVqeVZ4TWhELU9KbEV3NXJ0a294R1ZxUDlEakJ1WXppZF8ydFhicDd0UmxtRlgwdzkyVmRlR3hOMXBud9IBvAFBVV95cUxNRHp2SE9VOEF0dHpJWFRuNDVRbWR0N0tRdTdTbHB5MDVwZHZSRFkzcks4OEI0NGx5N0NLS3FXUFR5aGFfNV9kT3dvcm9JQVVfVkRTSUZMSjhncHJrcW5vQzJRSE16bTBETFp4R2MxNno4TGtrclFnRjI1X3ZBSFJha0tQVmxKcWs4YXhTZ2lDbmhvMWNtYzhiaWVrWFJNS2ZkdXViSEtWbG5EZGUxSUk5SWZZbzJBVE9lZFFkeQ?oc=5",
+      "source": "Patch",
+      "publishedAt": "2026-12-22T21:38:05.000Z"
+    },
+    {
+      "id": "social-media-1edg6bx",
+      "category": "social-media",
+      "title": "Snapchat shares insights into its gaming promotions",
+      "url": "https://www.socialmediatoday.com/news/snapchat-shares-insights-into-its-gaming-promotions/886660/",
+      "source": "Social Media Today",
+      "publishedAt": "2026-12-22T21:30:25.000Z",
+      "summary": "The app has an active gaming community that is 2.3 times more likely than non-app users to game for social connection, per a new report."
+    }
+  ]
+}

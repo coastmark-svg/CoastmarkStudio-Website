@@ -3,6 +3,9 @@ name: Deploy Coastmark Site to GitHub Pages
 on:
   push:
     branches: ['main', 'master']
+  schedule:
+    # Runs automatically every day at 11:00 UTC (6 AM EST / 7 AM EDT)
+    - cron: '0 11 * * *'
   workflow_dispatch:
 
 permissions:
@@ -31,6 +34,9 @@ jobs:
 
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+
+      - name: Fetch daily news RSS feeds
+        run: node scripts/fetch-daily-news.mjs
 
       - name: Build production bundle
         run: npm run build

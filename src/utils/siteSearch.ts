@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { DAILY_NEWS_CATEGORY_META, DAILY_NEWS_DATA, formatNewsShortDate } from './dailyNews';
 import { FAQ_ITEMS } from './faqs';
 import { INSIGHTS_EDITIONS, INSIGHT_SECTION_META } from './insights';
 import { PAGE_PATHS, PAGE_SEO_METADATA, type PageId } from './navigation';
@@ -88,8 +89,9 @@ function buildSearchIndex(): SearchResultItem[] {
       page: 'insights',
       title: 'Coastmark Insights',
       snippet:
-        'Regularly updated business briefings, outlook checklists, one-minute tips, and Coastmark updates.',
-      keywords: 'insights news briefing outlook checklist tips markus comic updates',
+        "Daily auto-updated Today's News headlines plus magazine editions with briefings, checklists, and tips.",
+      keywords:
+        'insights today news daily rss headlines small business maine social media magazine briefing outlook checklist tips markus comic updates',
     },
     {
       page: 'how-coastmark-can-help',
@@ -260,6 +262,22 @@ function buildSearchIndex(): SearchResultItem[] {
       page: 'insights',
       href: PAGE_PATHS.insights,
       keywords: `final thought ${edition.finalThought.paragraphs.join(' ')} ${edition.finalThought.signOff} ${edition.comicStrip?.title ?? ''} ${edition.comicStrip?.alt ?? ''}`,
+    });
+  }
+
+  // Daily News headlines
+  for (const newsItem of DAILY_NEWS_DATA.items) {
+    const categoryLabel = DAILY_NEWS_CATEGORY_META[newsItem.category].label;
+    const dateLabel = formatNewsShortDate(newsItem.publishedAt);
+    items.push({
+      id: `daily-news-${newsItem.id}`,
+      group: 'Insights',
+      title: newsItem.title,
+      meta: `Today's News · ${categoryLabel} · ${newsItem.source}${dateLabel ? ` (${dateLabel})` : ''}`,
+      snippet: newsItem.summary ?? `Headline from ${newsItem.source}.`,
+      page: 'insights',
+      href: PAGE_PATHS.insights,
+      keywords: `today news daily headlines ${categoryLabel} ${newsItem.source} ${newsItem.title} ${newsItem.summary ?? ''}`,
     });
   }
 

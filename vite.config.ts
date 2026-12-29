@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
+import {DAILY_NEWS_CATEGORY_META, DAILY_NEWS_DATA} from './src/utils/dailyNews';
 import {FAQ_CATEGORIES, FAQ_ITEMS} from './src/utils/faqs';
 import {INSIGHTS_EDITIONS} from './src/utils/insights';
 import {
@@ -117,12 +118,23 @@ function renderPrerenderedMain(page: Exclude<PageId, 'home'>): string {
     }
     case 'insights': {
       const latest = INSIGHTS_EDITIONS[0];
+      const dailyHeadlines = DAILY_NEWS_DATA.items
+        .slice(0, 9)
+        .map(
+          (item) => `
+              <article class="rounded-xl bg-[#F8FAFC] border border-[#D4DCE4] p-5">
+                <p class="text-xs font-semibold uppercase text-[#0F6F82]">${escapeHtml(DAILY_NEWS_CATEGORY_META[item.category].label)} · ${escapeHtml(item.source)}</p>
+                <h3 class="mt-1 font-display text-lg font-bold text-[#052954]"><a href="${escapeHtml(item.url)}">${escapeHtml(item.title)}</a></h3>
+                ${item.summary ? `<p class="mt-2 text-sm text-[#2A496B]">${escapeHtml(item.summary)}</p>` : ''}
+              </article>`
+        )
+        .join('');
       const articles = latest
         ? latest.articles
             .map(
               (a) => `
               <article class="rounded-xl bg-[#F8FAFC] border border-[#D4DCE4] p-5">
-                <h2 class="font-display text-xl font-bold text-[#052954]">${escapeHtml(a.title)}</h2>
+                <h3 class="font-display text-xl font-bold text-[#052954]">${escapeHtml(a.title)}</h3>
                 ${a.summary ? `<p class="mt-2 text-sm text-[#2A496B]">${escapeHtml(a.summary)}</p>` : ''}
               </article>`
             )
@@ -132,8 +144,8 @@ function renderPrerenderedMain(page: Exclude<PageId, 'home'>): string {
         <section id="insights" aria-labelledby="insights-title" class="w-full max-w-[1200px] mx-auto px-4 sm:px-6 md:px-10 pt-3 sm:pt-4 pb-8 sm:pb-12">
           <div class="bg-white rounded-2xl border border-[#D4DCE4] px-6 sm:px-10 md:px-12 lg:px-16 py-8 sm:py-10">
             <h1 id="insights-title" class="font-display text-3xl sm:text-5xl font-bold text-[#052954]">Coastmark Insights</h1>
-            ${latest ? `<p class="mt-2 text-sm font-semibold text-[#3B5572]">${escapeHtml(latest.editionLabel)} · ${escapeHtml(latest.dateLabel)}</p><p class="mt-3 text-lg text-[#3B5572]">${escapeHtml(latest.tagline)}</p>` : ''}
-            <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5">${articles}</div>
+            ${dailyHeadlines ? `<h2 class="mt-6 font-display text-2xl font-bold text-[#052954]">Today's News</h2><p class="mt-1 text-sm text-[#3B5572]">Daily small business, Maine business, and social media headlines.</p><div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-5">${dailyHeadlines}</div>` : ''}
+            ${latest ? `<h2 class="mt-8 font-display text-2xl font-bold text-[#052954]">Insights Magazine · ${escapeHtml(latest.editionLabel)}</h2><p class="mt-1 text-sm font-semibold text-[#3B5572]">${escapeHtml(latest.dateLabel)}</p><p class="mt-2 text-base text-[#3B5572]">${escapeHtml(latest.tagline)}</p><div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-5">${articles}</div>` : ''}
           </div>
         </section>`;
     }

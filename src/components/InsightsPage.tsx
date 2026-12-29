@@ -6,14 +6,17 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
+  BookOpen,
   Calendar,
   Check,
   ChevronRight,
   Clock,
   Lightbulb,
   Maximize2,
+  Newspaper,
   X,
 } from 'lucide-react';
+import { DAILY_NEWS_DATA } from '../utils/dailyNews';
 import {
   INSIGHTS_CHECKLIST_STORAGE_KEY,
   INSIGHTS_EDITIONS,
@@ -23,7 +26,9 @@ import {
   type InsightSectionId,
 } from '../utils/insights';
 import { InsightReaderModal } from './InsightReaderModal';
+import { TodayNewsSection } from './TodayNewsSection';
 
+type InsightsViewMode = 'news' | 'magazine';
 type CategoryTabId = 'all' | InsightSectionId;
 
 const CATEGORY_TABS: readonly { id: CategoryTabId; label: string }[] = [
@@ -49,6 +54,9 @@ function loadCompletedChecklist(): Set<string> {
 }
 
 export function InsightsPage() {
+  const [viewMode, setViewMode] = useState<InsightsViewMode>(() =>
+    DAILY_NEWS_DATA.items.length > 0 ? 'news' : 'magazine'
+  );
   const [activeEditionId, setActiveEditionId] = useState<string>(INSIGHTS_EDITIONS[0].id);
   const [activeTab, setActiveTab] = useState<CategoryTabId>('all');
   const [readerArticleId, setReaderArticleId] = useState<string | null>(null);
@@ -359,6 +367,76 @@ export function InsightsPage() {
 
   return (
     <div className="mt-6 sm:mt-7 space-y-6 sm:space-y-8">
+      {/* Top-Level Mode Switcher: Today's News vs. Insights Magazine */}
+      <div
+        role="tablist"
+        aria-label="Coastmark Insights sections"
+        className="inline-flex flex-wrap sm:flex-nowrap items-center gap-1 p-1 rounded-xl bg-[#EEF3F7] border border-[#D4DCE4]"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={viewMode === 'news'}
+          onClick={() => setViewMode('news')}
+          className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052954] ${
+            viewMode === 'news'
+              ? 'bg-[#052954] text-white shadow-xs'
+              : 'text-[#3B5572] hover:text-[#052954] hover:bg-white/70'
+          }`}
+        >
+          <Newspaper className="w-4 h-4 shrink-0" aria-hidden="true" />
+          <span>Today&apos;s News</span>
+          {DAILY_NEWS_DATA.items.length > 0 && (
+            <span
+              className={`text-[11px] font-bold tabular-nums px-1.5 py-0.5 rounded ${
+                viewMode === 'news'
+                  ? 'bg-[#F7D45E] text-[#052954]'
+                  : 'bg-[#DCE5EE] text-[#052954]'
+              }`}
+            >
+              {DAILY_NEWS_DATA.items.length}
+            </span>
+          )}
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          aria-selected={viewMode === 'magazine'}
+          onClick={() => setViewMode('magazine')}
+          className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052954] ${
+            viewMode === 'magazine'
+              ? 'bg-[#052954] text-white shadow-xs'
+              : 'text-[#3B5572] hover:text-[#052954] hover:bg-white/70'
+          }`}
+        >
+          <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
+          <span>Insights Magazine</span>
+          <span
+            className={`text-[11px] font-medium tabular-nums ${
+              viewMode === 'magazine' ? 'text-[#F7D45E]' : 'text-[#647B94]'
+            }`}
+          >
+            {INSIGHTS_EDITIONS[0].editionLabel}
+          </span>
+        </button>
+      </div>
+
+      {/* TODAY'S NEWS: Automatically Updated Daily RSS Briefing */}
+      {viewMode === 'news' && (
+        <TodayNewsSection
+          latestEditionLabel={INSIGHTS_EDITIONS[0].editionLabel}
+          latestEditionDate={INSIGHTS_EDITIONS[0].dateLabel}
+          onOpenMagazine={() => {
+            setViewMode('magazine');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+        />
+      )}
+
+      {/* INSIGHTS MAGAZINE: Weekly Curated Editions */}
+      {viewMode === 'magazine' && (
+        <div className="space-y-6 sm:space-y-8">
       {/* Edition Masthead & Category Tabs */}
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3 text-xs sm:text-[13px] text-[#4B6680]">
@@ -754,6 +832,8 @@ export function InsightsPage() {
         <strong className="font-semibold text-[#052954]">Editorial Note: </strong>
         {activeEdition.editorialNote}
       </aside>
+        </div>
+      )}
 
       {/* Article Reader Modal */}
       {readerArticle && (
