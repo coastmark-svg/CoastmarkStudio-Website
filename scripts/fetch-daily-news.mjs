@@ -23,8 +23,8 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const OUTPUT_PATH = path.resolve(__dirname, '../src/data/daily-news.json');
 
-const MAX_ITEMS_PER_CATEGORY = 9;
-const MAX_AGE_DAYS = 14;
+const MAX_ITEMS_PER_CATEGORY = 4;
+const MAX_AGE_DAYS = 2;
 const MAX_SUMMARY_LENGTH = 220;
 const REQUEST_TIMEOUT_MS = 10000;
 
@@ -36,7 +36,7 @@ export const NEWS_FEEDS = [
     category: 'small-business',
     url: 'https://smallbiztrends.com/feed',
     isGoogleNews: false,
-    maxPerFeed: 3,
+    maxPerFeed: 2,
   },
   {
     id: 'entrepreneur',
@@ -44,15 +44,15 @@ export const NEWS_FEEDS = [
     category: 'small-business',
     url: 'https://www.entrepreneur.com/latest.rss',
     isGoogleNews: false,
-    maxPerFeed: 3,
+    maxPerFeed: 1,
   },
   {
     id: 'google-news-small-biz',
     name: 'Google News',
     category: 'small-business',
-    url: 'https://news.google.com/rss/search?q=%22small+business%22+when:7d&hl=en-US&gl=US&ceid=US:en',
+    url: 'https://news.google.com/rss/search?q=%22small+business%22+when:2d&hl=en-US&gl=US&ceid=US:en',
     isGoogleNews: true,
-    maxPerFeed: 3,
+    maxPerFeed: 1,
   },
 
   // Maine Business News
@@ -62,15 +62,15 @@ export const NEWS_FEEDS = [
     category: 'maine-business',
     url: 'https://www.mainepublic.org/business-and-economy.rss',
     isGoogleNews: false,
-    maxPerFeed: 4,
+    maxPerFeed: 2,
   },
   {
     id: 'google-news-maine-biz',
     name: 'Google News',
     category: 'maine-business',
-    url: 'https://news.google.com/rss/search?q=%22Maine%22+business+OR+Mainebiz+when:7d&hl=en-US&gl=US&ceid=US:en',
+    url: 'https://news.google.com/rss/search?q=%22Maine%22+business+OR+Mainebiz+when:2d&hl=en-US&gl=US&ceid=US:en',
     isGoogleNews: true,
-    maxPerFeed: 5,
+    maxPerFeed: 2,
   },
 
   // Social Media Updates
@@ -80,7 +80,7 @@ export const NEWS_FEEDS = [
     category: 'social-media',
     url: 'https://www.socialmediatoday.com/feeds/news/',
     isGoogleNews: false,
-    maxPerFeed: 3,
+    maxPerFeed: 2,
   },
   {
     id: 'social-media-examiner',
@@ -88,15 +88,15 @@ export const NEWS_FEEDS = [
     category: 'social-media',
     url: 'https://www.socialmediaexaminer.com/feed/',
     isGoogleNews: false,
-    maxPerFeed: 3,
+    maxPerFeed: 2,
   },
   {
     id: 'google-news-social-media',
     name: 'Google News',
     category: 'social-media',
-    url: 'https://news.google.com/rss/search?q=%22social+media%22+%22small+business%22+when:7d&hl=en-US&gl=US&ceid=US:en',
+    url: 'https://news.google.com/rss/search?q=%22social+media%22+%22small+business%22+when:2d&hl=en-US&gl=US&ceid=US:en',
     isGoogleNews: true,
-    maxPerFeed: 3,
+    maxPerFeed: 2,
   },
 ];
 
@@ -331,14 +331,18 @@ async function fetchFeed(feed) {
   return parseRssXml(xml, feed);
 }
 
-function deduplicateAndSelect(items) {
+function deduplicateAndSelect(items, nowMs = Date.now()) {
   const byCategory = new Map();
   const seenUrls = new Set();
   const seenTitles = new Set();
+  const cutoffMs = nowMs - MAX_AGE_DAYS * 24 * 60 * 60 * 1000;
 
-  const sorted = [...items].sort(
-    (a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt)
-  );
+  const sorted = [...items]
+    .filter((item) => {
+      const publishedMs = Date.parse(item.publishedAt);
+      return Number.isNaN(publishedMs) || publishedMs >= cutoffMs;
+    })
+    .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
 
   for (const item of sorted) {
     const normTitle = normalizeForDedup(item.title);

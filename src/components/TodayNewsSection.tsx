@@ -174,7 +174,7 @@ export function TodayNewsSection() {
               <span>Today&apos;s News</span>
             </h2>
             <p className="mt-0.5 text-xs text-[#647B94]">
-              Updated daily · Latest refresh: {updatedLabel}
+              Last 2 days · Updated {updatedLabel}
             </p>
           </div>
 
