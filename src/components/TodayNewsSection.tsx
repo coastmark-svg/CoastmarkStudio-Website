@@ -4,7 +4,7 @@
  */
 
 import { useMemo, useState } from 'react';
-import { ArrowRight, BookOpen, ExternalLink, RefreshCw } from 'lucide-react';
+import { ArrowDown, ExternalLink, RefreshCw } from 'lucide-react';
 import {
   DAILY_NEWS_CATEGORY_META,
   DAILY_NEWS_CATEGORY_ORDER,
@@ -21,12 +21,6 @@ import {
 
 type NewsFilterId = 'all' | DailyNewsCategoryId;
 
-interface TodayNewsSectionProps {
-  latestEditionLabel: string;
-  latestEditionDate: string;
-  onOpenMagazine: () => void;
-}
-
 const FILTER_TABS: readonly { id: NewsFilterId; label: string }[] = [
   { id: 'all', label: 'All Headlines' },
   { id: 'small-business', label: 'Small Business' },
@@ -34,11 +28,7 @@ const FILTER_TABS: readonly { id: NewsFilterId; label: string }[] = [
   { id: 'social-media', label: 'Social Media' },
 ];
 
-export function TodayNewsSection({
-  latestEditionLabel,
-  latestEditionDate,
-  onOpenMagazine,
-}: TodayNewsSectionProps) {
+export function TodayNewsSection() {
   const [activeCategory, setActiveCategory] = useState<NewsFilterId>('all');
 
   const allItems = DAILY_NEWS_DATA.items;
@@ -79,20 +69,24 @@ export function TodayNewsSection({
     ? formatNewsUpdatedLabel(DAILY_NEWS_DATA.updatedAt)
     : 'Updated daily';
 
-  const renderNewsCard = (item: DailyNewsItem, isHighlight = false) => {
+  const renderNewsCard = (item: DailyNewsItem, variant: 'lead' | 'highlight' | 'standard' = 'standard') => {
     const safeUrl = sanitizeExternalUrl(item.url);
     if (!safeUrl) return null;
 
     const meta = DAILY_NEWS_CATEGORY_META[item.category];
     const dateLabel = formatNewsShortDate(item.publishedAt);
+    const isLead = variant === 'lead';
+    const isHighlight = variant === 'highlight';
 
     return (
       <article
         key={item.id}
         className={`group rounded-2xl bg-white border border-[#D4DCE4] hover:border-[#052954]/35 hover:shadow-[0_6px_20px_rgba(5,41,84,0.08)] transition-all duration-150 flex flex-col justify-between ${
-          isHighlight
-            ? `border-t-4 ${meta.borderAccentClass} p-5 sm:p-6 shadow-[0_2px_12px_rgba(5,41,84,0.05)]`
-            : 'p-4 sm:p-5'
+          isLead
+            ? `md:col-span-2 border-l-4 ${meta.borderAccentClass.replace('border-t-', 'border-l-')} p-5 sm:p-6 shadow-[0_2px_12px_rgba(5,41,84,0.05)]`
+            : isHighlight
+              ? `border-t-4 ${meta.borderAccentClass} p-4 sm:p-5 shadow-[0_2px_12px_rgba(5,41,84,0.04)]`
+              : 'p-4 sm:p-5'
         }`}
       >
         <div className="space-y-2.5">
@@ -115,7 +109,7 @@ export function TodayNewsSection({
 
           <h3
             className={`font-display font-bold tracking-tight text-[#052954] group-hover:text-[#0F6F82] transition-colors leading-snug text-balance ${
-              isHighlight ? 'text-lg sm:text-[19px]' : 'text-base sm:text-[17px]'
+              isLead ? 'text-xl sm:text-2xl' : 'text-base sm:text-[17px]'
             }`}
           >
             <a
@@ -129,7 +123,7 @@ export function TodayNewsSection({
           </h3>
 
           {item.summary && (
-            <p className="text-sm leading-relaxed text-[#355270] line-clamp-3">
+            <p className={`text-sm leading-relaxed text-[#355270] ${isLead ? 'line-clamp-3' : 'line-clamp-3'}`}>
               {item.summary}
             </p>
           )}
@@ -154,7 +148,7 @@ export function TodayNewsSection({
 
   if (allItems.length === 0) {
     return (
-      <div className="rounded-2xl bg-[#F7FAFC] border border-[#D4DCE4] px-6 py-10 text-center space-y-4">
+      <div className="rounded-2xl bg-[#F7FAFC] border border-[#D4DCE4] px-6 py-10 text-center space-y-3">
         <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0F6F82]">
           Today&apos;s News
         </p>
@@ -163,33 +157,36 @@ export function TodayNewsSection({
         </h2>
         <p className="text-sm text-[#4B6680] max-w-md mx-auto leading-relaxed">
           Fresh small business, Maine business, and social media updates are fetched automatically
-          from free public RSS feeds. In the meantime, read our latest magazine edition.
+          from free public RSS feeds.
         </p>
-        <button
-          type="button"
-          onClick={onOpenMagazine}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#052954] text-white text-sm font-semibold hover:bg-[#0B3D78] transition-colors cursor-pointer"
-        >
-          <BookOpen className="w-4 h-4" aria-hidden="true" />
-          <span>Read {latestEditionLabel}</span>
-        </button>
       </div>
     );
   }
 
   return (
-    <div className="space-y-6 sm:space-y-8">
+    <div className="space-y-6">
       {/* Meta Row & Category Filter Tabs */}
-      <div className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3 text-xs sm:text-[13px] text-[#4B6680]">
-          <div className="inline-flex flex-wrap items-center gap-2 font-medium">
-            <RefreshCw className="w-3.5 h-3.5 text-[#0F6F82] shrink-0" aria-hidden="true" />
-            <span className="font-bold text-[#052954]">Updated daily</span>
-            <span aria-hidden="true">·</span>
-            <span>Latest refresh: {updatedLabel}</span>
+      <div className="space-y-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="text-xs font-bold uppercase tracking-[0.15em] text-[#052954] inline-flex items-center gap-1.5">
+              <RefreshCw className="w-3.5 h-3.5 text-[#0F6F82] shrink-0" aria-hidden="true" />
+              <span>Today&apos;s News</span>
+            </h2>
+            <p className="mt-0.5 text-xs text-[#647B94]">
+              Updated daily · Latest refresh: {updatedLabel}
+            </p>
           </div>
 
-          <span className="text-xs text-[#647B94] tabular-nums">
+          <a
+            href="#insights-magazine"
+            className="lg:hidden inline-flex items-center gap-1 text-xs font-semibold text-[#0F6F82] hover:text-[#052954] underline underline-offset-4"
+          >
+            <span>Monthly PDF Magazine</span>
+            <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
+          </a>
+
+          <span className="hidden sm:inline text-xs text-[#647B94] tabular-nums">
             {allItems.length} headlines across {DAILY_NEWS_CATEGORY_ORDER.length} topics
           </span>
         </div>
@@ -208,7 +205,7 @@ export function TodayNewsSection({
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setActiveCategory(tab.id)}
-                className={`relative px-3 sm:px-4 py-2.5 text-sm font-semibold whitespace-nowrap shrink-0 border-b-2 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052954] ${
+                className={`relative px-3 py-2.5 text-sm font-semibold whitespace-nowrap shrink-0 border-b-2 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#052954] ${
                   isSelected
                     ? 'border-[#052954] text-[#052954]'
                     : 'border-transparent text-[#4B6680] hover:text-[#052954] hover:border-[#CFD8E1]'
@@ -228,22 +225,19 @@ export function TodayNewsSection({
         </div>
       </div>
 
-      {/* Top Snapshot Row (All Headlines mode) */}
+      {/* Top Snapshot Row (All Headlines mode): 1 Lead + 2 Topic Cards */}
       {activeCategory === 'all' && highlights.length > 0 && (
-        <section aria-labelledby="daily-highlights-heading" className="space-y-3.5">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2
-              id="daily-highlights-heading"
-              className="text-xs font-bold uppercase tracking-[0.15em] text-[#052954]"
-            >
-              Latest Across Every Topic
-            </h2>
-            <span className="text-xs text-[#647B94]">
-              Small business, Maine, and social media
-            </span>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-            {highlights.map((item) => renderNewsCard(item, true))}
+        <section aria-labelledby="daily-highlights-heading" className="space-y-3">
+          <h3
+            id="daily-highlights-heading"
+            className="text-xs font-bold uppercase tracking-[0.14em] text-[#3B5572]"
+          >
+            Latest Across Every Topic
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {highlights.map((item, idx) =>
+              renderNewsCard(item, idx === 0 ? 'lead' : 'highlight')
+            )}
           </div>
         </section>
       )}
@@ -251,9 +245,9 @@ export function TodayNewsSection({
       {/* Selected Topic Intro (Filtered mode) */}
       {activeCategory !== 'all' && (
         <div>
-          <h2 className="font-display text-2xl font-bold tracking-tight text-[#052954]">
+          <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#052954]">
             {DAILY_NEWS_CATEGORY_META[activeCategory].label} News
-          </h2>
+          </h3>
           <p className="mt-1 text-sm text-[#4B6680]">
             {DAILY_NEWS_CATEGORY_META[activeCategory].description}
           </p>
@@ -270,40 +264,17 @@ export function TodayNewsSection({
               </h3>
               <div className="h-px flex-1 bg-[#E6EEF5]" aria-hidden="true" />
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-              {group.items.map((item) => renderNewsCard(item))}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {group.items.map((item) => renderNewsCard(item, 'standard'))}
             </div>
           </section>
         ))}
       </div>
 
-      {/* Magazine Cross-Promo Banner */}
-      <div className="rounded-2xl bg-[#052954] px-6 sm:px-7 py-5 sm:py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 shadow-[0_8px_24px_rgba(5,41,84,0.14)]">
-        <div className="space-y-1">
-          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#F7D45E]">
-            Insights Magazine · {latestEditionLabel}
-          </p>
-          <p className="font-display text-lg sm:text-xl font-bold text-white leading-snug">
-            Looking for deeper analysis, checklists, and Coastmark tips?
-          </p>
-          <p className="text-xs sm:text-sm text-white/80">
-            Browse our full magazine-style issue from {latestEditionDate}.
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={onOpenMagazine}
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#F7D45E] text-[#052954] text-sm font-bold hover:bg-white transition-colors shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-        >
-          <span>Open Magazine</span>
-          <ArrowRight className="w-4 h-4" aria-hidden="true" />
-        </button>
-      </div>
-
       {/* Source Attribution Note */}
       <aside
         aria-label="News sources note"
-        className="rounded-xl bg-[#F7FAFC] border border-[#D4DCE4] px-5 py-4 text-xs sm:text-[13px] leading-relaxed text-[#4B6680]"
+        className="rounded-xl bg-[#F7FAFC] border border-[#D4DCE4] px-4 sm:px-5 py-3.5 text-xs leading-relaxed text-[#4B6680]"
       >
         <strong className="font-semibold text-[#052954]">About Today&apos;s News: </strong>
         Headlines are pulled automatically each morning from free public RSS feeds ({uniqueSources.join(', ')}) and link directly to the original publishers. Content is provided for general information and does not reflect Coastmark&apos;s legal, tax, or financial advice.

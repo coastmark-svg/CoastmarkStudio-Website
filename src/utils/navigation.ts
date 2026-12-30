@@ -59,7 +59,7 @@ export const PAGE_SEO_METADATA: Record<PageId, { title: string; description: str
   insights: {
     title: 'Insights | Coastmark Business Studio',
     description:
-      'The latest business briefings, practical small business outlook checklists, one-minute tips, and Coastmark Business Studio updates.',
+      "Daily small business, Maine business, and social media news alongside Coastmark Business Studio's monthly PDF Insights Magazine.",
   },
   faqs: {
     title: 'FAQs | Coastmark Business Studio',

@@ -5,7 +5,7 @@
 
 import { DAILY_NEWS_CATEGORY_META, DAILY_NEWS_DATA, formatNewsShortDate } from './dailyNews';
 import { FAQ_ITEMS } from './faqs';
-import { INSIGHTS_EDITIONS, INSIGHT_SECTION_META } from './insights';
+import { MAGAZINE_ISSUES } from './magazineIssues';
 import { PAGE_PATHS, PAGE_SEO_METADATA, type PageId } from './navigation';
 import { PACKAGES_CONTACT_EMAIL, RETAINER_GUIDELINES, SUPPORT_PACKAGES } from './packages';
 import {
@@ -89,9 +89,9 @@ function buildSearchIndex(): SearchResultItem[] {
       page: 'insights',
       title: 'Coastmark Insights',
       snippet:
-        "Daily auto-updated Today's News headlines plus magazine editions with briefings, checklists, and tips.",
+        "Daily auto-updated Today's News headlines alongside the monthly Insights Magazine PDF editions.",
       keywords:
-        'insights today news daily rss headlines small business maine social media magazine briefing outlook checklist tips markus comic updates',
+        'insights today news daily rss headlines small business maine social media magazine pdf monthly edition report download',
     },
     {
       page: 'how-coastmark-can-help',
@@ -228,40 +228,17 @@ function buildSearchIndex(): SearchResultItem[] {
     });
   }
 
-  // Insights
-  for (const edition of INSIGHTS_EDITIONS) {
-    for (const article of edition.articles) {
-      const sectionLabel = INSIGHT_SECTION_META[article.section].eyebrow;
-      const bodyParts = [
-        article.summary ?? '',
-        ...(article.paragraphs ?? []),
-        ...(article.closingNote ?? []),
-        article.callout ? `${article.callout.label} ${article.callout.text}` : '',
-        ...(article.bulletGroups ?? []).flatMap((g) => [g.heading, ...g.items]),
-        ...(article.numberedPoints ?? []).map((p) => `${p.title} ${p.body}`),
-        ...(article.schedule ?? []).map((r) => `${r.label} ${r.value}`),
-        article.source ?? '',
-      ];
-      items.push({
-        id: `insight-${article.id}`,
-        group: 'Insights',
-        title: article.title,
-        meta: `${sectionLabel} · ${edition.shortDate}`,
-        snippet: article.summary ?? article.paragraphs?.[0] ?? '',
-        page: 'insights',
-        href: PAGE_PATHS.insights,
-        keywords: `${edition.editionLabel} ${edition.dateLabel} ${sectionLabel} ${article.badge ?? ''} ${bodyParts.join(' ')}`,
-      });
-    }
+  // Monthly PDF Insights Magazine issues
+  for (const issue of MAGAZINE_ISSUES) {
     items.push({
-      id: `insight-thought-${edition.id}`,
+      id: `magazine-${issue.id}`,
       group: 'Insights',
-      title: `A Final Thought — ${edition.editionLabel}`,
-      meta: edition.shortDate,
-      snippet: edition.finalThought.paragraphs[0],
+      title: `${issue.monthLabel} — ${issue.title}`,
+      meta: `Insights Magazine · ${issue.issueLabel} · ${issue.pageCount}-page PDF`,
+      snippet: issue.description,
       page: 'insights',
       href: PAGE_PATHS.insights,
-      keywords: `final thought ${edition.finalThought.paragraphs.join(' ')} ${edition.finalThought.signOff} ${edition.comicStrip?.title ?? ''} ${edition.comicStrip?.alt ?? ''}`,
+      keywords: `insights magazine pdf monthly ${issue.monthLabel} ${issue.issueLabel} ${issue.title} ${issue.subtitle} ${issue.description} ${issue.highlights.join(' ')} minimum wage compliance payroll portland`,
     });
   }
 
